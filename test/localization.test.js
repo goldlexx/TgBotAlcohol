@@ -143,7 +143,7 @@ test('Language change does not rewrite pending outbox payload or profile/history
   await s.send('/morning',{fail:true});
   const queued=await DB.prepare("SELECT body,status FROM delivery_outbox WHERE user_id=? AND status='retry'").bind(id).first();
   assert.ok(queued);
-  const before=await load(DB,id);await s.nav('language');await s.press('Русский');
+  const before=await load(DB,id);await s.send({callback:'n:language.ru'});
   const after=await load(DB,id);assert.deepEqual(after.profile,before.profile);assert.equal(history(after),history(before));
   const still=await DB.prepare("SELECT body,status FROM delivery_outbox WHERE user_id=? AND status='retry'").bind(id).first();
   assert.deepEqual(still,queued);

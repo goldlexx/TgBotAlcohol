@@ -29,6 +29,8 @@ jobs:
           git diff --exit-code 15e19e94c0e01228ccccaa68840894b187d6d619 HEAD -- tools/localization/registry-ru.json tools/localization/registry-en.json
           node tools/localization/generate.mjs --check
       - name: Existing and new synthetic tests
+        continue-on-error: true
+        id: tests
         run: |
           set -o pipefail
           npm test | tee integration-tests.tap
@@ -45,6 +47,9 @@ jobs:
           node tools/localization/compare-runtime.mjs
       - name: Local worker bundle validation
         run: npx --no-install wrangler deploy --dry-run --config wrangler.test.jsonc --outdir /tmp/alcohol-bundle
+      - name: Require all test assertions to pass
+        if: always()
+        run: test '${{ steps.tests.outcome }}' = success
       - uses: actions/upload-artifact@v4
         if: always()
         with:
