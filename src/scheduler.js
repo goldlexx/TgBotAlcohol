@@ -2,6 +2,7 @@ import { first, guard, load, saveAwards, stmt } from './storage.js';
 import { achievements, MILESTONES, reached } from './calculations.js';
 import { FRESH, slotFor } from './schedule.js';
 import { report } from './views.js';
+import { report as reportEn } from './en/views.js';
 import { DAY, today, hasReportDays } from './time.js';
 import { allowed, message, telegram, TelegramError } from './telegram.js';
 
@@ -173,7 +174,7 @@ async function deliver(env, job, now, api) {
     throw error;
   }
   if (!ready) return skipped(!fresh ? 'slot_expired' : !available ? 'already_processed' : 'no_milestone');
-  const outgoing = message(id, report(state, now, id, localDate, {
+  const outgoing = message(id, (state.user.language === 'en' ? reportEn : report)(state, now, id, localDate, {
     automatic: true, milestone, afterEpisode: seriesId !== 0 && !previous.previous_report
   }));
   if (!await first(db, 'SELECT 1 FROM users WHERE id=? AND delivery_epoch=? AND generation=?', id, epoch, generation)) return skipped('state_changed');

@@ -1,4 +1,6 @@
-import { dialog } from './dialogs.js';
+import { localizedDialog, localizedTimezone, localeViews, resolveLanguage } from './locale.js';
+import { adminLabels } from './en/metadata.js';
+import { readTimezoneRequest, validTimezoneSession, appOrigin } from './features/timezone.js';
 import { screen, sections } from './views.js';
 import { first, load, save, saveAwards } from './storage.js';
 import { achievements } from './calculations.js';
@@ -53,7 +55,7 @@ function extract(update) {
   const text = !cb && typeof msg.text === 'string' && msg.text.length <= 4096 ? msg.text.trim() : undefined;
   const callback = cb && typeof cb.data === 'string' && encoder.encode(cb.data).length <= 64 ? cb.data : undefined;
   if (!text && !callback) return null;
-  return { id, updateId, text, callback, callbackId: cb?.id };
+  return { id, updateId, text, callback, callbackId: cb?.id, languageCode: from.language_code };
 }
 
 function limited(id, now) {
@@ -64,10 +66,10 @@ function limited(id, now) {
   return count > 24;
 }
 
-function payloads(id, response) {
+function payloads(id, response, language = 'ru') {
   if (!response) return [];
   const keyboard = response.keyboard && {
-    keyboard: sections.map(row => row.map(([text]) => ({ text }))),
+    keyboard: localeViews(language).sections.map(row => row.map(([text]) => ({ text }))),
     resize_keyboard: true, is_persistent: true
   };
   const list = [message(id, { ...response, keyboard })];
@@ -102,19 +104,23 @@ export async function webhook(request, env, now = Date.now(), api = telegram) {
       '✅ Завершили регистрацию: ' + registered, '🔔 Включили уведомления: ' + subscribed,
       '📨 Могут получать автоматические отчёты: ' + eligible];
     if (registered >= 200) text.push('Пора проверить пропускную способность рассылки.');
-    await api(env, 'sendMessage', message(input.id, screen(text.join('\n')))).catch(() => {});
+    const saved=await first(env.DB,'SELECT language,language_manual FROM users WHERE id=?',input.id);
+    const english=resolveLanguage(input.languageCode,saved?.language,saved?.language_manual===1)==='en';
+    const lines=english?[adminLabels[0],adminLabels[1]+total,adminLabels[2]+registered,adminLabels[3]+subscribed,adminLabels[4]+eligible,...(registered>=200?[adminLabels[5]]:[])]:text;
+    await api(env, 'sendMessage', message(input.id, screen(lines.join('\n')))).catch(() => {});
     return empty();
   }
   const subject = await subjectFor(input.id, env.WEBHOOK_SECRET);
-  let response, queued = [], deleted = false;
+  let response, queued = [], deleted = false, language = 'ru';
   for (let attempt = 0; attempt < 5; attempt++) {
     const state = await load(env.DB, input.id, input.updateId, subject, now);
     if (state.duplicate) return empty();
-    response = dialog(state, input, now);
+    response = localizedDialog(state, input, now, env);
+    language = state.language;
     if (response.accrueAwards && state.profile && !state.timelineChanged) {
       saveAwards(state, input.id, achievements(state.intervals, now));
     }
-    const outbox = state.deleted ? [] : payloads(input.id, response);
+    const outbox = state.deleted ? [] : payloads(input.id, response, language);
     try {
       queued = await save(env.DB, input.id, state, input.updateId, subject, now, outbox);
       deleted = Boolean(state.deleted);
@@ -127,7 +133,7 @@ export async function webhook(request, env, now = Date.now(), api = telegram) {
   if (response) {
     const ack = input.callbackId ? api(env, 'answerCallbackQuery', { callback_query_id: input.callbackId }).catch(() => {}) : null;
     if (deleted) {
-      for (const body of payloads(input.id, response)) {
+      for (const body of payloads(input.id, response, language)) {
         try { await api(env, 'sendMessage', body); } catch {}
       }
     } else {
@@ -145,9 +151,40 @@ export async function webhook(request, env, now = Date.now(), api = telegram) {
   return empty();
 }
 
+export async function timezoneConfirmation(request,env,now=Date.now(),api=telegram){
+  const mini=await readTimezoneRequest(request,env,now);
+  if(!mini||!allowed(env,mini.id)||!env.WEBHOOK_SECRET)return new Response(null,{status:403});
+  const subject=await subjectFor(mini.id,env.WEBHOOK_SECRET);
+  // Negative IDs are reserved for authenticated Mini App actions, never webhook updates.
+  const updateId=-(Number.parseInt(mini.nonce.slice(0,13),16)+2);
+  let queued;
+  for(let attempt=0;attempt<5;attempt++){
+    const state=await load(env.DB,mini.id,updateId,subject,now);
+    if(state.duplicate)return new Response(null,{status:409});
+    if(!state.user||!validTimezoneSession(state.fsm,state.profile,mini,now))return new Response(null,{status:409});
+    const response=localizedTimezone(state,mini,mini.id,now,env);
+    try{
+      queued=await save(env.DB,mini.id,state,updateId,subject,now,payloads(mini.id,response,state.language));
+      break;
+    }catch(error){
+      if(attempt===4||!/constraint failed/i.test(String(error)))return new Response(null,{status:503});
+    }
+  }
+  for(const row of queued??[]){
+    try{if(await deliverOutbox(env,row,now,api)!=='sent')break;}catch{break;}
+  }
+  return empty();
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if(pathname==='/api/timezone'&&request.method==='POST'){
+      try{return await timezoneConfirmation(request,env);}catch{return new Response(null,{status:503});}
+    }
+    if(/^\/timezone\/(?:index\.html|app\.js|style\.css)?$/.test(pathname)&&request.method==='GET'&&appOrigin(env)&&env.ASSETS){
+      return env.ASSETS.fetch(request);
+    }
     if (pathname === '/health' && request.method === 'GET') {
       if (env.CLOSED_TEST === '1' && !await authenticated(request, env.WEBHOOK_SECRET)) {
         return new Response(null, { status: 404 });

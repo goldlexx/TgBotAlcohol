@@ -57,6 +57,10 @@ export async function save(db, id, state, updateId, subject, now, outbox = []) {
     if (state.changed) {
       add('UPDATE users SET rev=rev+1,fsm=?,profile=?,neutral=? WHERE id=?', JSON.stringify(state.fsm), state.profile && JSON.stringify(state.profile), Number(state.neutral), id);
     }
+    if (state.languageChanged) {
+      // Do not touch profile, history, delivery epoch, jobs or queued payloads.
+      add('UPDATE users SET rev=rev+1,language=?,language_manual=? WHERE id=?', state.language, Number(state.languageManual), id);
+    }
     for (const [sql, ...args] of state.writes) add(sql, ...args);
     for (const [sequence, body] of outbox.entries()) {
       add("INSERT INTO delivery_outbox(user_id,update_id,sequence,body,status,due_at,attempts,lease_owner,created_at) VALUES (?,?,?,?,'ready',?,0,NULL,?) RETURNING id,user_id,update_id,sequence,body,status,due_at,attempts",

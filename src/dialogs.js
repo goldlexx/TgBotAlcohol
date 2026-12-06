@@ -493,6 +493,7 @@ function routeTo(state, id, now, route) {
   return view(route, state, now, id);
 }
 
+export { chooseZone };
 export function dialog(state, { id, text, callback, updateId }, now) {
   const command = text?.match(/^\/(start|help|privacy|delete|morning|cancel)(?:@[A-Za-z0-9_]+)?(?:\s|$)/)?.[1];
   if (command || keys.has(text)) return routeTo(state, id, now, command ?? keys.get(text));

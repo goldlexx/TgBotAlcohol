@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tgbot-alcohol",
-  "main": "src/worker.js",
+  "main": "src/entry.js",
   "compatibility_date": "2026-11-23",
   "workers_dev": true,
   "preview_urls": false,
@@ -23,5 +23,10 @@
   "vars": {
     "CLOSED_TEST": "1",
     "OWNER_IS_CLOSED_CHAT": "1"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }

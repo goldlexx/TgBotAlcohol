@@ -43,6 +43,8 @@ before(async () => {
   await db.batch([statement(migration)]);
   const outboxMigration = await readFile(new URL('../migrations/0003_delivery_outbox.sql', import.meta.url), 'utf8');
   await db.batch(outboxMigration.split(';').map(s => s.trim()).filter(Boolean).map(s => statement(s)));
+  const localeMigration=await readFile(new URL('../migrations/0004_user_language.sql',import.meta.url),'utf8');
+  await db.batch(localeMigration.split(';').map(s=>s.trim()).filter(Boolean).map(s=>statement(s)));
 });
 after(async () => mf?.dispose());
 
