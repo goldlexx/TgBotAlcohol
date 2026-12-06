@@ -1,0 +1,40 @@
+name: Alcohol localization baseline
+on:
+  push:
+    branches: [feature/en-localization]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify unchanged original files
+        run: |
+          git merge-base --is-ancestor a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD
+          git diff --exit-code a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD -- src content migrations test scripts package.json package-lock.json wrangler.jsonc wrangler.test.jsonc
+      - run: npm ci
+      - name: Existing synthetic tests
+        run: |
+          set -o pipefail
+          npm test | tee baseline-tests.tap
+      - name: Capture actual Russian responses
+        run: node tools/localization/capture-ru.mjs
+      - name: Verify catalog coverage
+        if: ${{ hashFiles('tools/localization/verify.mjs') != '' }}
+        run: node tools/localization/verify.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: russian-baseline
+          path: |
+            baseline-tests.tap
+            runtime-ru.json
+          if-no-files-found: warn
