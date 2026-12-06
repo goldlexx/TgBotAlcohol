@@ -2,6 +2,9 @@ name: Alcohol localization baseline
 on:
   push:
     branches: [feature/en-localization]
+concurrency:
+  group: alcohol-localization-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -21,15 +24,14 @@ jobs:
           git merge-base --is-ancestor a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD
           git diff --exit-code a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD -- src content migrations test scripts package.json package-lock.json wrangler.jsonc wrangler.test.jsonc
       - run: npm ci
+      - name: Verify catalog coverage and isolated English syntax
+        run: node tools/localization/verify.mjs
       - name: Existing synthetic tests
         run: |
           set -o pipefail
           npm test | tee baseline-tests.tap
       - name: Capture actual Russian responses
         run: node tools/localization/capture-ru.mjs
-      - name: Verify catalog coverage
-        if: ${{ hashFiles('tools/localization/verify.mjs') != '' }}
-        run: node tools/localization/verify.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
