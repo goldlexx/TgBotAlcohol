@@ -3504,7 +3504,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Mon Tue Wed Thu Fri Sat Sun"
     },
     {
       "id": "dialogs-2",
@@ -3516,7 +3516,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Health fact"
     },
     {
       "id": "dialogs-3",
@@ -3528,7 +3528,7 @@
           "column": 49
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Idea for life"
     },
     {
       "id": "dialogs-4",
@@ -3540,7 +3540,7 @@
           "column": 77
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Both"
     },
     {
       "id": "dialogs-5",
@@ -3552,7 +3552,7 @@
           "column": 94
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Statistics only"
     },
     {
       "id": "dialogs-6",
@@ -3564,7 +3564,7 @@
           "column": 59
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Not now"
     },
     {
       "id": "dialogs-7",
@@ -3580,7 +3580,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Cancel"
     },
     {
       "id": "dialogs-8",
@@ -3592,7 +3592,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Back"
     },
     {
       "id": "dialogs-9",
@@ -3604,7 +3604,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🛡 **Before you begin**\n\n"
     },
     {
       "id": "dialogs-10",
@@ -3616,7 +3616,7 @@
           "column": 71
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nMore about data in /privacy."
     },
     {
       "id": "dialogs-11",
@@ -3628,7 +3628,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I have symptoms"
     },
     {
       "id": "dialogs-12",
@@ -3640,7 +3640,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "No symptoms right now"
     },
     {
       "id": "dialogs-13",
@@ -3656,7 +3656,7 @@
           "column": 118
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I don't know"
     },
     {
       "id": "dialogs-14",
@@ -3668,7 +3668,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🛡 **Important question**\n\n"
     },
     {
       "id": "dialogs-15",
@@ -3680,7 +3680,7 @@
           "column": 81
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Yes"
     },
     {
       "id": "dialogs-16",
@@ -3692,7 +3692,7 @@
           "column": 98
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "No"
     },
     {
       "id": "dialogs-17",
@@ -3704,7 +3704,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ **Medical help**\n\n"
     },
     {
       "id": "dialogs-18",
@@ -3716,7 +3716,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nAfter seeking professional help, you can record the date of abstinence that is already underway."
     },
     {
       "id": "dialogs-19",
@@ -3728,7 +3728,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Where to seek help"
     },
     {
       "id": "dialogs-20",
@@ -3740,7 +3740,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Record the date"
     },
     {
       "id": "dialogs-21",
@@ -3752,7 +3752,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Continue recording the episode"
     },
     {
       "id": "dialogs-22",
@@ -3764,7 +3764,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Main menu"
     },
     {
       "id": "dialogs-23",
@@ -3776,7 +3776,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🌍 **Your time zone**\n\nChoose a city or time zone so that dates and notifications are displayed correctly."
     },
     {
       "id": "dialogs-24",
@@ -3788,7 +3788,7 @@
           "column": 63
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other city"
     },
     {
       "id": "dialogs-25",
@@ -3800,7 +3800,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🌍 **Other city**\n\nEnter a city, for example Almaty, Tbilisi or Berlin.\nFor Coordinated Universal Time, enter UTC."
     },
     {
       "id": "dialogs-26",
@@ -3812,7 +3812,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🌍 **Confirm your time zone**\n\n"
     },
     {
       "id": "dialogs-27",
@@ -3828,7 +3828,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Confirm"
     },
     {
       "id": "dialogs-28",
@@ -3840,7 +3840,7 @@
           "column": 80
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Start of the episode**\n\nWhen did the drinking begin?"
     },
     {
       "id": "dialogs-29",
@@ -3852,7 +3852,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Start of a new life**\n\nWhen was your last episode of drinking alcohol?"
     },
     {
       "id": "dialogs-30",
@@ -3864,7 +3864,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Now"
     },
     {
       "id": "dialogs-31",
@@ -3876,7 +3876,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Today"
     },
     {
       "id": "dialogs-32",
@@ -3888,7 +3888,7 @@
           "column": 53
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Yesterday"
     },
     {
       "id": "dialogs-33",
@@ -3900,7 +3900,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter date and time"
     },
     {
       "id": "dialogs-34",
@@ -3912,7 +3912,7 @@
           "column": 49
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I only remember the date"
     },
     {
       "id": "dialogs-35",
@@ -3924,7 +3924,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Single episode"
     },
     {
       "id": "dialogs-36",
@@ -3936,7 +3936,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Enter the date**\n\nFor example: 14.11.2026."
     },
     {
       "id": "dialogs-37",
@@ -3948,7 +3948,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nThe counter will start on the next local day."
     },
     {
       "id": "dialogs-38",
@@ -3960,7 +3960,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🕒 **Enter the time**\n\n"
     },
     {
       "id": "dialogs-39",
@@ -3972,7 +3972,7 @@
           "column": 85
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nFor example: 19:00."
     },
     {
       "id": "dialogs-40",
@@ -3988,7 +3988,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I don't remember the exact time"
     },
     {
       "id": "dialogs-41",
@@ -4000,7 +4000,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🕒 **Clarify the time**\n\nWhen the clocks changed, "
     },
     {
       "id": "dialogs-42",
@@ -4012,7 +4012,7 @@
           "column": 101
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " occurred twice on that day. Which time do you mean?"
     },
     {
       "id": "dialogs-43",
@@ -4024,7 +4024,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "First"
     },
     {
       "id": "dialogs-44",
@@ -4036,7 +4036,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Second"
     },
     {
       "id": "dialogs-45",
@@ -4048,7 +4048,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 **My goal**\n\nThe counter will continue after you reach your goal."
     },
     {
       "id": "dialogs-46",
@@ -4060,7 +4060,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "7 days"
     },
     {
       "id": "dialogs-47",
@@ -4072,7 +4072,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "30 days"
     },
     {
       "id": "dialogs-48",
@@ -4084,7 +4084,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "90 days"
     },
     {
       "id": "dialogs-49",
@@ -4096,7 +4096,7 @@
           "column": 70
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "No final goal"
     },
     {
       "id": "dialogs-50",
@@ -4108,7 +4108,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 **Notification days**\n\nHow often should the report be sent?"
     },
     {
       "id": "dialogs-51",
@@ -4120,7 +4120,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Every day"
     },
     {
       "id": "dialogs-52",
@@ -4132,7 +4132,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "On selected weekdays"
     },
     {
       "id": "dialogs-53",
@@ -4144,7 +4144,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Only at milestones"
     },
     {
       "id": "dialogs-54",
@@ -4156,7 +4156,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 **Choose the days of the week**"
     },
     {
       "id": "dialogs-55",
@@ -4168,7 +4168,7 @@
           "column": 107
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Done"
     },
     {
       "id": "dialogs-56",
@@ -4180,7 +4180,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Daily report"
     },
     {
       "id": "dialogs-57",
@@ -4192,7 +4192,7 @@
           "column": 82
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Report time"
     },
     {
       "id": "dialogs-58",
@@ -4204,7 +4204,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose a time to enable your progress report."
     },
     {
       "id": "dialogs-59",
@@ -4216,7 +4216,7 @@
           "column": 94
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose a convenient time."
     },
     {
       "id": "dialogs-60",
@@ -4228,7 +4228,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🌍 Time zone: "
     },
     {
       "id": "dialogs-61",
@@ -4240,7 +4240,7 @@
           "column": 72
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nYou can always change the time in settings."
     },
     {
       "id": "dialogs-62",
@@ -4252,7 +4252,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🕒 Enter your own time"
     },
     {
       "id": "dialogs-63",
@@ -4264,7 +4264,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🕒 **Enter the report time**\n\nEnter the time in your local time zone, for example 6:00 or 18:30."
     },
     {
       "id": "dialogs-64",
@@ -4276,7 +4276,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔔 **Report content**\n\nThe regular report includes statistics. Choose what else to add."
     },
     {
       "id": "dialogs-65",
@@ -4288,7 +4288,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 **Preview format**\n\nA neutral message contains only the phrase “Your report is ready”."
     },
     {
       "id": "dialogs-66",
@@ -4300,7 +4300,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Regular report"
     },
     {
       "id": "dialogs-67",
@@ -4312,7 +4312,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Neutral message"
     },
     {
       "id": "dialogs-68",
@@ -4324,7 +4324,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Your journey continues**\n\nOne episode of drinking does not erase your previous successes. Your history, sober days and previously earned achievements are preserved.\n\nHas the drinking ended or is it still ongoing?"
     },
     {
       "id": "dialogs-69",
@@ -4340,7 +4340,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Drinking has ended"
     },
     {
       "id": "dialogs-70",
@@ -4352,7 +4352,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Episode is ongoing"
     },
     {
       "id": "dialogs-71",
@@ -4364,7 +4364,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Check the entry**\n\nSave "
     },
     {
       "id": "dialogs-72",
@@ -4376,7 +4376,7 @@
           "column": 104
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "history correction"
     },
     {
       "id": "dialogs-73",
@@ -4388,7 +4388,7 @@
           "column": 128
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "drinking episode"
     },
     {
       "id": "dialogs-74",
@@ -4400,7 +4400,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nStart · "
     },
     {
       "id": "dialogs-75",
@@ -4412,7 +4412,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nLast drink · "
     },
     {
       "id": "dialogs-76",
@@ -4424,7 +4424,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nInitial date · "
     },
     {
       "id": "dialogs-77",
@@ -4436,7 +4436,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nYou can also apply the previous habit to the added days if it was in effect then."
     },
     {
       "id": "dialogs-78",
@@ -4448,7 +4448,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Edit"
     },
     {
       "id": "dialogs-79",
@@ -4460,7 +4460,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Save and apply the habit"
     },
     {
       "id": "dialogs-80",
@@ -4472,7 +4472,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🗑 **Delete this episode?**\n\nStart · "
     },
     {
       "id": "dialogs-81",
@@ -4484,7 +4484,7 @@
           "column": 68
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nEnd · "
     },
     {
       "id": "dialogs-82",
@@ -4496,7 +4496,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "episode is ongoing"
     },
     {
       "id": "dialogs-83",
@@ -4508,7 +4508,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nStreaks and achievements will be recalculated."
     },
     {
       "id": "dialogs-84",
@@ -4520,7 +4520,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Delete episode"
     },
     {
       "id": "dialogs-85",
@@ -4532,7 +4532,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🥤 **Specify the drink**\n\n"
     },
     {
       "id": "dialogs-86",
@@ -4544,7 +4544,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nOnly the name of the selected entry will change."
     },
     {
       "id": "dialogs-87",
@@ -4556,7 +4556,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 **Delete data?**\n\nStatistics and settings will be deleted from the bot's database. Your chat history will remain until deleted in Telegram."
     },
     {
       "id": "dialogs-88",
@@ -4568,7 +4568,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Delete data"
     },
     {
       "id": "dialogs-89",
@@ -4580,7 +4580,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Open the relevant section to continue."
     },
     {
       "id": "dialogs-90",
@@ -4592,7 +4592,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Your journey continues**\n\nYour streak and regular notifications are paused."
     },
     {
       "id": "dialogs-91",
@@ -4604,7 +4604,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 **Bot data deleted**\n\nYou can delete the chat history in Telegram. To start again, use /start."
     },
     {
       "id": "dialogs-92",
@@ -4616,7 +4616,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose an available option."
     },
     {
       "id": "dialogs-93",
@@ -4628,7 +4628,7 @@
           "column": 49
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Use the buttons."
     },
     {
       "id": "dialogs-94",
@@ -4640,7 +4640,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Input canceled.\n\n"
     },
     {
       "id": "dialogs-95",
@@ -4652,7 +4652,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Input canceled."
     },
     {
       "id": "dialogs-96",
@@ -4664,7 +4664,7 @@
           "column": 56
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "There is no active input right now."
     },
     {
       "id": "dialogs-97",
@@ -4676,7 +4676,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **I DON'T DRINK | Happiness without alcohol**"
     },
     {
       "id": "dialogs-98",
@@ -4688,7 +4688,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 **Previous habit history**\n\nChoose a period to correct."
     },
     {
       "id": "dialogs-99",
@@ -4700,7 +4700,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This button has expired. Open the relevant section again."
     },
     {
       "id": "dialogs-100",
@@ -4712,7 +4712,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This setting has expired. Open the notifications section again."
     },
     {
       "id": "dialogs-101",
@@ -4724,7 +4724,7 @@
           "column": 80
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Notifications"
     },
     {
       "id": "dialogs-102",
@@ -4736,7 +4736,7 @@
           "column": 13
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Time zone not found. Choose a city from the list or try another name."
     },
     {
       "id": "dialogs-103",
@@ -4748,7 +4748,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter a time from 00:00 to 23:59, for example 6:00 or 18:30."
     },
     {
       "id": "dialogs-104",
@@ -4760,7 +4760,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This local time did not exist when the clocks changed. Enter another time."
     },
     {
       "id": "dialogs-105",
@@ -4772,7 +4772,7 @@
           "column": 15
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter a date and time that have already occurred, or choose “Now”."
     },
     {
       "id": "dialogs-106",
@@ -4784,7 +4784,7 @@
           "column": 16
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The dates overlap or are in the wrong order. Clarify them using “Edit” or start entering them again."
     },
     {
       "id": "dialogs-107",
@@ -4796,7 +4796,7 @@
           "column": 81
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Check the format and try again."
     },
     {
       "id": "habit-dialog-1",
@@ -4808,7 +4808,7 @@
           "column": 15
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Mon"
     },
     {
       "id": "habit-dialog-2",
@@ -4820,7 +4820,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Tue"
     },
     {
       "id": "habit-dialog-3",
@@ -4832,7 +4832,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Wed"
     },
     {
       "id": "habit-dialog-4",
@@ -4844,7 +4844,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Thu"
     },
     {
       "id": "habit-dialog-5",
@@ -4856,7 +4856,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Fri"
     },
     {
       "id": "habit-dialog-6",
@@ -4868,7 +4868,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sat"
     },
     {
       "id": "habit-dialog-7",
@@ -4880,7 +4880,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sun"
     },
     {
       "id": "habit-dialog-8",
@@ -4892,7 +4892,7 @@
           "column": 122
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " times"
     },
     {
       "id": "habit-dialog-9",
@@ -4904,7 +4904,7 @@
           "column": 132
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " times"
     },
     {
       "id": "habit-dialog-10",
@@ -4916,7 +4916,7 @@
           "column": 74
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per "
     },
     {
       "id": "habit-dialog-11",
@@ -4932,7 +4932,7 @@
           "column": 79
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "week"
     },
     {
       "id": "habit-dialog-12",
@@ -4948,7 +4948,7 @@
           "column": 90
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "28 days"
     },
     {
       "id": "habit-dialog-13",
@@ -4960,7 +4960,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Back"
     },
     {
       "id": "habit-dialog-14",
@@ -4972,7 +4972,7 @@
           "column": 52
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Cancel"
     },
     {
       "id": "habit-dialog-15",
@@ -4984,7 +4984,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Your savings\n\nCompare your spending and amount of alcohol with your previous habit."
     },
     {
       "id": "habit-dialog-16",
@@ -4996,7 +4996,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 Full statistics"
     },
     {
       "id": "habit-dialog-17",
@@ -5008,7 +5008,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Money only"
     },
     {
       "id": "habit-dialog-18",
@@ -5020,7 +5020,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✏️ Edit saved information"
     },
     {
       "id": "habit-dialog-19",
@@ -5032,7 +5032,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Disable estimates"
     },
     {
       "id": "habit-dialog-20",
@@ -5044,7 +5044,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Later"
     },
     {
       "id": "habit-dialog-21",
@@ -5056,7 +5056,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Previous versions"
     },
     {
       "id": "habit-dialog-22",
@@ -5068,7 +5068,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Savings calculation\n\nThe average calculation adds the estimate gradually. The calendar calculation counts full sober days according to your previous schedule."
     },
     {
       "id": "habit-dialog-23",
@@ -5080,7 +5080,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nFor the new model, enter your schedule and choose the source of expenses: a total budget or drink prices. Your history will be preserved."
     },
     {
       "id": "habit-dialog-24",
@@ -5092,7 +5092,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Average"
     },
     {
       "id": "habit-dialog-25",
@@ -5104,7 +5104,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Calendar"
     },
     {
       "id": "habit-dialog-26",
@@ -5116,7 +5116,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🍽 What was your usual drink?"
     },
     {
       "id": "habit-dialog-27",
@@ -5128,7 +5128,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 How often on average?\n\n“On weekends” means twice a week for the average calculation."
     },
     {
       "id": "habit-dialog-28",
@@ -5140,7 +5140,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Every day"
     },
     {
       "id": "habit-dialog-29",
@@ -5152,7 +5152,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "On weekends"
     },
     {
       "id": "habit-dialog-30",
@@ -5164,7 +5164,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Several times a week"
     },
     {
       "id": "habit-dialog-31",
@@ -5176,7 +5176,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Several times a month"
     },
     {
       "id": "habit-dialog-32",
@@ -5188,7 +5188,7 @@
           "column": 92
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter manually"
     },
     {
       "id": "habit-dialog-33",
@@ -5200,7 +5200,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 Which period is easier to recall the frequency for?"
     },
     {
       "id": "habit-dialog-34",
@@ -5216,7 +5216,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Per week"
     },
     {
       "id": "habit-dialog-35",
@@ -5232,7 +5232,7 @@
           "column": 65
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Per 28 days"
     },
     {
       "id": "habit-dialog-36",
@@ -5244,7 +5244,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 How many times usually per "
     },
     {
       "id": "habit-dialog-37",
@@ -5256,7 +5256,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other number"
     },
     {
       "id": "habit-dialog-38",
@@ -5268,7 +5268,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 Enter a number, for example 3."
     },
     {
       "id": "habit-dialog-39",
@@ -5280,7 +5280,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📆 Mark your usual drinking days."
     },
     {
       "id": "habit-dialog-40",
@@ -5292,7 +5292,7 @@
           "column": 106
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Done"
     },
     {
       "id": "habit-dialog-41",
@@ -5304,7 +5304,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💧 How much did you usually drink at a time?\n\nYou can change the volumes below."
     },
     {
       "id": "habit-dialog-42",
@@ -5316,7 +5316,7 @@
           "column": 88
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other volume"
     },
     {
       "id": "habit-dialog-43",
@@ -5332,7 +5332,7 @@
           "column": 125
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I don't remember"
     },
     {
       "id": "habit-dialog-44",
@@ -5344,7 +5344,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💧 Enter the volume in milliliters or liters, for example 750 mL or 1.5 L."
     },
     {
       "id": "habit-dialog-45",
@@ -5356,7 +5356,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🧾 What alcohol strength was indicated?\n\nThese are examples. Choose the appropriate value."
     },
     {
       "id": "habit-dialog-46",
@@ -5368,7 +5368,7 @@
           "column": 102
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other"
     },
     {
       "id": "habit-dialog-47",
@@ -5380,7 +5380,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🧾 Enter the alcohol strength as a percentage, for example 5.5%."
     },
     {
       "id": "habit-dialog-48",
@@ -5392,7 +5392,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 How much did that volume usually cost?\n\nFor example, 500 in the selected currency."
     },
     {
       "id": "habit-dialog-49",
@@ -5404,7 +5404,7 @@
           "column": 83
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " The price per drink will replace the total budget in this version."
     },
     {
       "id": "habit-dialog-50",
@@ -5416,7 +5416,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Skip"
     },
     {
       "id": "habit-dialog-51",
@@ -5436,7 +5436,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other currency"
     },
     {
       "id": "habit-dialog-52",
@@ -5448,7 +5448,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💱 Choose a currency. When changing the currency, enter your expenses again.\n\nYou can enter another currency code."
     },
     {
       "id": "habit-dialog-53",
@@ -5460,7 +5460,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "₽ Rubles"
     },
     {
       "id": "habit-dialog-54",
@@ -5472,7 +5472,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "€ Euros"
     },
     {
       "id": "habit-dialog-55",
@@ -5484,7 +5484,7 @@
           "column": 53
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "$ US dollars"
     },
     {
       "id": "habit-dialog-56",
@@ -5496,7 +5496,7 @@
           "column": 80
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "£ Pounds"
     },
     {
       "id": "habit-dialog-57",
@@ -5508,7 +5508,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Which period is easier to estimate expenses for?\n\nThe total budget will replace individual prices in this version."
     },
     {
       "id": "habit-dialog-58",
@@ -5520,7 +5520,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Per usual drinking day"
     },
     {
       "id": "habit-dialog-59",
@@ -5532,7 +5532,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Enter an approximate amount, for example 1 200,50."
     },
     {
       "id": "habit-dialog-60",
@@ -5544,7 +5544,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✏️ What would you like to change?"
     },
     {
       "id": "habit-dialog-61",
@@ -5556,7 +5556,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Drink"
     },
     {
       "id": "habit-dialog-62",
@@ -5568,7 +5568,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Frequency"
     },
     {
       "id": "habit-dialog-63",
@@ -5580,7 +5580,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Volume"
     },
     {
       "id": "habit-dialog-64",
@@ -5592,7 +5592,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol strength"
     },
     {
       "id": "habit-dialog-65",
@@ -5604,7 +5604,7 @@
           "column": 60
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Cost"
     },
     {
       "id": "habit-dialog-66",
@@ -5616,7 +5616,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Delete this entry"
     },
     {
       "id": "habit-dialog-67",
@@ -5628,7 +5628,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": ". Expenses · "
     },
     {
       "id": "habit-dialog-68",
@@ -5640,7 +5640,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " · alcohol strength unknown"
     },
     {
       "id": "habit-dialog-69",
@@ -5652,7 +5652,7 @@
           "column": 83
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per occasion"
     },
     {
       "id": "habit-dialog-70",
@@ -5664,7 +5664,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Total budget · "
     },
     {
       "id": "habit-dialog-71",
@@ -5676,7 +5676,7 @@
           "column": 121
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per week"
     },
     {
       "id": "habit-dialog-72",
@@ -5688,7 +5688,7 @@
           "column": 136
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per 28 days"
     },
     {
       "id": "habit-dialog-73",
@@ -5700,7 +5700,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ Your previous habit\n\n"
     },
     {
       "id": "habit-dialog-74",
@@ -5712,7 +5712,7 @@
           "column": 72
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Estimates based on your previous habit are disabled."
     },
     {
       "id": "habit-dialog-75",
@@ -5724,7 +5724,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The new settings will take effect when saved."
     },
     {
       "id": "habit-dialog-76",
@@ -5736,7 +5736,7 @@
           "column": 108
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Saving will recalculate the selected period of history."
     },
     {
       "id": "habit-dialog-77",
@@ -5748,7 +5748,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✏️ Edit budget"
     },
     {
       "id": "habit-dialog-78",
@@ -5760,7 +5760,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "➕ Add another drink"
     },
     {
       "id": "habit-dialog-79",
@@ -5772,7 +5772,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter total budget"
     },
     {
       "id": "habit-dialog-80",
@@ -5784,7 +5784,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ Save"
     },
     {
       "id": "habit-dialog-81",
@@ -5796,7 +5796,7 @@
           "column": 15
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Open the statistics settings again."
     },
     {
       "id": "habit-dialog-82",
@@ -5808,7 +5808,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose an option using a button."
     },
     {
       "id": "habit-dialog-83",
@@ -5820,7 +5820,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enter a whole number of times for the selected period."
     },
     {
       "id": "habit-dialog-84",
@@ -5832,7 +5832,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose at least one day."
     },
     {
       "id": "habit-dialog-85",
@@ -5844,7 +5844,7 @@
           "column": 79
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Open the relevant history version again."
     },
     {
       "id": "habit-dialog-86",
@@ -5856,7 +5856,7 @@
           "column": 16
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose an option using a button or check the value you entered."
     },
     {
       "id": "habits-1",
