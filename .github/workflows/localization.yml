@@ -1,4 +1,4 @@
-name: Alcohol localization baseline
+name: Alcohol bilingual integration
 on:
   push:
     branches: [feature/en-localization]
@@ -8,9 +8,9 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  baseline:
+  integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,24 +19,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify unchanged original files
-        run: |
-          git merge-base --is-ancestor a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD
-          git diff --exit-code a39dde27a59514bb1604a8b726fc6afb7bedd2c1 HEAD -- src content migrations test scripts package.json package-lock.json wrangler.jsonc wrangler.test.jsonc
       - run: npm ci
-      - name: Verify catalog coverage and isolated English syntax
-        run: node tools/localization/verify.mjs
-      - name: Existing synthetic tests
+      - name: Verify preserved original business modules and production configuration
+        run: |
+          git merge-base --is-ancestor 15e19e94c0e01228ccccaa68840894b187d6d619 HEAD
+          git diff --exit-code 15e19e94c0e01228ccccaa68840894b187d6d619 HEAD -- content src/views.js src/habit-dialog.js src/habits.js src/time.js src/safety.js src/calculations.js src/history.js src/schedule.js src/telegram.js migrations/0001_initial.sql migrations/0002_habit_drink.sql migrations/0003_delivery_outbox.sql package.json package-lock.json wrangler.jsonc
+      - name: Verify approved bilingual catalogs and reproducible English modules
+        run: |
+          git diff --exit-code 15e19e94c0e01228ccccaa68840894b187d6d619 HEAD -- tools/localization/registry-ru.json tools/localization/registry-en.json
+          node tools/localization/generate.mjs --check
+      - name: Existing and new synthetic tests
         run: |
           set -o pipefail
-          npm test | tee baseline-tests.tap
-      - name: Capture actual Russian responses
-        run: node tools/localization/capture-ru.mjs
+          npm test | tee integration-tests.tap
+      - name: Reproduce accepted original runtime
+        run: |
+          git worktree add --detach /tmp/alcohol-reference 15e19e94c0e01228ccccaa68840894b187d6d619
+          ln -s "$PWD/node_modules" /tmp/alcohol-reference/node_modules
+          (cd /tmp/alcohol-reference && node tools/localization/verify.mjs && node tools/localization/capture-ru.mjs)
+          cp /tmp/alcohol-reference/runtime-ru.json runtime-original.json
+      - name: Capture actual Russian and English runtimes
+        run: |
+          node tools/localization/capture-ru.mjs
+          node tools/localization/capture-ru.mjs --en
+          node tools/localization/compare-runtime.mjs
+      - name: Local worker bundle validation
+        run: npx --no-install wrangler deploy --dry-run --config wrangler.test.jsonc --outdir /tmp/alcohol-bundle
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: russian-baseline
+          name: bilingual-validation
           path: |
-            baseline-tests.tap
+            integration-tests.tap
+            runtime-original.json
             runtime-ru.json
+            runtime-en.json
           if-no-files-found: warn

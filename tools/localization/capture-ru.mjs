@@ -4,7 +4,13 @@ import { Miniflare } from 'miniflare';
 import { webhook } from '../../src/worker.js';
 import { tick } from '../../src/scheduler.js';
 import { load } from '../../src/storage.js';
-import { view, report, sections } from '../../src/views.js';
+import * as ru from '../../src/views.js';
+import * as en from '../../src/en/views.js';
+const english=process.argv.includes('--en');
+const {view,report,sections}=english?en:ru;
+const catalog=JSON.parse(await readFile(new URL('./registry-en.json',import.meta.url),'utf8'));
+const labels=new Map(catalog.entries.map(e=>[e.original_ru,e.translation_template_en]));
+const labelFor=value=>english?(labels.get(value)??value):value;
 import { ideas, cravings } from '../../content/ideas.js';
 import { recoveryFacts, recoveryStages, healthRotation, sources } from '../../content/facts.js';
 import { DAY, today } from '../../src/time.js';
@@ -17,14 +23,14 @@ const records = [];
 let last, seq=1000, clock=now;
 try {
   const DB = await mf.getD1Database('DB');
-  for(const name of ['0001_initial.sql','0002_habit_drink.sql','0003_delivery_outbox.sql']){
+  for(const name of ['0001_initial.sql','0002_habit_drink.sql','0003_delivery_outbox.sql','0004_user_language.sql']){
     const sql = await readFile(new URL('../../migrations/'+name,import.meta.url),'utf8');
     await DB.batch(sql.split(';').map(s=>s.trim()).filter(Boolean).map(s=>DB.prepare(s)));
   }
   const env={DB,WEBHOOK_SECRET:secret,TELEGRAM_TOKEN:'local-stub',ALLOWED_CHAT_IDS:[id,id+1,id+2,id+3].join(','),OWNER_CHAT_ID:String(id)};
   const api=async(_env,method,body)=>{records.at(-1).calls.push({method,body});if(method==='sendMessage')last=body;return {};};
   async function send(label,value,uid=id){
-    const chat={id:uid,type:'private'},from={id:uid,language_code:'ru'};
+    const chat={id:uid,type:'private'},from={id:uid,language_code:english?'en-US':'ru'};
     const update=typeof value==='string'?{message:{chat,from,text:value}}:{callback_query:{id:String(seq),message:{chat},from,data:value.callback}};
     records.push({label,update,calls:[]});
     const r=await webhook(new Request('https://local/telegram/webhook',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':secret},body:JSON.stringify({update_id:seq++,...update})}),env,clock+=1000,api);
@@ -32,7 +38,7 @@ try {
   }
   const nav=(route,uid=id)=>send(route,{callback:'n:'+route},uid);
   async function press(label,uid=id){
-    const b=last?.reply_markup?.inline_keyboard?.flat().find(b=>b.text===label);
+    const b=last?.reply_markup?.inline_keyboard?.flat().find(b=>b.text===labelFor(label));
     assert.ok(b,'Missing button: '+label+' in '+last?.text);
     await send(label,{callback:b.callback_data},uid);
   }
@@ -134,9 +140,15 @@ try {
   await press('Удалить данные');
   const deleted=await load(DB,id);
   assert.ok(!deleted.profile && !deleted.episodes.length && !deleted.habits.length && !deleted.intervals.length && !deleted.awards.size);
-  console.log('Captured '+records.length+' Russian runtime cases, including all '+ideas.length+' ideas and '+Object.values(cravings).flat().length+' craving tips.');
-  await writeFile('runtime-ru.json',JSON.stringify({control:'a39dde27a59514bb1604a8b726fc6afb7bedd2c1',status:'complete',records},null,2)+'\n');
+  if(english)for(const record of records)for(const call of record.calls){
+    if(call.method!=='sendMessage')continue;
+    const body=call.body;
+    const texts=[body.text,...(body.reply_markup?.inline_keyboard??body.reply_markup?.keyboard??[]).flat().map(b=>b.text)];
+    for(const text of texts)assert.ok(!/[А-Яа-яЁё]/.test(text),record.label+' untranslated: '+text);
+  }
+  console.log('Captured '+records.length+' '+(english?'English':'Russian')+' runtime cases, including all '+ideas.length+' ideas and '+Object.values(cravings).flat().length+' craving tips.');
+  await writeFile(english?'runtime-en.json':'runtime-ru.json',JSON.stringify({control:'a39dde27a59514bb1604a8b726fc6afb7bedd2c1',status:'complete',records},null,2)+'\n');
 } catch(error){
-  await writeFile('runtime-ru.json',JSON.stringify({control:'a39dde27a59514bb1604a8b726fc6afb7bedd2c1',status:'incomplete',error:String(error),records},null,2)+'\n');
+  await writeFile(english?'runtime-en.json':'runtime-ru.json',JSON.stringify({control:'a39dde27a59514bb1604a8b726fc6afb7bedd2c1',status:'incomplete',error:String(error),records},null,2)+'\n');
   throw error;
 } finally {await mf.dispose();}
