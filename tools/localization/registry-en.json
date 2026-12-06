@@ -1,6 +1,6 @@
 {
   "control": "a39dde27a59514bb1604a8b726fc6afb7bedd2c1",
-  "status": "draft-incomplete",
+  "status": "draft-all-extracted-candidates-translated",
   "entries": [
     {
       "id": "views-1",
@@ -6432,7 +6432,7 @@
           "column": 16
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Safety"
     },
     {
       "id": "facts-2",
@@ -6444,7 +6444,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NHS · Alcohol and withdrawal symptoms"
     },
     {
       "id": "facts-3",
@@ -6456,7 +6456,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NICE · Physical complications"
     },
     {
       "id": "facts-4",
@@ -6468,7 +6468,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Alcohol overdose"
     },
     {
       "id": "facts-5",
@@ -6484,7 +6484,7 @@
           "column": 13
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Support"
     },
     {
       "id": "facts-6",
@@ -6496,7 +6496,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · How to cope with cravings"
     },
     {
       "id": "facts-7",
@@ -6508,7 +6508,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · How to decline a drink in company"
     },
     {
       "id": "facts-8",
@@ -6576,7 +6576,7 @@
           "column": 15
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Health"
     },
     {
       "id": "facts-9",
@@ -6588,7 +6588,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Mehta et al. · Blood pressure, metabolism and weight"
     },
     {
       "id": "facts-10",
@@ -6600,7 +6600,7 @@
           "column": 24
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Powell et al. · PLOS ONE"
     },
     {
       "id": "facts-11",
@@ -6612,7 +6612,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "IARC · Long-term risks"
     },
     {
       "id": "facts-12",
@@ -6624,7 +6624,7 @@
           "column": 24
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Goodman et al. · Appearance"
     },
     {
       "id": "facts-13",
@@ -6636,7 +6636,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "de Visser and Piper · Well-being of Dry January participants"
     },
     {
       "id": "facts-14",
@@ -6648,7 +6648,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "de Visser and Lockwood · Survey"
     },
     {
       "id": "facts-15",
@@ -6660,7 +6660,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Parr et al. · Muscle protein synthesis after exercise"
     },
     {
       "id": "facts-16",
@@ -6672,7 +6672,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Karunakaran and Michael · Clinical observation"
     },
     {
       "id": "facts-17",
@@ -6688,7 +6688,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Calculations"
     },
     {
       "id": "facts-18",
@@ -6700,7 +6700,7 @@
           "column": 24
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "PubChem · Ethanol"
     },
     {
       "id": "facts-19",
@@ -6712,7 +6712,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "EU 1169/2011 · Ethanol energy"
     },
     {
       "id": "facts-20",
@@ -6724,7 +6724,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "WHO · Alcohol"
     },
     {
       "id": "facts-21",
@@ -6736,7 +6736,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Effects of alcohol on the body"
     },
     {
       "id": "facts-22",
@@ -6748,7 +6748,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Medical complications"
     },
     {
       "id": "facts-23",
@@ -6760,7 +6760,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Alcohol and medications"
     },
     {
       "id": "facts-24",
@@ -6772,7 +6772,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ADA · Low blood sugar"
     },
     {
       "id": "facts-25",
@@ -6784,7 +6784,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NCI · Alcohol and cancer risk"
     },
     {
       "id": "facts-26",
@@ -6796,7 +6796,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Memory blackouts"
     },
     {
       "id": "facts-27",
@@ -6808,7 +6808,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Alcohol and pregnancy"
     },
     {
       "id": "facts-28",
@@ -6820,7 +6820,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults with moderate or high alcohol consumption without dependence or known liver disease"
     },
     {
       "id": "facts-29",
@@ -6832,7 +6832,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Observational study with a comparison group. Participants chose whether to take a break. Reductions in ALT and GGT do not assess complete liver recovery."
     },
     {
       "id": "facts-30",
@@ -6844,7 +6844,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "One month"
     },
     {
       "id": "facts-31",
@@ -6856,7 +6856,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults with alcohol use disorder"
     },
     {
       "id": "facts-32",
@@ -6868,7 +6868,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Systematic review of longitudinal studies. Tests and results varied. Not all studies had comparison groups or objective verification of abstinence."
     },
     {
       "id": "facts-33",
@@ -6880,7 +6880,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "For many functions, improvement was observed within 6–12 months. Timing depended on the task."
     },
     {
       "id": "facts-34",
@@ -6892,7 +6892,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People who consumed alcohol"
     },
     {
       "id": "facts-35",
@@ -6904,7 +6904,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Population-level data. These cannot determine personal risk or the time it takes for that risk to decrease."
     },
     {
       "id": "facts-36",
@@ -6916,7 +6916,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term data, no single time frame"
     },
     {
       "id": "facts-37",
@@ -6928,7 +6928,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "IARC judged the evidence of reduced risk sufficient for cancers of the oral cavity and esophagus when alcohol consumption is stopped or reduced."
     },
     {
       "id": "facts-38",
@@ -6940,7 +6940,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults with signs of alcohol dependence"
     },
     {
       "id": "facts-39",
@@ -6952,7 +6952,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Clinical reference on symptoms and seeking help."
     },
     {
       "id": "facts-40",
@@ -6964,7 +6964,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "No single time frame; this is NHS guidance."
     },
     {
       "id": "facts-41",
@@ -6976,7 +6976,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "3 267 adult women in four countries"
     },
     {
       "id": "facts-42",
@@ -6988,7 +6988,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "One-time self-report survey. The effect of giving up alcohol was not studied."
     },
     {
       "id": "facts-43",
@@ -7000,7 +7000,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Single measurement"
     },
     {
       "id": "facts-44",
@@ -7012,7 +7012,7 @@
           "column": 13
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adult participants in the UK Dry January campaign and a comparison group"
     },
     {
       "id": "facts-45",
@@ -7024,7 +7024,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Observational study without random allocation. The groups differed even before the start. Participants assessed their own well-being."
     },
     {
       "id": "facts-46",
@@ -7036,7 +7036,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Beginning of January, after one month and after six months"
     },
     {
       "id": "facts-47",
@@ -7048,7 +7048,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Participants in the UK Dry January campaign in 2018"
     },
     {
       "id": "facts-48",
@@ -7060,7 +7060,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Survey of volunteers. Participants assessed their own sleep and energy, including those who drank in January."
     },
     {
       "id": "facts-49",
@@ -7072,7 +7072,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Before the start, at the end of January and after six months"
     },
     {
       "id": "facts-50",
@@ -7084,7 +7084,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Eight physically active men"
     },
     {
       "id": "facts-51",
@@ -7096,7 +7096,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Small crossover study of a high dose. Protein synthesis was measured, not muscle growth."
     },
     {
       "id": "facts-52",
@@ -7108,7 +7108,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The first hours after one exercise session"
     },
     {
       "id": "facts-53",
@@ -7120,7 +7120,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "104 men with alcohol use disorder and erectile dysfunction"
     },
     {
       "id": "facts-54",
@@ -7132,7 +7132,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Observational study at one clinic without a control group. The finding applies to this group."
     },
     {
       "id": "facts-55",
@@ -7144,7 +7144,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Three months"
     },
     {
       "id": "facts-56",
@@ -7156,7 +7156,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sleep in the first few days"
     },
     {
       "id": "facts-57",
@@ -7168,7 +7168,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "In the first few days after stopping, it can be difficult to fall asleep as the body adjusts. If you have tremors, sweating or severe anxiety, seek medical assessment."
     },
     {
       "id": "facts-58",
@@ -7180,7 +7180,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sleep"
     },
     {
       "id": "facts-59",
@@ -7192,7 +7192,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol helps make sleep more restful and regular."
     },
     {
       "id": "facts-60",
@@ -7204,7 +7204,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Energy"
     },
     {
       "id": "facts-61",
@@ -7216,7 +7216,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "An alcohol-free morning leaves more energy for the day and helps restore vitality."
     },
     {
       "id": "facts-62",
@@ -7228,7 +7228,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Blood pressure"
     },
     {
       "id": "facts-63",
@@ -7240,7 +7240,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol reduces strain on blood vessels and helps maintain more stable blood pressure."
     },
     {
       "id": "facts-64",
@@ -7252,7 +7252,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Liver"
     },
     {
       "id": "facts-65",
@@ -7264,7 +7264,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Life without alcohol reduces strain on the liver and creates conditions for its recovery."
     },
     {
       "id": "facts-66",
@@ -7276,7 +7276,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Metabolism"
     },
     {
       "id": "facts-67",
@@ -7288,7 +7288,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Without alcohol, it is easier for the body to maintain stable metabolism and insulin response."
     },
     {
       "id": "facts-68",
@@ -7300,7 +7300,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Weight"
     },
     {
       "id": "facts-69",
@@ -7312,7 +7312,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol removes extra calories from alcoholic drinks and makes weight management easier."
     },
     {
       "id": "facts-70",
@@ -7324,7 +7324,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Well-being"
     },
     {
       "id": "facts-71",
@@ -7336,7 +7336,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Life without alcohol helps you feel more calm, clarity and satisfaction in everyday activities."
     },
     {
       "id": "facts-72",
@@ -7348,7 +7348,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Physical activity"
     },
     {
       "id": "facts-73",
@@ -7360,7 +7360,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Without alcohol, it is easier for muscles to recover after physical exertion."
     },
     {
       "id": "facts-74",
@@ -7372,7 +7372,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sexual health"
     },
     {
       "id": "facts-75",
@@ -7384,7 +7384,7 @@
           "column": 59
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Over time, giving up alcohol helps improve sexual health and the quality of intimacy."
     },
     {
       "id": "facts-76",
@@ -7396,7 +7396,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Appearance"
     },
     {
       "id": "facts-77",
@@ -7408,7 +7408,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol reduces fluid retention and helps reduce morning facial puffiness."
     },
     {
       "id": "facts-78",
@@ -7420,7 +7420,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Memory"
     },
     {
       "id": "facts-79",
@@ -7432,7 +7432,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Without alcohol, it is easier for the brain to retain information — memory gradually strengthens over time."
     },
     {
       "id": "facts-80",
@@ -7444,7 +7444,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Attention"
     },
     {
       "id": "facts-81",
@@ -7456,7 +7456,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term abstinence helps restore sustained attention and focus."
     },
     {
       "id": "facts-82",
@@ -7468,7 +7468,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Oral cavity"
     },
     {
       "id": "facts-83",
@@ -7480,7 +7480,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol reduces the long-term risk of oral cancer."
     },
     {
       "id": "facts-84",
@@ -7492,7 +7492,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Esophagus"
     },
     {
       "id": "facts-85",
@@ -7504,7 +7504,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol reduces the long-term risk of esophageal cancer."
     },
     {
       "id": "facts-86",
@@ -7516,7 +7516,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Memory blackouts"
     },
     {
       "id": "facts-87",
@@ -7528,7 +7528,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "During an alcohol-induced blackout, a person may remain conscious and talk. At the same time, some of what is happening is not retained in memory."
     },
     {
       "id": "facts-88",
@@ -7540,7 +7540,7 @@
           "column": 191
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People who are markedly intoxicated"
     },
     {
       "id": "facts-89",
@@ -7552,7 +7552,7 @@
           "column": 223
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A memory blackout is different from losing consciousness."
     },
     {
       "id": "facts-90",
@@ -7564,7 +7564,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Coordination"
     },
     {
       "id": "facts-91",
@@ -7576,7 +7576,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol interferes with the brain's coordination of movements. Therefore, when intoxicated, it may be difficult to maintain balance or move precisely."
     },
     {
       "id": "facts-92",
@@ -7588,7 +7588,7 @@
           "column": 183
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People after alcohol consumption"
     },
     {
       "id": "facts-93",
@@ -7600,7 +7600,7 @@
           "column": 210
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The effect depends on the circumstances and amount."
     },
     {
       "id": "facts-94",
@@ -7612,7 +7612,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Nerves"
     },
     {
       "id": "facts-95",
@@ -7624,7 +7624,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term consumption of large amounts of alcohol is associated with peripheral nerve damage. Numbness and tingling in the limbs are possible."
     },
     {
       "id": "facts-96",
@@ -7648,7 +7648,7 @@
           "column": 213
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with long-term high alcohol consumption"
     },
     {
       "id": "facts-97",
@@ -7660,7 +7660,7 @@
           "column": 218
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "These symptoms can also have other causes."
     },
     {
       "id": "facts-98",
@@ -7672,7 +7672,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Heart rhythm"
     },
     {
       "id": "facts-99",
@@ -7684,7 +7684,7 @@
           "column": 62
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A large amount of alcohol on one occasion is associated with a higher likelihood of atrial fibrillation, a type of heart rhythm disorder."
     },
     {
       "id": "facts-100",
@@ -7696,7 +7696,7 @@
           "column": 201
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with episodes of high alcohol consumption"
     },
     {
       "id": "facts-101",
@@ -7708,7 +7708,7 @@
           "column": 243
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This does not determine the cause of palpitations in a particular person."
     },
     {
       "id": "facts-102",
@@ -7720,7 +7720,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Heart muscle"
     },
     {
       "id": "facts-103",
@@ -7732,7 +7732,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "With long-term consumption of large amounts, alcohol can weaken the heart muscle and impair its ability to pump blood."
     },
     {
       "id": "facts-104",
@@ -7744,7 +7744,7 @@
           "column": 241
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A doctor assesses the condition of the heart."
     },
     {
       "id": "facts-105",
@@ -7756,7 +7756,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Stroke"
     },
     {
       "id": "facts-106",
@@ -7768,7 +7768,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol consumption is associated with stroke risk. One pathway involves alcohol's effect on blood pressure."
     },
     {
       "id": "facts-107",
@@ -7780,7 +7780,7 @@
           "column": 152
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults in health studies"
     },
     {
       "id": "facts-108",
@@ -7792,7 +7792,7 @@
           "column": 189
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The type of stroke and level of risk depend on many factors."
     },
     {
       "id": "facts-109",
@@ -7804,7 +7804,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Fat in the liver"
     },
     {
       "id": "facts-110",
@@ -7816,7 +7816,7 @@
           "column": 52
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "With high alcohol consumption, fat may accumulate in the liver due to changes in its metabolism."
     },
     {
       "id": "facts-111",
@@ -7832,7 +7832,7 @@
           "column": 177
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with high alcohol consumption"
     },
     {
       "id": "facts-112",
@@ -7844,7 +7844,7 @@
           "column": 182
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Fat accumulation can also have other causes."
     },
     {
       "id": "facts-113",
@@ -7856,7 +7856,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Liver scarring"
     },
     {
       "id": "facts-114",
@@ -7868,7 +7868,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "In cirrhosis, healthy liver tissue is partially replaced by scar tissue. Long-term alcohol use may be one of the causes."
     },
     {
       "id": "facts-115",
@@ -7880,7 +7880,7 @@
           "column": 183
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with chronic liver damage"
     },
     {
       "id": "facts-116",
@@ -7892,7 +7892,7 @@
           "column": 223
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "An examination is needed to determine the cause and stage."
     },
     {
       "id": "facts-117",
@@ -7904,7 +7904,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Pancreas"
     },
     {
       "id": "facts-118",
@@ -7916,7 +7916,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol may contribute to inflammation of the pancreas. Acute episodes and chronic disease are different."
     },
     {
       "id": "facts-119",
@@ -7928,7 +7928,7 @@
           "column": 209
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol is one cause of pancreatitis."
     },
     {
       "id": "facts-120",
@@ -7940,7 +7940,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Intestinal barrier"
     },
     {
       "id": "facts-121",
@@ -7952,7 +7952,7 @@
           "column": 55
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "High alcohol consumption can impair the intestinal barrier function. This is one pathway of inflammation in alcohol-related liver disease."
     },
     {
       "id": "facts-122",
@@ -7964,7 +7964,7 @@
           "column": 204
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with high alcohol consumption and clinical studies"
     },
     {
       "id": "facts-123",
@@ -7976,7 +7976,7 @@
           "column": 263
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Mechanistic data cannot be extrapolated to individual outcomes."
     },
     {
       "id": "facts-124",
@@ -7988,7 +7988,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Digestion"
     },
     {
       "id": "facts-125",
@@ -8000,7 +8000,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol may contribute to the reflux of stomach contents into the esophagus. In some people, this manifests as heartburn."
     },
     {
       "id": "facts-126",
@@ -8012,7 +8012,7 @@
           "column": 161
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with reflux symptoms"
     },
     {
       "id": "facts-127",
@@ -8024,7 +8024,7 @@
           "column": 191
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The causes of heartburn vary."
     },
     {
       "id": "facts-128",
@@ -8036,7 +8036,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Protection against infections"
     },
     {
       "id": "facts-129",
@@ -8048,7 +8048,7 @@
           "column": 69
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term high alcohol consumption impairs some immune responses and is associated with a greater risk of respiratory infections."
     },
     {
       "id": "facts-130",
@@ -8060,7 +8060,7 @@
           "column": 238
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other conditions also affect infection risk."
     },
     {
       "id": "facts-131",
@@ -8072,7 +8072,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Overdose"
     },
     {
       "id": "facts-132",
@@ -8084,7 +8084,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Blood alcohol concentration may rise after a person has stopped drinking. Dangerous symptoms require immediate help."
     },
     {
       "id": "facts-133",
@@ -8096,7 +8096,7 @@
           "column": 179
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with suspected alcohol overdose"
     },
     {
       "id": "facts-134",
@@ -8108,7 +8108,7 @@
           "column": 227
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This mechanism cannot predict individual timing or severity."
     },
     {
       "id": "facts-135",
@@ -8120,7 +8120,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Airways"
     },
     {
       "id": "facts-136",
@@ -8132,7 +8132,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "In severe alcohol overdose, the gag reflex that protects the airways becomes weaker. If a person is difficult to wake, call an ambulance immediately."
     },
     {
       "id": "facts-137",
@@ -8144,7 +8144,7 @@
           "column": 191
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with severe alcohol overdose"
     },
     {
       "id": "facts-138",
@@ -8156,7 +8156,7 @@
           "column": 233
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "If overdose is suspected, help from an emergency dispatcher is needed."
     },
     {
       "id": "facts-139",
@@ -8168,7 +8168,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Injuries from falls"
     },
     {
       "id": "facts-140",
@@ -8180,7 +8180,7 @@
           "column": 52
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A large amount of alcohol on one occasion is associated with the risk of falls and injuries. The situation and surroundings also affect the risk."
     },
     {
       "id": "facts-141",
@@ -8192,7 +8192,7 @@
           "column": 169
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with an episode of high alcohol consumption"
     },
     {
       "id": "facts-142",
@@ -8204,7 +8204,7 @@
           "column": 210
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A population-level association without an assessment of a specific fall."
     },
     {
       "id": "facts-143",
@@ -8216,7 +8216,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Water safety"
     },
     {
       "id": "facts-144",
@@ -8228,7 +8228,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol consumption is associated with drowning risk. This also applies to situations near water where it is easy to lose balance."
     },
     {
       "id": "facts-145",
@@ -8240,7 +8240,7 @@
           "column": 184
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People near or on water"
     },
     {
       "id": "facts-146",
@@ -8252,7 +8252,7 @@
           "column": 215
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Injury-risk data are not a substitute for safety measures."
     },
     {
       "id": "facts-147",
@@ -8264,7 +8264,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Hypothermia"
     },
     {
       "id": "facts-148",
@@ -8276,7 +8276,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "After consuming a large amount of alcohol, the risk of hypothermia increases. Outdoor conditions can make this risk higher."
     },
     {
       "id": "facts-149",
@@ -8288,7 +8288,7 @@
           "column": 171
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with high alcohol consumption on one occasion"
     },
     {
       "id": "facts-150",
@@ -8300,7 +8300,7 @@
           "column": 211
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The degree of cooling depends on the environment and the person's condition."
     },
     {
       "id": "facts-151",
@@ -8312,7 +8312,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Road traffic injuries"
     },
     {
       "id": "facts-152",
@@ -8324,7 +8324,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol-related road incidents also harm people who have not consumed alcohol themselves. The risk extends to passengers and other road users."
     },
     {
       "id": "facts-153",
@@ -8336,7 +8336,7 @@
           "column": 208
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Road users"
     },
     {
       "id": "facts-154",
@@ -8348,7 +8348,7 @@
           "column": 240
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Summary of WHO data on consequences for other people."
     },
     {
       "id": "facts-155",
@@ -8360,7 +8360,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sedative medications"
     },
     {
       "id": "facts-156",
@@ -8372,7 +8372,7 @@
           "column": 64
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol combined with certain sedative medications may suppress breathing more strongly. The interaction risk depends on the medication."
     },
     {
       "id": "facts-157",
@@ -8384,7 +8384,7 @@
           "column": 199
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People taking sedative medications"
     },
     {
       "id": "facts-158",
@@ -8396,7 +8396,7 @@
           "column": 241
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Specific medications should be checked with a doctor or pharmacist."
     },
     {
       "id": "facts-159",
@@ -8408,7 +8408,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Medication interactions"
     },
     {
       "id": "facts-160",
@@ -8420,7 +8420,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol may increase the risk of gastrointestinal bleeding when combined with certain anti-inflammatory medications."
     },
     {
       "id": "facts-161",
@@ -8432,7 +8432,7 @@
           "column": 184
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People taking anti-inflammatory medications"
     },
     {
       "id": "facts-162",
@@ -8444,7 +8444,7 @@
           "column": 236
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The extent of the risk depends on the medication and health condition."
     },
     {
       "id": "facts-163",
@@ -8456,7 +8456,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Blood sugar"
     },
     {
       "id": "facts-164",
@@ -8468,7 +8468,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol may increase the risk of low blood sugar in people taking certain diabetes medications."
     },
     {
       "id": "facts-165",
@@ -8480,7 +8480,7 @@
           "column": 160
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with diabetes taking medication"
     },
     {
       "id": "facts-166",
@@ -8492,7 +8492,7 @@
           "column": 202
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Individual recommendations are determined by the treating specialist."
     },
     {
       "id": "facts-167",
@@ -8504,7 +8504,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Child development"
     },
     {
       "id": "facts-168",
@@ -8516,7 +8516,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Exposure to alcohol during pregnancy may affect a child's development. Some consequences become apparent later."
     },
     {
       "id": "facts-169",
@@ -8528,7 +8528,7 @@
           "column": 189
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Pregnancy and prenatal exposure"
     },
     {
       "id": "facts-170",
@@ -8540,7 +8540,7 @@
           "column": 234
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This fact does not predict the outcome of an individual pregnancy."
     },
     {
       "id": "facts-171",
@@ -8552,7 +8552,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Pregnancy and timing of birth"
     },
     {
       "id": "facts-172",
@@ -8564,7 +8564,7 @@
           "column": 62
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol consumption during pregnancy is associated, among other things, with the risk of premature birth."
     },
     {
       "id": "facts-173",
@@ -8576,7 +8576,7 @@
           "column": 161
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Pregnant people"
     },
     {
       "id": "facts-174",
@@ -8588,7 +8588,7 @@
           "column": 175
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Data on increased risk do not provide an individual prognosis."
     },
     {
       "id": "facts-175",
@@ -8600,7 +8600,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Breast"
     },
     {
       "id": "facts-176",
@@ -8612,7 +8612,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Breast cancer is among the cancers whose risk increases with alcohol consumption."
     },
     {
       "id": "facts-177",
@@ -8628,7 +8628,7 @@
           "column": 129
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults in epidemiological studies"
     },
     {
       "id": "facts-178",
@@ -8640,7 +8640,7 @@
           "column": 190
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Individual risk depends on many factors."
     },
     {
       "id": "facts-179",
@@ -8652,7 +8652,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Colon"
     },
     {
       "id": "facts-180",
@@ -8664,7 +8664,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol consumption is associated with an increased risk of colon and rectal cancer."
     },
     {
       "id": "facts-181",
@@ -8676,7 +8676,7 @@
           "column": 176
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Risk data are not used for self-diagnosis."
     },
     {
       "id": "facts-182",
@@ -8688,7 +8688,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Ethanol metabolism"
     },
     {
       "id": "facts-183",
@@ -8700,7 +8700,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "When ethanol is metabolized, acetaldehyde is formed. Its ability to damage DNA helps explain the association between alcohol and some cancers."
     },
     {
       "id": "facts-184",
@@ -8712,7 +8712,7 @@
           "column": 191
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "General information about ethanol metabolism"
     },
     {
       "id": "facts-185",
@@ -8724,7 +8724,7 @@
           "column": 231
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The mechanism does not determine the likelihood of disease in a particular person."
     },
     {
       "id": "facts-186",
@@ -8736,7 +8736,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Bones"
     },
     {
       "id": "facts-187",
@@ -8748,7 +8748,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term high alcohol consumption may impair bone health. Changes in bone tissue and the risk of falls make different contributions to fractures."
     },
     {
       "id": "facts-188",
@@ -8764,7 +8764,7 @@
           "column": 206
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "People with chronic high alcohol consumption"
     },
     {
       "id": "facts-189",
@@ -8776,7 +8776,7 @@
           "column": 220
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Age, nutrition and other factors also affect bone health."
     },
     {
       "id": "facts-190",
@@ -8788,7 +8788,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Nutrients"
     },
     {
       "id": "facts-191",
@@ -8800,7 +8800,7 @@
           "column": 68
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term high alcohol consumption may impair nutrition and absorption of some vitamins. One example is thiamine, which is important for the nervous system."
     },
     {
       "id": "facts-192",
@@ -8812,7 +8812,7 @@
           "column": 256
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Deficiencies are assessed by a specialist."
     },
     {
       "id": "facts-193",
@@ -8824,7 +8824,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Muscle strength"
     },
     {
       "id": "facts-194",
@@ -8836,7 +8836,7 @@
           "column": 56
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term high alcohol consumption may be associated with weakened muscles. This differs from a short-term decline in coordination during intoxication."
     },
     {
       "id": "facts-195",
@@ -8848,7 +8848,7 @@
           "column": 250
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Muscle weakness has many causes."
     },
     {
       "id": "facts-196",
@@ -8860,7 +8860,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Access to help"
     },
     {
       "id": "facts-197",
@@ -8872,7 +8872,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "WHO includes brief counseling and access to treatment among measures to reduce alcohol-related harm. Available options can be discussed with a healthcare professional."
     },
     {
       "id": "facts-198",
@@ -8884,7 +8884,7 @@
           "column": 198
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Adults who need support"
     },
     {
       "id": "facts-199",
@@ -8896,7 +8896,7 @@
           "column": 235
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Service availability depends on the country and region."
     },
     {
       "id": "facts-200",
@@ -8908,7 +8908,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "First days (0–7 days)"
     },
     {
       "id": "facts-201",
@@ -8924,7 +8924,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "First days"
     },
     {
       "id": "facts-202",
@@ -8936,7 +8936,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The body is adjusting; sleep can be interrupted. Withdrawal symptoms require assessment by a doctor."
     },
     {
       "id": "facts-203",
@@ -8948,7 +8948,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "First weeks (1–4 weeks)"
     },
     {
       "id": "facts-204",
@@ -8964,7 +8964,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "First weeks"
     },
     {
       "id": "facts-205",
@@ -8976,7 +8976,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Giving up alcohol helps regularize sleep and increases morning energy and calm."
     },
     {
       "id": "facts-206",
@@ -8988,7 +8988,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "1–3 months (30–90 days)"
     },
     {
       "id": "facts-207",
@@ -9004,7 +9004,7 @@
           "column": 8
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "1–3 months"
     },
     {
       "id": "facts-208",
@@ -9016,7 +9016,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Strain on the liver and blood vessels decreases, making it easier for the body to regulate blood pressure, blood sugar and weight."
     },
     {
       "id": "facts-209",
@@ -9028,7 +9028,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Several months (3–6 months)"
     },
     {
       "id": "facts-210",
@@ -9044,7 +9044,7 @@
           "column": 84
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "3–6 months"
     },
     {
       "id": "facts-211",
@@ -9056,7 +9056,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Well-being and sexual health gradually improve, while memory and attention become more stable over time."
     },
     {
       "id": "facts-212",
@@ -9068,7 +9068,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Six months and beyond (6–12 months)"
     },
     {
       "id": "facts-213",
@@ -9080,7 +9080,7 @@
           "column": 85
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Six months"
     },
     {
       "id": "facts-214",
@@ -9092,7 +9092,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Around the six-month mark and beyond, memory, concentration and the usual rhythm of life without alcohol improve more noticeably."
     },
     {
       "id": "facts-215",
@@ -9104,7 +9104,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "One year and long term (12+ months)"
     },
     {
       "id": "facts-216",
@@ -9116,7 +9116,7 @@
           "column": 82
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "One year and beyond"
     },
     {
       "id": "facts-217",
@@ -9128,7 +9128,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Long-term abstinence reduces long-term health risks, including those for the oral cavity and esophagus."
     },
     {
       "id": "facts-218",
@@ -9144,7 +9144,7 @@
           "column": 91
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "1 month"
     },
     {
       "id": "facts-219",
@@ -9160,7 +9160,7 @@
           "column": 108
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Around the one-month mark, strain on the liver and blood vessels decreases, making it easier for the body to regulate blood pressure and weight."
     },
     {
       "id": "facts-220",
@@ -9172,7 +9172,7 @@
           "column": 105
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Over the coming months, well-being, sexual health, memory and attention improve over time."
     },
     {
       "id": "facts-221",
@@ -9184,7 +9184,7 @@
           "column": 8
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Several months"
     },
     {
       "id": "facts-222",
@@ -9200,7 +9200,7 @@
           "column": 89
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "1 year and beyond"
     },
     {
       "id": "facts-223",
@@ -9212,7 +9212,7 @@
           "column": 114
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "With long-term abstinence, memory and concentration strengthen more noticeably and long-term health risks decrease."
     },
     {
       "id": "facts-224",
@@ -9224,7 +9224,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Six months and beyond"
     },
     {
       "id": "facts-225",
@@ -9236,7 +9236,7 @@
           "column": 113
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "With long-term abstinence, attention and memory continue to strengthen, and the risks of serious illnesses decrease."
     },
     {
       "id": "facts-226",
@@ -9248,7 +9248,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A year and longer"
     },
     {
       "id": "ideas-1",
