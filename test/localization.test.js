@@ -9,6 +9,14 @@ import {resolveLanguage} from '../src/locale.js';
 import {duration,view} from '../src/en/views.js';
 import {zoneLabel} from '../src/en/time.js';
 import {TelegramError} from '../src/telegram.js';
+import * as ruFacts from '../content/facts.js';
+import * as enFacts from '../src/en/content/facts.js';
+import * as ruIdeas from '../content/ideas.js';
+import * as enIdeas from '../src/en/content/ideas.js';
+import {awardCatalog as ruAwards} from '../content/achievements.js';
+import {awardCatalog as enAwards} from '../src/en/content/achievements.js';
+import * as ruSafety from '../src/safety.js';
+import * as enSafety from '../src/en/safety.js';
 
 const now=Date.parse('2026-03-10T08:00:00Z'),origin='https://local.example';
 const token='synthetic-token',secret='synthetic-secret';
@@ -20,7 +28,10 @@ before(async()=>{
     const sql=await readFile(new URL('../migrations/'+name,import.meta.url),'utf8');
     await DB.batch(sql.split(';').map(s=>s.trim()).filter(Boolean).map(s=>DB.prepare(s)));
   }
-  await DB.prepare("INSERT INTO users(id,generation,fsm,neutral) VALUES(900099,'legacy','{}',1)").run();
+  await DB.prepare("INSERT INTO users(id,generation,fsm,neutral,profile) VALUES(900099,'legacy','{}',1,?)").bind(JSON.stringify({zone:'UTC',historyZone:'UTC',medicalHold:true,frequency:'off'})).run();
+  await DB.prepare("INSERT INTO abstinence_intervals(user_id,start,end,precision) VALUES(900099,1000,NULL,'minute')").run();
+  await DB.prepare("INSERT INTO achievements(user_id,days) VALUES(900099,1)").run();
+  await DB.prepare("INSERT INTO delivery_outbox(user_id,update_id,sequence,body,status,due_at,attempts,created_at) VALUES(900099,42,0,?,'retry',1000,1,1000)").bind(JSON.stringify({chat_id:900099,text:'Твой отчёт готов'})).run();
   const sql=await readFile(new URL('../migrations/0004_user_language.sql',import.meta.url),'utf8');
   await DB.batch(sql.split(';').map(s=>s.trim()).filter(Boolean).map(s=>DB.prepare(s)));
 });
@@ -66,6 +77,9 @@ const history=s=>JSON.stringify({historyZone:s.profile.historyZone,intervals:s.i
 test('Additive language migration and locale fallback',async()=>{
   const legacy=await load(DB,900099);
   assert.equal(legacy.user.language,'ru');assert.equal(legacy.user.language_manual,0);assert.equal(legacy.neutral,true);
+  assert.deepEqual(legacy.profile,{zone:'UTC',historyZone:'UTC',medicalHold:true,frequency:'off'});
+  assert.equal(legacy.intervals.length,1);assert.deepEqual([...legacy.awards],[1]);
+  assert.equal(JSON.parse((await DB.prepare('SELECT body FROM delivery_outbox WHERE user_id=900099').first()).body).text,'Твой отчёт готов');
   assert.equal(resolveLanguage('en-GB','ru',false),'en');
   assert.equal(resolveLanguage('de','en',false),'ru');
   assert.equal(resolveLanguage(undefined,'en',false),'en');
@@ -147,4 +161,59 @@ test('Language change does not rewrite pending outbox payload or profile/history
   const after=await load(DB,id);assert.deepEqual(after.profile,before.profile);assert.equal(history(after),history(before));
   const still=await DB.prepare("SELECT body,status FROM delivery_outbox WHERE user_id=? AND status='retry'").bind(id).first();
   assert.deepEqual(still,queued);
+});
+
+test('English grouping and prefix currency do not silently reduce amounts',async()=>{
+  const id=900007,s=session(id);await register(s);
+  await s.nav('edit.habit');await s.press('💰 Money only');await s.press('Per week');await s.send('RUB 1,200');await s.press('✅ Save');
+  let state=await load(DB,id);assert.equal(state.habits.at(-1).budget,120000);
+  await s.nav('edit.habit');await s.press('📊 Full statistics');await s.press('Beer');await s.press('On weekends');await s.press('Other volume');await s.send('1,500 mL');
+  await s.press('5%');await s.send('1,200 RUB');await s.press('✅ Save');
+  state=await load(DB,id);const row=state.habits.at(-1).items[0];assert.equal(row.ml,1500);assert.equal(row.price,120000);
+});
+test('Parallel locale routing has no cross-user language leakage',async()=>{
+  const a=session(900008,'en-GB'),b=session(900009,'ru');
+  const [en,ru]=await Promise.all([a.send('/start'),b.send('/start')]);
+  assert.match(en[0].text,/Happiness without alcohol/);assert.match(ru[0].text,/Счастье без алкоголя/);
+  const [p,q]=await Promise.all([load(DB,900008),load(DB,900009)]);
+  assert.equal(p.user.language,'en');assert.equal(q.user.language,'ru');
+});
+test('Mini App concurrent duplicate confirmation and cross-account nonce isolation',async()=>{
+  const id=900010,s=session(id);await start(s);
+  const nonce=miniNonce(s),at=s.clock(),init=await sign(id,at);
+  const other=session(id+1);await start(other);
+  const multi={...env(id),ALLOWED_CHAT_IDS:id+','+(id+1)};
+  assert.equal((await timezoneConfirmation(miniRequest(await sign(id+1,at),nonce,'UTC'),multi,at,async()=>{})).status,409);
+  const messages=[];
+  const api=async(_,method,body)=>{if(method==='sendMessage')messages.push(body);};
+  const out=await Promise.all([timezoneConfirmation(miniRequest(init,nonce,'UTC'),multi,at,api),timezoneConfirmation(miniRequest(init,nonce,'UTC'),multi,at,api)]);
+  assert.deepEqual(out.map(r=>r.status).sort(),[204,409]);
+  assert.equal(messages.length,1);
+  const state=await load(DB,id);assert.equal(state.fsm.step,'date');assert.equal(state.fsm.zone,'UTC');
+  assert.equal((await load(DB,id+1)).fsm.step,'zone');
+});
+test('Medical source IDs, review statuses, periods, rotations and safety predicates are identical',()=>{
+  const nontext=({category,text,population,limitations,duration,evidence,...rest})=>rest;
+  for(const key of ['facts','recoveryFacts','healthRotation','safeHealthRotation']){
+    assert.deepEqual(enFacts[key].map(nontext),ruFacts[key].map(nontext),key);
+  }
+  assert.deepEqual(Object.keys(enFacts.sources),Object.keys(ruFacts.sources));
+  for(const key of Object.keys(ruFacts.sources))assert.equal(enFacts.sources[key][2],ruFacts.sources[key][2],key);
+  const stage=({title,shortTitle,summary,...rest})=>rest;
+  assert.deepEqual(enFacts.recoveryStages.map(stage),ruFacts.recoveryStages.map(stage));
+  const period=([min,_,ids,horizon])=>[min,ids,horizon?.targetDays??null];
+  assert.deepEqual(enFacts.recoveryPeriods.map(period),ruFacts.recoveryPeriods.map(period));
+  assert.deepEqual(enIdeas.ideas.map(({text,...row})=>row),ruIdeas.ideas.map(({text,...row})=>row));
+  assert.deepEqual(enIdeas.supportiveIdeas.map(x=>x.id),ruIdeas.supportiveIdeas.map(x=>x.id));
+  assert.deepEqual(Object.entries(enIdeas.cravings).map(([k,v])=>[k,v.length]),Object.entries(ruIdeas.cravings).map(([k,v])=>[k,v.length]));
+  assert.deepEqual(Object.keys(enAwards),Object.keys(ruAwards));
+  for(const key of Object.keys(ruAwards))assert.equal(enAwards[key][0],ruAwards[key][0]);
+  for(const profile of [null,{}, {medicalHold:true},{medicalHold:false},{trackingPaused:true},{trackingPaused:false}]){
+    for(const neutral of [false,true])assert.equal(enSafety.hasMedicalRisk({profile,neutral}),ruSafety.hasMedicalRisk({profile,neutral}));
+  }
+  assert.match(enSafety.symptoms,/seizures, hallucinations, severe confusion or sudden deterioration/);
+  assert.match(enSafety.symptoms,/\*\*medical assessment is needed today\*\*/);
+  assert.match(enSafety.emergencyNumbers,/112 or 103/);
+  assert.match(enSafety.risk,/call an ambulance immediately/);
+  assert.match(enSafety.emergency,/\*\*Call an ambulance immediately\*\*/);
 });

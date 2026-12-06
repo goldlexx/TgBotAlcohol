@@ -46,6 +46,8 @@ jobs:
           node tools/localization/capture-ru.mjs --en
           node tools/localization/compare-runtime.mjs
       - name: Local worker bundle validation
+        env:
+          WRANGLER_SEND_METRICS: 'false'
         run: npx --no-install wrangler deploy --dry-run --config wrangler.test.jsonc --outdir /tmp/alcohol-bundle
       - name: Require all test assertions to pass
         if: always()

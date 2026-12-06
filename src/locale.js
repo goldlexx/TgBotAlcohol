@@ -23,12 +23,13 @@ function decorate(response,state,env,now,previousToken){
   if(!response)return response;
   const lang=state.language;
   if(timezoneForm(state.fsm)&&appOrigin(env)){
-    if(state.fsm.token!==previousToken||!state.fsm.nonce||state.fsm.timezone_expires<=now){
+    const formVisible=response.buttons?.some(row=>row.some(b=>b.callback_data?.startsWith(state.fsm.token+':')));
+    if(formVisible&&(state.fsm.token!==previousToken||!state.fsm.nonce||state.fsm.timezone_expires<=now)){
       state.fsm=timezoneState(state.fsm,env,now);
       state.changed=true;
     }
     const button=timezoneButton(env,state.fsm,now,lang);
-    if(button&&response.buttons?.some(row=>row.some(b=>b.callback_data?.startsWith(state.fsm.token+':')))){
+    if(button&&formVisible){
       response={...response,buttons:[[button],...response.buttons]};
     }
   }else if(state.fsm?.nonce||state.fsm?.timezone_expires){

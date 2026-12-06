@@ -88,7 +88,7 @@ export const reportMetrics = ['grams', 'calories'];
 const portion = ["serving", "servings", "servings"];
 const litersNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 const drinkGenitives = { beer: "beer", wine: "wine", sparkling: "sparkling wine", vodka: "vodka",
-  whisky: "whisky", brandy: "brandy", cocktail: "cocktail", other: "other drink" };
+  whisky: "whisky", brandy: "cognac", cocktail: "cocktail", other: "another drink" };
 function drinkLine(key, amount) {
   const [drink, ml] = JSON.parse(key);
   const name = drinkGenitives[drink];
