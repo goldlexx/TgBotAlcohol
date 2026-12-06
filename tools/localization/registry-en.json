@@ -20,7 +20,7 @@
           "column": 53
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 My progress"
     },
     {
       "id": "views-2",
@@ -32,7 +32,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🆘 I want a drink"
     },
     {
       "id": "views-3",
@@ -48,7 +48,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🫀 Recovery"
     },
     {
       "id": "views-4",
@@ -60,7 +60,7 @@
           "column": 5
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ Life without alcohol"
     },
     {
       "id": "views-5",
@@ -76,7 +76,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🏆 Achievements"
     },
     {
       "id": "views-6",
@@ -88,7 +88,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚙️ Settings"
     },
     {
       "id": "views-7",
@@ -100,7 +100,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Back"
     },
     {
       "id": "views-8",
@@ -112,7 +112,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ I feel unwell"
     },
     {
       "id": "views-9",
@@ -124,7 +124,7 @@
           "column": 66
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🚑 Emergency help"
     },
     {
       "id": "views-10",
@@ -136,7 +136,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Main menu"
     },
     {
       "id": "views-11",
@@ -148,7 +148,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Where to seek help"
     },
     {
       "id": "views-12",
@@ -160,7 +160,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔬 Details and sources"
     },
     {
       "id": "views-13",
@@ -172,7 +172,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ **If you have withdrawal symptoms**, seek medical help."
     },
     {
       "id": "views-14",
@@ -184,7 +184,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **I DON'T DRINK | Happiness without alcohol**\n\nThere is something new to discover in life without alcohol.\n\nTrack your progress, notice positive changes and find new ways to enjoy life.\n\nFree. No ads. No judgment."
     },
     {
       "id": "views-15",
@@ -208,7 +208,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ Start"
     },
     {
       "id": "views-16",
@@ -220,7 +220,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🆘 Help now"
     },
     {
       "id": "views-17",
@@ -232,7 +232,7 @@
           "column": 70
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 About my data"
     },
     {
       "id": "views-18",
@@ -244,7 +244,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🆘 **Help now**\n\nIf you feel physically unwell or need urgent help, choose the appropriate option."
     },
     {
       "id": "views-19",
@@ -256,7 +256,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "I want a drink"
     },
     {
       "id": "views-20",
@@ -268,7 +268,7 @@
           "column": 69
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 My data"
     },
     {
       "id": "views-21",
@@ -280,7 +280,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🚑 **Emergency help**\n\n"
     },
     {
       "id": "views-22",
@@ -292,7 +292,7 @@
           "column": 3
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Call an ambulance immediately** in case of seizures, hallucinations, severe confusion or sudden deterioration.\n"
     },
     {
       "id": "views-23",
@@ -304,7 +304,7 @@
           "column": 3
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Seek medical assessment today** if you have tremors, sweating, nausea or severe anxiety after taking a break from or reducing alcohol. Also seek assessment today if you have other symptoms or doubts."
     },
     {
       "id": "views-24",
@@ -316,7 +316,7 @@
           "column": 3
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Abruptly stopping alcohol use when dependent can be dangerous.** If you are still drinking, discuss changes with a doctor beforehand. If you have already taken a break or reduced your drinking, seek medical assessment today."
     },
     {
       "id": "views-25",
@@ -328,7 +328,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ **I feel physically unwell**\n\n"
     },
     {
       "id": "views-26",
@@ -340,7 +340,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Disable notifications"
     },
     {
       "id": "views-27",
@@ -352,7 +352,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "24 hours"
     },
     {
       "id": "views-28",
@@ -364,7 +364,7 @@
           "column": 86
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " years"
     },
     {
       "id": "views-29",
@@ -376,7 +376,7 @@
           "column": 95
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " years"
     },
     {
       "id": "views-30",
@@ -392,7 +392,7 @@
           "column": 33
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "day"
     },
     {
       "id": "views-31",
@@ -408,7 +408,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "days"
     },
     {
       "id": "views-32",
@@ -424,7 +424,7 @@
           "column": 59
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "days"
     },
     {
       "id": "views-33",
@@ -436,7 +436,7 @@
           "column": 53
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "less than an hour"
     },
     {
       "id": "views-34",
@@ -448,7 +448,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "hour"
     },
     {
       "id": "views-35",
@@ -460,7 +460,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "hours"
     },
     {
       "id": "views-36",
@@ -472,7 +472,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "hours"
     },
     {
       "id": "views-37",
@@ -484,7 +484,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "A drinking episode is currently ongoing."
     },
     {
       "id": "views-38",
@@ -496,7 +496,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The days of your previous schedule are unknown. Choose the days again."
     },
     {
       "id": "views-39",
@@ -508,7 +508,7 @@
           "column": 104
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "There is no active tracking period."
     },
     {
       "id": "views-40",
@@ -520,7 +520,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Automatic reports are paused.** "
     },
     {
       "id": "views-41",
@@ -532,7 +532,7 @@
           "column": 69
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " Manual reports and statistics are available."
     },
     {
       "id": "views-42",
@@ -544,7 +544,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " without alcohol**"
     },
     {
       "id": "views-43",
@@ -560,7 +560,7 @@
           "column": 86
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " (partial)"
     },
     {
       "id": "views-44",
@@ -572,7 +572,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Based on entered expenses: **"
     },
     {
       "id": "views-45",
@@ -584,7 +584,7 @@
           "column": 34
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "less than "
     },
     {
       "id": "views-46",
@@ -596,7 +596,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Saved: **"
     },
     {
       "id": "views-47",
@@ -608,7 +608,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Until the milestone — **"
     },
     {
       "id": "views-48",
@@ -620,7 +620,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 Next milestone — **"
     },
     {
       "id": "views-49",
@@ -632,7 +632,7 @@
           "column": 3
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Stage: "
     },
     {
       "id": "views-50",
@@ -644,7 +644,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "start"
     },
     {
       "id": "views-51",
@@ -656,7 +656,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Savings"
     },
     {
       "id": "views-52",
@@ -668,7 +668,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Drinks not consumed"
     },
     {
       "id": "views-53",
@@ -680,7 +680,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Sober weekends"
     },
     {
       "id": "views-54",
@@ -692,7 +692,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Total sober days"
     },
     {
       "id": "views-55",
@@ -704,7 +704,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Pure ethanol"
     },
     {
       "id": "views-56",
@@ -716,7 +716,7 @@
           "column": 64
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Calories"
     },
     {
       "id": "views-57",
@@ -728,7 +728,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "serving"
     },
     {
       "id": "views-58",
@@ -740,7 +740,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "servings"
     },
     {
       "id": "views-59",
@@ -752,7 +752,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "servings"
     },
     {
       "id": "views-60",
@@ -764,7 +764,7 @@
           "column": 32
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "beer"
     },
     {
       "id": "views-61",
@@ -776,7 +776,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "wine"
     },
     {
       "id": "views-62",
@@ -788,7 +788,7 @@
           "column": 65
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "sparkling wine"
     },
     {
       "id": "views-63",
@@ -800,7 +800,7 @@
           "column": 90
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "vodka"
     },
     {
       "id": "views-64",
@@ -812,7 +812,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "whisky"
     },
     {
       "id": "views-65",
@@ -824,7 +824,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "brandy"
     },
     {
       "id": "views-66",
@@ -836,7 +836,7 @@
           "column": 49
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "cocktail"
     },
     {
       "id": "views-67",
@@ -848,7 +848,7 @@
           "column": 68
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "other drink"
     },
     {
       "id": "views-68",
@@ -860,7 +860,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "glass"
     },
     {
       "id": "views-69",
@@ -872,7 +872,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "glasses"
     },
     {
       "id": "views-70",
@@ -884,7 +884,7 @@
           "column": 60
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "glasses"
     },
     {
       "id": "views-71",
@@ -896,7 +896,7 @@
           "column": 100
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "** (150 mL each)"
     },
     {
       "id": "views-72",
@@ -908,7 +908,7 @@
           "column": 89
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " L"
     },
     {
       "id": "views-73",
@@ -920,7 +920,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " mL"
     },
     {
       "id": "views-74",
@@ -932,7 +932,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "less than 1 mL"
     },
     {
       "id": "views-75",
@@ -944,7 +944,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " at "
     },
     {
       "id": "views-76",
@@ -956,7 +956,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " · type not specified"
     },
     {
       "id": "views-77",
@@ -968,7 +968,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Less than one serving**"
     },
     {
       "id": "views-78",
@@ -980,7 +980,7 @@
           "column": 64
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Specify the drink"
     },
     {
       "id": "views-79",
@@ -992,7 +992,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nAnother "
     },
     {
       "id": "views-80",
@@ -1004,7 +1004,7 @@
           "column": 79
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " in detailed statistics"
     },
     {
       "id": "views-81",
@@ -1016,7 +1016,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " Not consumed"
     },
     {
       "id": "views-82",
@@ -1028,7 +1028,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🥤 Not consumed"
     },
     {
       "id": "views-83",
@@ -1040,7 +1040,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🥤 Servings not consumed"
     },
     {
       "id": "views-84",
@@ -1052,7 +1052,7 @@
           "column": 73
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " · not yet counted"
     },
     {
       "id": "views-85",
@@ -1064,7 +1064,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Older entries may have a volume without a name."
     },
     {
       "id": "views-86",
@@ -1076,7 +1076,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 Total sober days: **"
     },
     {
       "id": "views-87",
@@ -1088,7 +1088,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ Sober weekends: **"
     },
     {
       "id": "views-88",
@@ -1100,7 +1100,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚖️ Pure alcohol (ethanol), estimate: **≈"
     },
     {
       "id": "views-89",
@@ -1112,7 +1112,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " g**"
     },
     {
       "id": "views-90",
@@ -1124,7 +1124,7 @@
           "column": 68
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔥 Ethanol energy, estimate: **≈"
     },
     {
       "id": "views-91",
@@ -1136,7 +1136,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " kcal**"
     },
     {
       "id": "views-92",
@@ -1148,7 +1148,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nThis is an estimate of ethanol energy. It does not determine calorie deficit, weight loss or the actual energy value of the entire drink."
     },
     {
       "id": "views-93",
@@ -1160,7 +1160,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Streak paused**"
     },
     {
       "id": "views-94",
@@ -1172,7 +1172,7 @@
           "column": 78
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 Personal goal achieved · "
     },
     {
       "id": "views-95",
@@ -1184,7 +1184,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 Personal goal — "
     },
     {
       "id": "views-96",
@@ -1196,7 +1196,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " · remaining "
     },
     {
       "id": "views-97",
@@ -1212,7 +1212,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🏆 Achievements: **"
     },
     {
       "id": "views-98",
@@ -1236,7 +1236,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " of "
     },
     {
       "id": "views-99",
@@ -1248,7 +1248,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "General milestones. Recovery rates are individual."
     },
     {
       "id": "views-100",
@@ -1260,7 +1260,7 @@
           "column": 19
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🫀 **Body recovery**"
     },
     {
       "id": "views-101",
@@ -1272,7 +1272,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 All recovery stages"
     },
     {
       "id": "views-102",
@@ -1284,7 +1284,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Streak paused**\nPrevious sober days and achievements are preserved."
     },
     {
       "id": "views-103",
@@ -1296,7 +1296,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**General materials**\nTopic cards are available in “Details and sources”."
     },
     {
       "id": "views-104",
@@ -1308,7 +1308,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "second"
     },
     {
       "id": "views-105",
@@ -1320,7 +1320,7 @@
           "column": 27
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "third"
     },
     {
       "id": "views-106",
@@ -1332,7 +1332,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "fourth"
     },
     {
       "id": "views-107",
@@ -1344,7 +1344,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "fifth"
     },
     {
       "id": "views-108",
@@ -1356,7 +1356,7 @@
           "column": 67
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nYou are in the "
     },
     {
       "id": "views-109",
@@ -1368,7 +1368,7 @@
           "column": 86
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " week of your journey."
     },
     {
       "id": "views-110",
@@ -1380,7 +1380,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "The current streak has not started yet."
     },
     {
       "id": "views-111",
@@ -1392,7 +1392,7 @@
           "column": 64
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Start tracking to see the duration of your streak."
     },
     {
       "id": "views-112",
@@ -1404,7 +1404,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " · remaining **"
     },
     {
       "id": "views-113",
@@ -1416,7 +1416,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔭 **Nearest milestone — "
     },
     {
       "id": "views-114",
@@ -1428,7 +1428,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 All basic milestones have been passed — each new year strengthens this result."
     },
     {
       "id": "views-115",
@@ -1440,7 +1440,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📍 **Current period · "
     },
     {
       "id": "views-116",
@@ -1452,7 +1452,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Morning report**\n\nStart tracking to see your report."
     },
     {
       "id": "views-117",
@@ -1464,7 +1464,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Automatic delivery is paused."
     },
     {
       "id": "views-118",
@@ -1480,7 +1480,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Your report is ready"
     },
     {
       "id": "views-119",
@@ -1496,7 +1496,7 @@
           "column": 61
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Open report"
     },
     {
       "id": "views-120",
@@ -1508,7 +1508,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Your journey continues**"
     },
     {
       "id": "views-121",
@@ -1520,7 +1520,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Good morning!**"
     },
     {
       "id": "views-122",
@@ -1532,7 +1532,7 @@
           "column": 16
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎉 **Your personal goal has been achieved!** "
     },
     {
       "id": "views-123",
@@ -1544,7 +1544,7 @@
           "column": 73
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " without alcohol. The counter continues."
     },
     {
       "id": "views-124",
@@ -1556,7 +1556,7 @@
           "column": 24
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🫀 **Health fact**\n"
     },
     {
       "id": "views-125",
@@ -1568,7 +1568,7 @@
           "column": 16
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💡 **Thought of the day**\n"
     },
     {
       "id": "views-126",
@@ -1588,7 +1588,7 @@
           "column": 78
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ How we calculate"
     },
     {
       "id": "views-127",
@@ -1600,7 +1600,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "off"
     },
     {
       "id": "views-128",
@@ -1612,7 +1612,7 @@
           "column": 40
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "daily"
     },
     {
       "id": "views-129",
@@ -1624,7 +1624,7 @@
           "column": 63
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "on selected days"
     },
     {
       "id": "views-130",
@@ -1636,7 +1636,7 @@
           "column": 92
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "weekly"
     },
     {
       "id": "views-131",
@@ -1648,7 +1648,7 @@
           "column": 119
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "at milestones"
     },
     {
       "id": "views-132",
@@ -1660,7 +1660,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Subscription: off."
     },
     {
       "id": "views-133",
@@ -1672,7 +1672,7 @@
           "column": 73
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Subscription: on ("
     },
     {
       "id": "views-134",
@@ -1684,7 +1684,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Preferred time"
     },
     {
       "id": "views-135",
@@ -1696,7 +1696,7 @@
           "column": 73
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Report time"
     },
     {
       "id": "views-136",
@@ -1708,7 +1708,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 Next report: "
     },
     {
       "id": "views-137",
@@ -1720,7 +1720,7 @@
           "column": 66
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 The next delivery is not scheduled yet."
     },
     {
       "id": "views-138",
@@ -1732,7 +1732,7 @@
           "column": 43
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Daily report enabled"
     },
     {
       "id": "views-139",
@@ -1744,7 +1744,7 @@
           "column": 74
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Reports enabled"
     },
     {
       "id": "views-140",
@@ -1756,7 +1756,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔔 **Report time saved**"
     },
     {
       "id": "views-141",
@@ -1768,7 +1768,7 @@
           "column": 7
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🕒 Every day at "
     },
     {
       "id": "views-142",
@@ -1780,7 +1780,7 @@
           "column": 10
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚙️ To notifications"
     },
     {
       "id": "views-143",
@@ -1792,7 +1792,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💼 After work"
     },
     {
       "id": "views-144",
@@ -1804,7 +1804,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "👥 In company"
     },
     {
       "id": "views-145",
@@ -1816,7 +1816,7 @@
           "column": 76
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "😟 Stress"
     },
     {
       "id": "views-146",
@@ -1828,7 +1828,7 @@
           "column": 96
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔄 Boredom or habit"
     },
     {
       "id": "views-147",
@@ -1840,7 +1840,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💼 Evening after work"
     },
     {
       "id": "views-148",
@@ -1852,7 +1852,7 @@
           "column": 62
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "👥 Cravings in company"
     },
     {
       "id": "views-149",
@@ -1864,7 +1864,7 @@
           "column": 92
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "😟 A stressful moment"
     },
     {
       "id": "views-150",
@@ -1876,7 +1876,7 @@
           "column": 124
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔄 Changing a familiar ritual"
     },
     {
       "id": "views-151",
@@ -1888,7 +1888,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📝 Record an episode"
     },
     {
       "id": "views-152",
@@ -1900,7 +1900,7 @@
           "column": 30
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "statistics, fact and idea"
     },
     {
       "id": "views-153",
@@ -1912,7 +1912,7 @@
           "column": 63
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "statistics and fact"
     },
     {
       "id": "views-154",
@@ -1924,7 +1924,7 @@
           "column": 90
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "statistics and idea"
     },
     {
       "id": "views-155",
@@ -1936,7 +1936,7 @@
           "column": 120
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "statistics only"
     },
     {
       "id": "views-156",
@@ -1948,7 +1948,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ **How you feel.** If you feel physically unwell (tremors, sweating, nausea, severe anxiety) after taking a break from or reducing alcohol, open medical help first."
     },
     {
       "id": "views-157",
@@ -1960,7 +1960,7 @@
           "column": 48
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🏆 Awards earned: **"
     },
     {
       "id": "views-158",
@@ -1972,7 +1972,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ **Where to seek help**\n\n"
     },
     {
       "id": "views-159",
@@ -1984,7 +1984,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\n• **Russia:** Russian Ministry of Health hotline `8 800 2000 200` (free, including help with quitting alcohol); the Ministry of Health's “Tak zdorovo” portal; EMERCOM guidance on calling an ambulance (112/103). You can discuss help with dependence with an addiction specialist.\n"
     },
     {
       "id": "views-160",
@@ -1996,7 +1996,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "• **Mutual support groups (not medical organizations):** Alcoholics Anonymous (Russia and international search). Physical symptoms require medical help."
     },
     {
       "id": "views-161",
@@ -2008,7 +2008,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Russian Ministry of Health · Tak zdorovo"
     },
     {
       "id": "views-162",
@@ -2020,7 +2020,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "EMERCOM of Russia · How to call an ambulance"
     },
     {
       "id": "views-163",
@@ -2032,7 +2032,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "AA Russia · Support groups"
     },
     {
       "id": "views-164",
@@ -2044,7 +2044,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NHS · Help in England"
     },
     {
       "id": "views-165",
@@ -2056,7 +2056,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "NIAAA · Help in the USA"
     },
     {
       "id": "views-166",
@@ -2068,7 +2068,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "AA · International meeting search"
     },
     {
       "id": "views-167",
@@ -2080,7 +2080,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔐 **My data**\n\n"
     },
     {
       "id": "views-168",
@@ -2092,7 +2092,7 @@
           "column": 60
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Delete data"
     },
     {
       "id": "views-169",
@@ -2104,7 +2104,7 @@
           "column": 29
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **My progress**\n\nStart tracking to see your progress."
     },
     {
       "id": "views-170",
@@ -2116,7 +2116,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **My progress**\n\n"
     },
     {
       "id": "views-171",
@@ -2128,7 +2128,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 Detailed statistics"
     },
     {
       "id": "views-172",
@@ -2140,7 +2140,7 @@
           "column": 59
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 History"
     },
     {
       "id": "views-173",
@@ -2164,7 +2164,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "End episode"
     },
     {
       "id": "views-174",
@@ -2176,7 +2176,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 **Detailed statistics**"
     },
     {
       "id": "views-175",
@@ -2188,7 +2188,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Current streak: "
     },
     {
       "id": "views-176",
@@ -2200,7 +2200,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**paused**"
     },
     {
       "id": "views-177",
@@ -2212,7 +2212,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nLongest streak: **"
     },
     {
       "id": "views-178",
@@ -2224,7 +2224,7 @@
           "column": 26
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ Savings and volume are calculated according to habit versions from the date they were saved; days before the first entry are not counted."
     },
     {
       "id": "views-179",
@@ -2236,7 +2236,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🥤 **Specify the drink**\n\n"
     },
     {
       "id": "views-180",
@@ -2248,7 +2248,7 @@
           "column": 68
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Choose an entry. Volume, strength, frequency and expenses will be preserved."
     },
     {
       "id": "views-181",
@@ -2260,7 +2260,7 @@
           "column": 134
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "All saved drinks already have names."
     },
     {
       "id": "views-182",
@@ -2272,7 +2272,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 **Progress metrics**\n\nTap a metric to change how it is displayed."
     },
     {
       "id": "views-183",
@@ -2284,7 +2284,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "off"
     },
     {
       "id": "views-184",
@@ -2296,7 +2296,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "also in the report"
     },
     {
       "id": "views-185",
@@ -2308,7 +2308,7 @@
           "column": 38
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "in detail"
     },
     {
       "id": "views-186",
@@ -2320,7 +2320,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "on"
     },
     {
       "id": "views-187",
@@ -2336,7 +2336,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚙️ **Settings**"
     },
     {
       "id": "views-188",
@@ -2348,7 +2348,7 @@
           "column": 53
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "episode is ongoing"
     },
     {
       "id": "views-189",
@@ -2360,7 +2360,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per 28 days"
     },
     {
       "id": "views-190",
@@ -2372,7 +2372,7 @@
           "column": 57
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " per week"
     },
     {
       "id": "views-191",
@@ -2384,7 +2384,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 Last drink: "
     },
     {
       "id": "views-192",
@@ -2396,7 +2396,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 Previous habit: "
     },
     {
       "id": "views-193",
@@ -2408,7 +2408,7 @@
           "column": 119
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " and others"
     },
     {
       "id": "views-194",
@@ -2420,7 +2420,7 @@
           "column": 139
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "drinks not specified"
     },
     {
       "id": "views-195",
@@ -2432,7 +2432,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Expenses: "
     },
     {
       "id": "views-196",
@@ -2444,7 +2444,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "not specified"
     },
     {
       "id": "views-197",
@@ -2456,7 +2456,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 Personal goal: "
     },
     {
       "id": "views-198",
@@ -2468,7 +2468,7 @@
           "column": 58
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "not set"
     },
     {
       "id": "views-199",
@@ -2480,7 +2480,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 Date and history"
     },
     {
       "id": "views-200",
@@ -2492,7 +2492,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 Habit and savings"
     },
     {
       "id": "views-201",
@@ -2504,7 +2504,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 Goal and metrics"
     },
     {
       "id": "views-202",
@@ -2516,7 +2516,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔔 Notifications"
     },
     {
       "id": "views-203",
@@ -2528,7 +2528,7 @@
           "column": 52
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🌍 Time zone"
     },
     {
       "id": "views-204",
@@ -2540,7 +2540,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ About the bot and my data"
     },
     {
       "id": "views-205",
@@ -2552,7 +2552,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚕️ Medical help"
     },
     {
       "id": "views-206",
@@ -2564,7 +2564,7 @@
           "column": 45
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💰 **Habit and savings**"
     },
     {
       "id": "views-207",
@@ -2576,7 +2576,7 @@
           "column": 80
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Previous habit"
     },
     {
       "id": "views-208",
@@ -2588,7 +2588,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Calculation method"
     },
     {
       "id": "views-209",
@@ -2600,7 +2600,7 @@
           "column": 50
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Previous versions"
     },
     {
       "id": "views-210",
@@ -2612,7 +2612,7 @@
           "column": 44
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 **Goal and metrics**"
     },
     {
       "id": "views-211",
@@ -2624,7 +2624,7 @@
           "column": 77
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Personal goal"
     },
     {
       "id": "views-212",
@@ -2636,7 +2636,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📊 Progress metrics"
     },
     {
       "id": "views-213",
@@ -2648,7 +2648,7 @@
           "column": 41
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ **About the bot and my data**\n\nI DON'T DRINK | Happiness without alcohol"
     },
     {
       "id": "views-214",
@@ -2660,7 +2660,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "How we calculate"
     },
     {
       "id": "views-215",
@@ -2672,7 +2672,7 @@
           "column": 51
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "My data"
     },
     {
       "id": "views-216",
@@ -2684,7 +2684,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔔 **Notifications**\n\n"
     },
     {
       "id": "views-217",
@@ -2696,7 +2696,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nContent: "
     },
     {
       "id": "views-218",
@@ -2708,7 +2708,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nPreview: "
     },
     {
       "id": "views-219",
@@ -2720,7 +2720,7 @@
           "column": 62
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "regular report"
     },
     {
       "id": "views-220",
@@ -2732,7 +2732,7 @@
           "column": 81
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nThe /morning command opens the report manually."
     },
     {
       "id": "views-221",
@@ -2744,7 +2744,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Enable daily reports"
     },
     {
       "id": "views-222",
@@ -2756,7 +2756,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Change time"
     },
     {
       "id": "views-223",
@@ -2768,7 +2768,7 @@
           "column": 73
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Other frequency"
     },
     {
       "id": "views-224",
@@ -2780,7 +2780,7 @@
           "column": 92
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Change frequency"
     },
     {
       "id": "views-225",
@@ -2792,7 +2792,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Content"
     },
     {
       "id": "views-226",
@@ -2804,7 +2804,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Preview format"
     },
     {
       "id": "views-227",
@@ -2816,7 +2816,7 @@
           "column": 94
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Notification example"
     },
     {
       "id": "views-228",
@@ -2828,7 +2828,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ongoing"
     },
     {
       "id": "views-229",
@@ -2840,7 +2840,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Tracking started: **"
     },
     {
       "id": "views-230",
@@ -2852,7 +2852,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Progress history**\n\n"
     },
     {
       "id": "views-231",
@@ -2864,7 +2864,7 @@
           "column": 86
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nFull sober days: **"
     },
     {
       "id": "views-232",
@@ -2876,7 +2876,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "No drinking episodes have been recorded.\n\n"
     },
     {
       "id": "views-233",
@@ -2888,7 +2888,7 @@
           "column": 47
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\n\nTap the episode date to correct the entry."
     },
     {
       "id": "views-234",
@@ -2900,7 +2900,7 @@
           "column": 18
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Correct the initial date"
     },
     {
       "id": "views-235",
@@ -2912,7 +2912,7 @@
           "column": 17
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Delete "
     },
     {
       "id": "views-236",
@@ -2924,7 +2924,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Alcohol-free streaks"
     },
     {
       "id": "views-237",
@@ -2936,7 +2936,7 @@
           "column": 31
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🟢 **Current streak**"
     },
     {
       "id": "views-238",
@@ -2948,7 +2948,7 @@
           "column": 56
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⚪ **Completed streak**"
     },
     {
       "id": "views-239",
@@ -2960,7 +2960,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "now"
     },
     {
       "id": "views-240",
@@ -2972,7 +2972,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Alcohol-free streaks**\n\n"
     },
     {
       "id": "views-241",
@@ -2984,7 +2984,7 @@
           "column": 78
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "There are no known periods yet."
     },
     {
       "id": "views-242",
@@ -2996,7 +2996,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🏆 **Your achievements**"
     },
     {
       "id": "views-243",
@@ -3008,7 +3008,7 @@
           "column": 100
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": " awards**"
     },
     {
       "id": "views-244",
@@ -3020,7 +3020,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Reached milestones are preserved after a new episode."
     },
     {
       "id": "views-245",
@@ -3032,7 +3032,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ **Awards earned**\n\n"
     },
     {
       "id": "views-246",
@@ -3044,7 +3044,7 @@
           "column": 25
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎯 **Ahead**\n\n"
     },
     {
       "id": "views-247",
@@ -3056,7 +3056,7 @@
           "column": 147
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎉 Collection complete!"
     },
     {
       "id": "views-248",
@@ -3068,7 +3068,7 @@
           "column": 20
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🎁 Until the next award — **"
     },
     {
       "id": "views-249",
@@ -3080,7 +3080,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "☀️ **Life without alcohol**\n\n"
     },
     {
       "id": "views-250",
@@ -3092,7 +3092,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Discover new ways to relax, socialize and enjoy life.\n\n💡 **Idea of the day**\n"
     },
     {
       "id": "views-251",
@@ -3104,7 +3104,7 @@
           "column": 63
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔄 Another idea"
     },
     {
       "id": "views-252",
@@ -3116,7 +3116,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🆘 **Want a drink?**"
     },
     {
       "id": "views-253",
@@ -3128,7 +3128,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "If this is a habitual craving, try changing your surroundings and postponing your decision for a few minutes."
     },
     {
       "id": "views-254",
@@ -3140,7 +3140,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "What is happening right now?"
     },
     {
       "id": "views-255",
@@ -3156,7 +3156,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ It has passed"
     },
     {
       "id": "views-256",
@@ -3168,7 +3168,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "**Try now**\n"
     },
     {
       "id": "views-257",
@@ -3180,7 +3180,7 @@
           "column": 72
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "💡 Another tip"
     },
     {
       "id": "views-258",
@@ -3192,7 +3192,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Another wave is behind you. Continue at your own pace. ☀️"
     },
     {
       "id": "views-259",
@@ -3204,7 +3204,7 @@
           "column": 39
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "← Back"
     },
     {
       "id": "views-260",
@@ -3216,7 +3216,7 @@
           "column": 52
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Next →"
     },
     {
       "id": "views-261",
@@ -3228,7 +3228,7 @@
           "column": 22
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📅 **Recovery stages**"
     },
     {
       "id": "views-262",
@@ -3240,7 +3240,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ Completed · 📍 Now · ⏳ Ahead\nThe marks show only time (1 month = 30 days, 1 year = 365 days), not the condition of your organs."
     },
     {
       "id": "views-263",
@@ -3252,7 +3252,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Page "
     },
     {
       "id": "views-264",
@@ -3268,7 +3268,7 @@
           "column": 54
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🫀 To recovery"
     },
     {
       "id": "views-265",
@@ -3280,7 +3280,7 @@
           "column": 35
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "✅ This time stage has passed"
     },
     {
       "id": "views-266",
@@ -3292,7 +3292,7 @@
           "column": 37
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📍 Your current period"
     },
     {
       "id": "views-267",
@@ -3304,7 +3304,7 @@
           "column": 11
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "⏳ Milestone ahead · remaining **"
     },
     {
       "id": "views-268",
@@ -3316,7 +3316,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "← To stages"
     },
     {
       "id": "views-269",
@@ -3328,7 +3328,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ **Methodology and sources**\n\n"
     },
     {
       "id": "views-270",
@@ -3348,7 +3348,7 @@
           "column": 12
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔬 Scientific sources"
     },
     {
       "id": "views-271",
@@ -3360,7 +3360,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "ℹ️ **How we calculate**\n\n💰 Savings and 🥤 drinks not consumed are estimates based on your previous habit.\n⚖️ Pure ethanol — based on drink volume and strength.\n🔥 Calories — based on the energy value of ethanol.\n📅 Sober days and weekends — based on the recorded drinking history.\n📝 The previous habit is counted from the date it was saved; when conditions change, each period is calculated using its own version."
     },
     {
       "id": "views-272",
@@ -3372,7 +3372,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📖 Calculation methodology"
     },
     {
       "id": "views-273",
@@ -3384,7 +3384,7 @@
           "column": 36
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "📖 **Calculation methodology**\n\nA streak day is 24 hours. A sober day is an entire local calendar date within a known abstinence period. A weekend is a fully completed Saturday and Sunday within one such period. If only the date is known, the counter starts at the next midnight.\n\n**Pure ethanol** = servings × mL × strength / 100 × 0.789 g for each drink. Ethanol energy = grams × 7. Only ethanol is included in this figure.\n\n**Example**\n1 400 ₽ and 7 servings per week give ≈200 ₽ and ≈1 serving per 24 hours. In the calendar calculation, a day is counted if it falls entirely within both the abstinence period and a single habit version. A day when the habit changes partway through the day is skipped in this estimate.\n\nSavings are based on the total budget or individual prices. Expenses of the episode itself are not deducted. With incomplete information the estimate may be partial. Milestones in years are calculated using 365 days."
     },
     {
       "id": "views-274",
@@ -3396,7 +3396,7 @@
           "column": 23
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔬 **Details and sources**\n\nChoose a topic to read about exactly what was studied."
     },
     {
       "id": "views-275",
@@ -3408,7 +3408,7 @@
           "column": 21
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "🔬 **Scientific sources**\n\nChoose a publication."
     },
     {
       "id": "views-276",
@@ -3420,7 +3420,7 @@
           "column": 9
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Who was studied: "
     },
     {
       "id": "views-277",
@@ -3432,7 +3432,7 @@
           "column": 46
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "\nObservation period: "
     },
     {
       "id": "views-278",
@@ -3444,7 +3444,7 @@
           "column": 42
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "Clinical review: "
     },
     {
       "id": "views-279",
@@ -3456,7 +3456,7 @@
           "column": 108
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "completed"
     },
     {
       "id": "views-280",
@@ -3468,7 +3468,7 @@
           "column": 121
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "pending"
     },
     {
       "id": "views-281",
@@ -3480,7 +3480,7 @@
           "column": 14
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "All sources"
     },
     {
       "id": "views-282",
@@ -3492,7 +3492,7 @@
           "column": 28
         }
       ],
-      "translation_template_en": null
+      "translation_template_en": "This menu has expired. Open the relevant section again."
     },
     {
       "id": "dialogs-1",
