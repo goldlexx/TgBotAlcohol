@@ -1233,7 +1233,7 @@ test('Навигация v2.4.1: отмена эпизода, устаревши
   await s.nav('craving');
   await s.press('📝 Отметить эпизод');
   const staleBtn = s.findButton('Употребление завершилось');
-  assert.match(s.messages()[0].text, /Употребление уже завершилось/);
+  assert.match(s.messages()[0].text, /Когда было последнее употребление алкоголя/);
   assert.match(await s.press('Отмена'), /История прогресса/);
   assert.equal((await load(db, id)).episodes.length, 0);
 
