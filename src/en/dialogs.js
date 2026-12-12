@@ -90,8 +90,8 @@ function prompt(state, now, correction = '') {
       ...contents.map(([title, key]) => [b(title, key)]));
     case 'push': return form("🔐 **Preview format**\n\nA neutral message contains only the phrase “Your report is ready”.",
       [b("Regular report", 'normal')], [b("Neutral message", 'private')]);
-    case 'episode': return form("☀️ **Your journey continues**\n\nOne episode of drinking does not erase your previous successes. Your history, sober days and previously earned achievements are preserved.\n\nHas the drinking ended or is it still ongoing?",
-      [b("Drinking has ended", 'complete')], [b("Episode is ongoing", 'active')], ...helpButtons.map(b => [b]));
+    case 'episode': return form("☀️ **Your journey continues**\n\nWhen was your last drink? Enter the date and time, for example 12.12.2026 20:00, or choose Now.\n\nTime zone: " + zoneLabel(f.zone ?? state.profile.historyZone, now) + ".\nIf drinking is still ongoing, choose that option instead.",
+      [b("Now", 'now')], [b("Drinking has ended", 'complete')], [b("Episode is ongoing", 'active')], ...helpButtons.map(b => [b]));
     case 'episodeConfirm': return form("📅 **Check the entry**\n\nSave " + (f.flow === 'correct' ? "history correction" : "drinking episode") + '?' +
       (f.start !== undefined ? "\nStart · " + observation({ ms: f.start, precision: 'instant' }, f.zone) : '') +
       (f.last ? "\nLast drink · " + observation(f.last, f.zone) : '') +
@@ -164,6 +164,12 @@ function finishDate(state, id, now, date) {
   if (f.dateRole === 'last') {
     if (state.profile.base.ms > date.ms || (f.start !== undefined && date.ms < f.start)) throw new Error('overlap');
     const data = { ...f, last: date };
+    if (f.quick && f.flow === 'complete') {
+      const start = f.start ?? (date.precision === 'day' ? midnight(localDay(date.ms - 1, f.zone), f.zone) : date.ms);
+      timeline(state.profile.base, [...state.episodes.filter(e => e.id !== f.episodeId), { start, last: date.ms, precision: date.precision }]);
+      enter(state, 'check', { ...data, start });
+      return prompt(state, now);
+    }
     enter(state, f.start === undefined ? 'episodeStart' : f.flow === 'complete' ? 'check' : 'episodeConfirm',
       f.start === undefined ? { ...data, dateRole: 'start' } : data);
   }
@@ -256,10 +262,10 @@ function formAction(state, id, now, action, updateId) {
     case 'background':
       if (action === 'risk') { flagMedicalRisk(state, id); return go('paused'); }
       if (action === 'unsure') return go('paused');
-      if (action === 'next') return f.flow === 'new' ? go('zone') : go('episodeConfirm');
+      if (action === 'next') return f.flow === 'new' ? go('zone') : f.quick && f.flow === 'complete' ? saveEpisode(state, id, now, { ...f, newId: updateId }) : go('episodeConfirm');
       break;
     case 'paused':
-      if (action === 'record' && f.flow === 'complete') return go('episodeConfirm');
+      if (action === 'record' && f.flow === 'complete') return f.quick ? saveEpisode(state, id, now, { ...f, newId: updateId }) : go('episodeConfirm');
       if ((action === 'record' || action === 'neutral') && f.flow === 'new' && !state.profile) return go('zone', { flow: 'new', fromMedical: true });
       break;
     case 'zone':
@@ -336,6 +342,10 @@ function formAction(state, id, now, action, updateId) {
       }
       break;
     case 'episode':
+      if (action === 'now') {
+        if (!f.quick) enter(state, 'episode', { ...episodeInput(state, 'complete'), quick: true });
+        return finishDate(state, id, now, { ms: now, precision: 'instant' });
+      }
       if (['active', 'complete'].includes(action)) {
         if (action === 'active' && state.episodes.at(-1)?.last === null) return view('progress', state, now, id);
         return go(action === 'active' ? 'episodeStart' : 'date', episodeInput(state, action));
@@ -388,6 +398,17 @@ function formText(state, id, now, value) {
   };
   switch (f.step) {
     case 'zone': case 'zoneText': return go('zoneConfirm', { candidate: cityZone(value) });
+    case 'episode': {
+      const normalized = dateInput(value.trim());
+      const [dateDay, ...clock] = normalized.split(' ');
+      if (!clock.length) return prompt(state, now, 'Enter the date and exact time or choose Now.');
+      if (!f.quick) {
+        const quick = { ...episodeInput(state, 'complete'), quick: true };
+        try { const date = parseDate(normalized, quick.zone, now, 'minute'); enter(state, 'episode', quick); return finishDate(state, id, now, date); }
+        catch (error) { if (error.message !== 'ambiguous') throw error; enter(state, 'dateAmbiguous', { ...quick, dateDay, clockValue: clock.join(' '), stepBeforeAmbiguous: 'episode' }); return prompt(state, now); }
+      }
+      return readTime(dateDay, clock.join(' '));
+    }
     case 'dateInput': {
       const normalized = dateInput(value);
       if (f.precision === 'day') return finishDate(state, id, now, parseDate(normalized, f.zone, now, 'day'));
@@ -448,7 +469,7 @@ function routeTo(state, id, now, route) {
     case 'episode':
       if (!p) return welcome;
       return arg === 'time' || state.episodes.at(-1)?.last === null
-        ? start('date', episodeInput(state, 'complete')) : start('episode', { flow: 'complete' });
+        ? start('date', episodeInput(state, 'complete')) : start('episode', { ...episodeInput(state, 'complete'), quick: true });
     case 'remove': {
       const episode = p && state.episodes.find(row => String(row.id) === arg);
       return episode ? start('episodeRemove', { flow: 'remove', episodeId: episode.id, zone: p.historyZone,
