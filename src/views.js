@@ -354,8 +354,7 @@ export function view(route, state, now, id) {
       const hasVersionDiff = state.habits.length > 1 ||
         (state.habits[0] && state.intervals[0] && state.habits[0].effective > state.intervals[0].start);
       return screen(['📊 **Подробная статистика**',
-        'Текущая серия: ' + (openEpisode(state) ? '**на паузе**' : series(stats)) +
-          '',
+        'Текущая серия: ' + (openEpisode(state) ? '**на паузе**' : series(stats)),
         chunk.rows.join('\n').trim(),
         hasVersionDiff ? 'ℹ️ Экономия и объём считаются по версиям привычки с даты их сохранения; дни до первой записи не начисляются.' : '',
         '🏆 Достижения: **' + stats.awards.length + ' из ' + MILESTONES.length + '**' +
@@ -406,7 +405,7 @@ export function view(route, state, now, id) {
         ].join('\n'),
         ['🔔 ' + status.subscription, status.clockLine, status.deliveryLine].filter(Boolean).join('\n')
       ].join('\n\n'),
-      [nav('📅 Изменить дату отказа', latest ? 'correct.' + latest.id : 'correct.base')],
+      [nav(openEpisode(state) ? '📅 Изменить начало эпизода' : '📅 Изменить дату отказа', latest ? 'correct.' + latest.id : 'correct.base')],
       ...(state.intervals.some(row => row.end !== null) ? [[nav('📅 История прогресса', 'periods')]] : []),
       [nav('💰 Привычка и экономия', 'habitSettings')],
       [nav('🎯 Цель и показатели', 'goalSettings')],
@@ -465,7 +464,7 @@ export function view(route, state, now, id) {
           metricLines(p, stats, 'morning').slice(0, 5).join('\n');
       });
       return screen(header + '\n\n' + items.join('\n\n'), chunk.buttons,
-        [nav('Исправить прошлые записи', 'history')], back('settings'));
+        [nav('Исправить прошлые записи', 'history')], [nav('Очистить историю', 'clearHistory')], back('settings'));
     }
     case 'awards': {
       const awards = stats?.awards ?? [], future = MILESTONES.filter(d => !awards.includes(d));
