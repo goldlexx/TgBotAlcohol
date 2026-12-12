@@ -59,7 +59,7 @@ function prompt(state, now, correction = '') {
       [b('Указать дату и время', 'minute')], [b('Помню только дату', 'day')],
       f.step === 'episodeStart' && f.last ? [b('Одиночный эпизод', 'single')] : [],
       f.flow === 'new' ? prev : []);
-    case 'dateInput': return form('📅 **Укажи дату**\n\nНапример: 14.11.2026.' +
+    case 'dateInput': return form('📅 **Укажи дату**\n\nНапример: ' + displayDay(today(now, f.zone)) + '.' +
       (f.precision === 'day' && f.dateRole !== 'start' ? '\nОтсчёт начнётся со следующего местного дня.' : ''), prev);
     case 'dateTime': return form('🕒 **Укажи время**\n\n' + displayDay(f.dateDay) + '\nНапример: 19:00.',
       [b('Не помню точное время', 'day')], prev);
@@ -89,7 +89,7 @@ function prompt(state, now, correction = '') {
       ...contents.map(([title, key]) => [b(title, key)]));
     case 'push': return form('🔐 **Формат превью**\n\nНейтральное сообщение содержит только фразу «Твой отчёт готов».',
       [b('Обычный отчёт', 'normal')], [b('Нейтральное сообщение', 'private')]);
-    case 'episode': return form('☀️ **Твой путь продолжается**\n\nКогда было последнее употребление алкоголя? Введи дату и время, например 12.12.2026 20:00, или выбери «Сейчас».\n\nЧасовой пояс: ' + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.\nЕсли употребление ещё продолжается, выбери соответствующую кнопку.',
+    case 'episode': return form('☀️ **Твой путь продолжается**\n\nКогда было последнее употребление алкоголя? Введи дату и время, например ' + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + ', или выбери «Сейчас».\n\nЧасовой пояс: ' + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.\nЕсли употребление ещё продолжается, выбери соответствующую кнопку.',
       [b('Сейчас', 'now')], [b('Употребление завершилось', 'complete')], [b('Эпизод продолжается', 'active')], ...helpButtons.map(b => [b]));
     case 'episodeConfirm': return form('📅 **Проверь запись**\n\nСохранить ' + (f.flow === 'correct' ? 'исправление истории' : 'эпизод употребления') + '?' +
       (f.start !== undefined ? '\nНачало · ' + observation({ ms: f.start, precision: 'instant' }, f.zone) : '') +
@@ -105,6 +105,7 @@ function prompt(state, now, correction = '') {
     case 'nameDrink': return form('🥤 **Уточнить напиток**\n\n' + observation({ ms: f.effective, precision: 'instant' }, state.profile.historyZone) +
       ' · ' + volume(f.ml) + '\nИзменится только название выбранной записи.',
       ...Object.keys(drinks).map(key => [b(drinkName(key), key)]));
+    case 'clearHistory': return form('🗑 **Очистить историю прогресса?**\n\nЗавершённые серии будут удалены без возможности восстановления. Текущая серия и настройки сохранятся.', [b('Очистить историю', 'save')]);
     case 'delete': return form('🔐 **Удалить данные?**\n\nСтатистика и настройки будут удалены из базы бота. История переписки останется до удаления в Telegram.',
       [b('Удалить данные', 'save')]);
     default: return screen('Открой нужный раздел, чтобы продолжить.', back());
@@ -359,6 +360,21 @@ function formAction(state, id, now, action, updateId) {
       }
       if (action === 'save' || action === 'extend') return saveEpisode(state, id, now, { ...f, newId: updateId, extend: action === 'extend' });
       break;
+    case 'clearHistory': {
+      if (action !== 'save') break;
+      if (!state.profile || !state.intervals.some(row => row.end !== null)) return settingsSaved(state, id, now);
+      const latest = state.episodes.at(-1);
+      const open = latest?.last === null;
+      const active = state.intervals.at(-1);
+      const base = open ? { ms: latest.start, precision: 'instant' } : { ms: active.start, precision: active.precision };
+      const episodes = open ? [latest] : [];
+      state.writes.push(['DELETE FROM episodes WHERE user_id=?' + (open ? ' AND id<>?' : ''), id, ...(open ? [latest.id] : [])]);
+      planTimeline(state, id, now, base, episodes);
+      state.profile.base = base;
+      state.episodes = episodes;
+      saveSettings(state, id, now);
+      return view('settings', state, now, id);
+    }
     case 'episodeRemove':
       if (action === 'save') return saveEpisode(state, id, now, { ...f, remove: true });
       break;
@@ -461,6 +477,7 @@ function routeTo(state, id, now, route) {
       state.changed = true;
       return view('metrics', state, now, id);
     }
+    case 'clearHistory': return p && state.intervals.some(row => row.end !== null) ? start('clearHistory', { flow: 'edit' }) : view('settings', state, now, id);
     case 'delete': return start('delete', { flow: 'edit' });
     case 'off':
       if (!p || arg !== state.user.generation) return view('privacy', state, now, id);

@@ -66,7 +66,7 @@ test('Текст и клавиатуры отделяют медицинскую
   assert.deepEqual(craving.buttons.slice(2, 4).map(row => row[0].callback_data), ['n:physical', 'n:emergency']);
   const progress = view('progress', state, now, 1);
   assert.match(progress.text, /Следующий рубеж — \*\*14 дней\*\*\nУчасток: 7 дней → 14 дней/);
-  assert.match(progress.text, /дней: \*\*\d+\*\*\n☀️/);
+  assert.match(progress.text, /дней в серии: \*\*\d+\*\*\n☀️/);
   assert.equal(progress.buttons[0].length, 1);
   const firstDay = view('progress', { ...state, intervals: [{ start: now - 3_600_000, end: null, precision: 'minute' }] }, now, 1);
   assert.match(firstDay.text, /Следующий рубеж — \*\*24 часа\*\*\nУчасток: старт → 24 часа/);
@@ -197,10 +197,10 @@ test('Восстановление сохраняет приоритет пом�
   const resumed = { ...seriesState(3), intervals: [old, ...seriesState(3).intervals],
     episodes: [{ start: old.end, last: now - 3 * DAY }] };
   assert.match(view('recovery', resumed, now, 1).text, /3 дня без алкоголя[\s\S]+Первые дни/);
-  assert.match(view('progress', resumed, now, 1).text, /Всего трезвых дней: \*\*96\*\*/);
+  assert.match(view('progress', resumed, now, 1).text, /Трезвых дней в серии: \*\*2\*\*/);
   const open = { ...resumed, intervals: [old], episodes: [{ start: old.end, last: null }] };
   const paused = view('recovery', open, now, 1);
-  assert.match(paused.text, /Серия на паузе[\s\S]+достижения сохранены[\s\S]+Общие материалы[\s\S]+При симптомах отмены/);
+  assert.match(paused.text, /Серия на паузе[\s\S]+результаты сохранены в истории прогресса[\s\S]+Общие материалы[\s\S]+При симптомах отмены/);
   assert.doesNotMatch(paused.text, /Следующий рубеж|0 часов без алкоголя/);
   for (const route of ['n:awards', 'n:sources.recovery', 'n:physical', 'n:emergency']) {
     assert.ok(paused.buttons.flat().some(button => button.callback_data === route));
@@ -343,7 +343,7 @@ test('Оформление статистики, достижений, исто�
   assert.match(prog, /🍺 Не выпито: \*\*≈/);
   assert.doesNotMatch(prog, /🥤 Не выпито: 🍺/);
   const det = view('details', baseSample, now, 1).text;
-  assert.match(det, /Самая длинная серия[\s\S]+\n\n💰 Сэкономлено[\s\S]+\n\n🍺 Не выпито[\s\S]+Чистый спирт \(этанол\), оценка[\s\S]+Энергия этанола, оценка[\s\S]+фактическую энергетическую ценность всего напитка[\s\S]+\n\n🏆 Достижения/);
+  assert.match(det, /Текущая серия[\s\S]+\n\n💰 Сэкономлено[\s\S]+\n\n🍺 Не выпито[\s\S]+Чистый спирт \(этанол\), оценка[\s\S]+Энергия этанола, оценка[\s\S]+фактическую энергетическую ценность всего напитка[\s\S]+\n\n🏆 Достижения/);
   const aw = view('awards', baseSample, now, 1).text;
   assert.match(aw, /\*\*🔒 30 дней — Месяц новой жизни\*\*/);
   const fullAwards = view('awards', seriesState(2000), now, 1).text;
@@ -351,7 +351,15 @@ test('Оформление статистики, достижений, исто�
   const hist = view('history', baseSample, now, 1).text;
   assert.match(hist, /Эпизодов употребления не зарегистрировано[\s\S]+Начало отслеживания: \*\*/);
   const per = view('periods', baseSample, now, 1).text;
-  assert.match(per, /🟢 \*\*Текущая серия\*\*\n\*\*23 дня 20 часов\*\*/);
+  assert.match(per, /Настройки/);
+  assert.ok(!view('settings', baseSample, now, 1).buttons.flat().some(b => b.callback_data === 'n:periods'));
+  const completed = Array.from({length:6}, (_, i) => ({start:from-(12-i*2)*DAY,end:from-(11-i*2)*DAY,precision:'minute'}));
+  const historySample={...baseSample,intervals:[...completed,...baseSample.intervals]};
+  const page=view('periods',historySample,now,1);
+  assert.match(page.text,/Завершённых серий: \*\*6\*\*/);
+  assert.equal((page.text.match(/Завершённая серия/g)||[]).length,5);
+  assert.doesNotMatch(page.text,/Текущая серия/);
+  assert.equal((view('periods.1',historySample,now,1).text.match(/Завершённая серия/g)||[]).length,1);
   const sett = view('settings', baseSample, now, 1).text;
   assert.match(sett, /Личная цель: не установлена[\s\S]*\n\n🔔 Подписка: выключена\.\n🕒 Предпочтительное время: 06:00/);
   const notif = view('notifications', baseSample, now, 1);

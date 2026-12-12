@@ -57,7 +57,7 @@ export function bar(percent) {
 }
 
 export function statsFor(state, now) {
-  return calculate(state.intervals, state.habits, state.profile.historyZone, now, state.profile.zone);
+  return calculate(state.intervals.filter(row => row.end === null), state.habits, state.profile.historyZone, now, state.profile.zone);
 }
 const openEpisode = state => state.episodes.at(-1)?.last === null;
 export function reportPause(state) {
@@ -82,7 +82,7 @@ const milestoneText = stats => "🎯 Next milestone — **" + label(stats.next) 
 
 export const metricOptions = {
   money: "Savings", drinks: "Drinks not consumed", weekends: "Sober weekends",
-  days: "Total sober days", grams: "Pure ethanol", calories: "Calories"
+  days: "Sober days in this streak", grams: "Pure ethanol", calories: "Calories"
 };
 export const reportMetrics = ['grams', 'calories'];
 const portion = ["serving", "servings", "servings"];
@@ -137,7 +137,7 @@ function metricLines(profile, stats, mode) {
       lines.push("Older entries may have a volume without a name.");
     }
   }
-  if (enabled.days !== false) lines.push("📅 Total sober days: **" + number.format(stats.days) + '**');
+  if (enabled.days !== false) lines.push("📅 Sober days in this streak: **" + number.format(stats.days) + '**');
   if (enabled.weekends !== false) lines.push("☀️ Sober weekends: **" + number.format(stats.weekends) + '**');
   const show = key => mode === 'details' ? enabled[key] !== false : mode === 'morning' && enabled[key] === true;
   if (show('grams') && stats.grams !== null) lines.push("⚖️ Pure alcohol (ethanol), estimate: **≈" +
@@ -192,7 +192,7 @@ function recoveryView(state, now) {
   const showHelp = paused || hasMedicalRisk(state);
   const links = [[nav("📅 All recovery stages", 'stages')], [nav(evidenceLabel, 'sources.recovery')], menuButton];
   if (paused) {
-    return screen([heading, "**Streak paused**\nPrevious sober days and achievements are preserved.",
+    return screen([heading, "**Streak paused**\nPrevious results are saved in progress history.",
       "**General materials**\nTopic cards are available in “Details and sources”.",
       symptomNote].join('\n\n'),
     ...helpButtons.map(button => [button]), [nav("🏆 Achievements", 'awards')], ...links);
@@ -342,7 +342,7 @@ export function view(route, state, now, id) {
     case 'progress': {
       if (!p) return screen("☀️ **My progress**\n\nStart tracking to see your progress.", [nav("☀️ Start", 'begin')], helpButtons);
       return { ...screen("☀️ **My progress**\n\n" + progressText(state, stats, arg === 'new' ? 'onboarding' : 'progress'),
-        [nav("📊 Detailed statistics", 'details')], [nav("📅 History", 'history'), nav("ℹ️ How we calculate", 'method.progress')],
+        [nav("📊 Detailed statistics", 'details')], [nav("ℹ️ How we calculate", 'method.progress')],
         openEpisode(state) ? [nav("End episode", 'episode.time')] : [noteEpisode]), accrueAwards: true };
     }
     case 'details': {
@@ -355,8 +355,7 @@ export function view(route, state, now, id) {
       const hasVersionDiff = state.habits.length > 1 ||
         (state.habits[0] && state.intervals[0] && state.habits[0].effective > state.intervals[0].start);
       return screen(["📊 **Detailed statistics**",
-        "Current streak: " + (openEpisode(state) ? "**paused**" : series(stats)) +
-          "\nLongest streak: **" + duration(stats.longest) + '**',
+        "Current streak: " + (openEpisode(state) ? "**paused**" : series(stats)),
         chunk.rows.join('\n').trim(),
         hasVersionDiff ? "ℹ️ Savings and volume are calculated according to habit versions from the date they were saved; days before the first entry are not counted." : '',
         "🏆 Achievements: **" + stats.awards.length + " of " + MILESTONES.length + '**' +
@@ -407,7 +406,8 @@ export function view(route, state, now, id) {
         ].join('\n'),
         ['🔔 ' + status.subscription, status.clockLine, status.deliveryLine].filter(Boolean).join('\n')
       ].join('\n\n'),
-      [nav("📅 Date and history", 'history')],
+      [nav(openEpisode(state) ? "📅 Edit episode start" : "📅 Edit quit date", latest ? 'correct.' + latest.id : 'correct.base')],
+      ...(state.intervals.some(row => row.end !== null) ? [[nav("📅 Progress history", 'periods')]] : []),
       [nav("💰 Habit and savings", 'habitSettings')],
       [nav("🎯 Goal and metrics", 'goalSettings')],
       [nav("🔔 Notifications", 'notifications'), nav("🌍 Time zone", 'edit.zone')],
@@ -438,7 +438,7 @@ export function view(route, state, now, id) {
         (e.last === null ? "ongoing" : observation({ ms: e.last, precision: e.precision }, p.historyZone)) })).reverse();
       rows.push({ id: 'base', text: "Tracking started: **" + observation(p.base, p.historyZone) + '**' });
       const chunk = paginate(rows, arg, 'history');
-      return screen("📅 **Progress history**\n\n" + zoneLabel(p.historyZone, now) + "\nFull sober days: **" + statsFor(state, now).days + '**\n\n' +
+      return screen("📅 **Progress history**\n\n" + zoneLabel(p.historyZone, now) + "\nFull sober days: **" + calculate(state.intervals.filter(row => row.end !== null), state.habits, p.historyZone, now, p.zone).days + '**\n\n' +
         (state.episodes.length ? '' : "No drinking episodes have been recorded.\n\n") +
         chunk.rows.map(row => row.text).join('\n') +
         (chunk.rows.some(row => row.number) ? "\n\nTap the episode date to correct the entry." : ''), ...chunk.rows.map(row => row.id === 'base'
@@ -449,21 +449,29 @@ export function view(route, state, now, id) {
     }
     case 'periods': {
       if (!p) return welcome;
-      const chunk = paginate([...state.intervals].reverse(), arg, 'periods');
+      const completed = state.intervals.filter(row => row.end !== null);
+      if (!completed.length) return view('settings', state, now, id);
+      const chunk = paginate([...completed].reverse(), arg, 'periods');
+      const totals = calculate(completed, state.habits, p.historyZone, now, p.zone);
+      const header = ['📅 **Progress history**',
+        'Completed streaks: **' + completed.length + '**',
+        'Total duration: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, row.end - row.start), 0)) + '**',
+        'Longest streak: **' + duration(totals.longest) + '**',
+        ...moneyLines(totals).slice(0, 3)].join('\n');
       const items = chunk.rows.map(row => {
-        const active = row.end === null;
-        const len = duration(Math.max(0, (active ? now : row.end) - row.start));
-        const head = active ? "🟢 **Current streak**" : "⚪ **Completed streak**";
-        return head + '\n**' + len + '**\n' + displayTime(row.start, p.historyZone) + ' → ' +
-          (active ? "now" : displayTime(row.end, p.historyZone));
+        const stats = calculate([row], state.habits, p.historyZone, now, p.zone);
+        return '⚪ **Completed streak · ' + duration(row.end - row.start) + '**\n' +
+          displayTime(row.start, p.historyZone) + ' → ' + displayTime(row.end, p.historyZone) + '\n' +
+          metricLines(p, stats, 'morning').slice(0, 5).join('\n');
       });
-      return screen("📅 **Alcohol-free streaks**\n\n" + (items.join('\n\n') || "There are no known periods yet."), chunk.buttons, back('history'));
+      return screen(header + '\n\n' + items.join('\n\n'), chunk.buttons,
+        [nav('Edit past records', 'history')], [nav('Clear history', 'clearHistory')], back('settings'));
     }
     case 'awards': {
       const awards = stats?.awards ?? [], future = MILESTONES.filter(d => !awards.includes(d));
       const lines = ["🏆 **Your achievements**", '**' + awards.length + " of " + MILESTONES.length + " awards**",
         bar(Math.round(100 * awards.length / MILESTONES.length)),
-        "Reached milestones are preserved after a new episode.",
+        "Achievements reflect your current streak.",
         awards.length ? "✅ **Awards earned**\n\n" + awards.map(d => awardLine(d)).join('\n') : '',
         future.length ? "🎯 **Ahead**\n\n" + future.map((d, i) => i === 0 ? '**' + awardLine(d, true) + '**' : awardLine(d, true)).join('\n') : "🎉 Collection complete!"];
       const nextAward = future[0];
@@ -556,7 +564,7 @@ export function view(route, state, now, id) {
         return screen("ℹ️ **Methodology and sources**\n\n" + recoveryNote,
           [nav("🔬 Scientific sources", 'sources.' + arg)], back(arg === 'recovery' ? 'recovery' : 'morning'));
       }
-      return screen("ℹ️ **How we calculate**\n\n💰 Savings and 🥤 drinks not consumed are estimates based on your previous habit.\n⚖️ Pure ethanol — based on drink volume and strength.\n🔥 Calories — based on the energy value of ethanol.\n📅 Sober days and weekends — based on the recorded drinking history.\n📝 The previous habit is counted from the date it was saved; when conditions change, each period is calculated using its own version.",
+      return screen("ℹ️ **How we calculate**\n\n💰 Savings and 🥤 drinks not consumed are estimates based on your previous habit.\n⚖️ Pure ethanol — based on drink volume and strength.\n🔥 Calories — based on the energy value of ethanol.\n📅 Main screens show the current streak only. Completed streaks are available in progress history.\n📝 The previous habit is counted from the date it was saved; when conditions change, each period is calculated using its own version.",
         [nav("📖 Calculation methodology", 'formulas'), nav("🔬 Scientific sources", 'sources.method')], back(['progress', 'details', 'settings', 'morning'].includes(arg) ? arg : 'menu'));
     case 'formulas': return screen("📖 **Calculation methodology**\n\nA streak day is 24 hours. A sober day is an entire local calendar date within a known abstinence period. A weekend is a fully completed Saturday and Sunday within one such period. If only the date is known, the counter starts at the next midnight.\n\n**Pure ethanol** = servings × mL × strength / 100 × 0.789 g for each drink. Ethanol energy = grams × 7. Only ethanol is included in this figure.\n\n**Example**\n1 400 ₽ and 7 servings per week give ≈200 ₽ and ≈1 serving per 24 hours. In the calendar calculation, a day is counted if it falls entirely within both the abstinence period and a single habit version. A day when the habit changes partway through the day is skipped in this estimate.\n\nSavings are based on the total budget or individual prices. Expenses of the episode itself are not deducted. With incomplete information the estimate may be partial. Milestones in years are calculated using 365 days.",
       [nav("🔬 Scientific sources", 'sources.method')], back('method'));
