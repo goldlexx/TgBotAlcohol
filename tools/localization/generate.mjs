@@ -63,6 +63,19 @@ function outpath(p){return p.startsWith("content/")?"src/en/"+p:"src/en/"+p.slic
 function metadata(en){return "// Generated from the approved translation catalog.\nexport const adminLabels="+JSON.stringify(en.entries.filter(e=>e.file==="src/worker.js").map(e=>e.translation_template_en))+";\nexport const commandDescriptions="+JSON.stringify(en.entries.filter(e=>e.file==="scripts/sync-commands.ps1").map(e=>e.translation_template_en))+";\n";}
 const en=JSON.parse(readFileSync('tools/localization/registry-en.json','utf8'));
 function emit(p,s){if(process.argv.includes('--check'))assert.equal(readFileSync(p,'utf8'),s,p);else{mkdirSync(dirname(p),{recursive:true});writeFileSync(p,s);}}
-for(const p of targets)emit(outpath(p),generate(p,execFileSync('git',['show',base+':'+p],{encoding:'utf8'}),en));
+
+// Keep the approved translation catalogs immutable. Reproduce subsequent runtime changes explicitly.
+const runtimeDelta=JSON.parse(readFileSync('tools/localization/runtime-delta.json','utf8'));
+function applyRuntimeDelta(path,value){
+  const edits=runtimeDelta.files[path];
+  if(!edits)return value;
+  const lines=value.split('\n');
+  for(const {at,before,after} of [...edits].reverse()){
+    assert.deepEqual(lines.slice(at,at+before.length),before,path+' runtime delta baseline mismatch');
+    lines.splice(at,before.length,...after);
+  }
+  return lines.join('\n');
+}
+for(const p of targets)emit(outpath(p),applyRuntimeDelta(outpath(p),generate(p,execFileSync('git',['show',base+':'+p],{encoding:'utf8'}),en)));
 emit('src/en/metadata.js',metadata(en));
 console.log('English generated modules verified: '+(targets.length+1));
