@@ -1233,7 +1233,7 @@ test('Навигация v2.4.1: отмена эпизода, устаревши
   await s.nav('craving');
   await s.press('📝 Отметить эпизод');
   const staleBtn = s.findButton('Употребление завершилось');
-  assert.match(s.messages()[0].text, /Употребление уже завершилось/);
+  assert.match(s.messages()[0].text, /Когда было последнее употребление алкоголя/);
   assert.match(await s.press('Отмена'), /История прогресса/);
   assert.equal((await load(db, id)).episodes.length, 0);
 
@@ -1707,4 +1707,40 @@ test('/cancel отменяет активные формы без сохране
   await s.receive('/delete');
   assert.match(await s.press('Удалить данные'), /Данные бота удалены/);
   assert.equal((await load(db, id)).profile, null);
+});
+
+
+test('Быстрая запись эпизода: одна дата, проверка самочувствия, история и защита от дубля', async () => {
+  const id = 192, s = session(id);
+  await onboard(s);
+  await s.nav('episode');
+  assert.match(await s.receive('01.01.2027 20:00'), /Укажи дату и время, которые уже наступили/);
+  assert.equal((await load(db, id)).episodes.length, 0);
+  await s.receive('09.03.2026 20:00');
+  let state = await load(db, id);
+  assert.equal(state.fsm.step, 'check');
+  assert.equal(state.episodes.length, 0);
+  await s.press('Симптомов сейчас нет');
+  const stale = s.findButton('Нет');
+  await s.press('Нет');
+  state = await load(db, id);
+  const moment = Date.parse('2026-03-09T20:00Z');
+  assert.equal(state.episodes.length, 1);
+  assert.equal(state.episodes[0].start, moment);
+  assert.equal(state.episodes[0].last, moment);
+  assert.equal(state.intervals.at(-1).start, moment);
+  assert.deepEqual(state.fsm, {});
+  await s.receive({ callback: stale });
+  assert.equal((await load(db, id)).episodes.length, 1);
+  await s.nav('episode');
+  assert.match(await s.receive('09.03.2026 20:00'), /Даты пересекаются/);
+  assert.equal((await load(db, id)).episodes.length, 1);
+  await s.press('Сейчас');
+  await s.press('Симптомов сейчас нет');
+  await s.press('Да');
+  assert.equal((await load(db, id)).fsm.step, 'paused');
+  await s.press('Продолжить запись эпизода');
+  state = await load(db, id);
+  assert.equal(state.episodes.length, 2);
+  assert.equal(state.profile.medicalHold, true);
 });
