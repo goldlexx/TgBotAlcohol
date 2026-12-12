@@ -191,7 +191,7 @@ test('Регистрация, /start без сброса, контент, цел
   assert.equal(menu.reply_markup.inline_keyboard, undefined);
   assert.match(progress.text, /Мой прогресс/);
   assert.deepEqual(progress.reply_markup.inline_keyboard.flat().map(button => button.callback_data).sort(),
-    ['n:details', 'n:episode', 'n:history', 'n:method.progress']);
+    ['n:details', 'n:episode', 'n:method.progress']);
   assert.match(await s.nav('progress'), /1[\s\u00a0]808/);
   assert.match(await s.nav('life'), /Жизнь без алкоголя/);
   assert.match(await s.press('🔄 Другая идея'), /Жизнь без алкоголя/);
@@ -230,7 +230,7 @@ test('Медицинские экраны сохраняют профиль и �
   await s.receive('/start');
   assert.match(s.messages()[1].text, /9 дней без алкоголя/);
   assert.match(await s.nav('progress'), /Достижения.*3 из 12/);
-  assert.match(await s.press('📊 Подробная статистика'), /Самая длинная серия/);
+  assert.match(await s.press('📊 Подробная статистика'), /Текущая серия/);
   assert.match(await s.nav('history'), /Начало отслеживания/);
   assert.match(await s.nav('settings'), /Последнее употребление/);
   assert.match(await s.nav('awards'), /3 из 12/);
@@ -461,22 +461,22 @@ test('Показатели сохраняются и применяются в �
   const progress = await s.nav('progress');
   assert.match(progress, /л пива<\/b>/);
   assert.match(progress, /Трезвых выходных.*1/);
-  assert.match(progress, /Всего трезвых дней/);
+  assert.match(progress, /Трезвых дней в серии/);
   assert.doesNotMatch(progress, /этанол|ккал/);
   assert.match(await s.nav('details'), /Она не определяет дефицит калорий, снижение веса/);
   const morning = await s.receive('/morning');
   assert.doesNotMatch(morning, /этанол|ккал/);
-  assert.match(morning, /Всего трезвых дней/);
+  assert.match(morning, /Трезвых дней в серии/);
   await s.nav('settings');
   await s.press('🎯 Цель и показатели');
   await s.press('📊 Показатели прогресса');
   await s.press('Экономия · вкл.');
   await s.press('Невыпитые напитки · вкл.');
-  await s.press('Общие трезвые дни · вкл.');
+  await s.press('Трезвые дни текущей серии · вкл.');
   await s.press('Трезвые выходные · вкл.');
   await s.press('Чистый этанол · подробно');
   await s.press('Калории · подробно');
-  assert.doesNotMatch(await s.nav('progress'), /Сэкономлено|Не выпито|Трезвых выходных|Всего трезвых дней|ккал|этанол/);
+  assert.doesNotMatch(await s.nav('progress'), /Сэкономлено|Не выпито|Трезвых выходных|Трезвых дней в серии|ккал|этанол/);
   assert.match(await s.receive('/morning'), /Энергия этанола, оценка/);
   await s.nav('metrics');
   await s.press('Калории · и в отчёте');
@@ -648,7 +648,7 @@ test('Повторное исправление завершённого эпи�
   await s.press('Подтвердить');
   const initial = await load(db, id);
   const [episode] = initial.episodes;
-  assert.deepEqual(statsFor(initial, now).awards, [1, 3, 7]);
+  assert.deepEqual(statsFor(initial, now).awards, [1]);
   await s.nav('correct.' + episode.id);
   await s.press('Указать дату и время');
   await s.receive('6.3.2026 20:00');
@@ -1311,7 +1311,7 @@ test('06:00 МСК: сохранённый риск не мешает Cron от�
   });
   assert.equal(sent.length, 1);
   assert.equal(sent[0].chat_id, id);
-  assert.match(sent[0].text, /^☀️ <b>Доброе утро!<\/b>[\s\S]+Всего трезвых дней[\s\S]+Факт о здоровье[\s\S]+Мысль дня/);
+  assert.match(sent[0].text, /^☀️ <b>Доброе утро!<\/b>[\s\S]+Трезвых дней в серии[\s\S]+Факт о здоровье[\s\S]+Мысль дня/);
   assert.doesNotMatch(sent[0].text, /Твой отчёт|При симптомах отмены|Мне плохо|Экстренная помощь|поздрав/i);
   assert.equal((await get('SELECT status FROM delivery_receipts WHERE user_id=? AND local_day=?', id, '2026-03-11')).status, 'sent');
   assert.equal((await load(db, id)).job.slot, next + DAY);
