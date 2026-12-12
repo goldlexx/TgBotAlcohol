@@ -1744,3 +1744,38 @@ test('Быстрая запись эпизода: одна дата, прове�
   assert.equal(state.episodes.length, 2);
   assert.equal(state.profile.medicalHold, true);
 });
+
+
+test('Очистка истории после срыва оставляет текущую серию и привычки', async () => {
+  const id = 194, s = session(id);
+  await onboard(s, { habit: true });
+  await s.nav('settings');
+  assert.throws(() => s.findButton('📅 История прогресса'));
+  await s.nav('episode');
+  await s.press('Употребление завершилось');
+  await s.press('Указать дату и время');
+  await s.receive('8.3.2026 07:00');
+  await s.press('Одиночный эпизод');
+  await s.press('Симптомов сейчас нет');
+  await s.press('Нет');
+  await s.press('Подтвердить');
+  const before = await load(db,id);
+  const stats = statsFor(before,now);
+  assert.equal(stats.awards.length,1);
+  assert.equal(before.intervals.length,2);
+  await s.nav('settings');await s.press('📅 История прогресса');
+  await s.press('Очистить историю');
+  const stale = s.findButton('Очистить историю');
+  await s.press('Отмена');
+  await s.receive({callback:stale});
+  assert.deepEqual((await load(db,id)).intervals,before.intervals);
+  await s.nav('settings');await s.press('📅 История прогресса');
+  await s.press('Очистить историю');await s.press('Очистить историю');
+  const after = await load(db,id);
+  assert.deepEqual(after.intervals,[before.intervals.at(-1)]);
+  assert.deepEqual(after.episodes,[]);
+  assert.deepEqual(after.habits,before.habits);
+  assert.equal(statsFor(after,now).current,stats.current);
+  assert.equal(statsFor(after,now).money.get('RUB').toString(),stats.money.get('RUB').toString());
+  await s.nav('settings');assert.throws(() => s.findButton('📅 История прогресса'));
+});
