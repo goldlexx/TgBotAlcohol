@@ -56,7 +56,7 @@ export function bar(percent) {
 }
 
 export function statsFor(state, now) {
-  return calculate(state.intervals, state.habits, state.profile.historyZone, now, state.profile.zone);
+  return calculate(state.intervals.filter(row => row.end === null), state.habits, state.profile.historyZone, now, state.profile.zone);
 }
 const openEpisode = state => state.episodes.at(-1)?.last === null;
 export function reportPause(state) {
@@ -81,7 +81,7 @@ const milestoneText = stats => '🎯 Следующий рубеж — **' + lab
 
 export const metricOptions = {
   money: 'Экономия', drinks: 'Невыпитые напитки', weekends: 'Трезвые выходные',
-  days: 'Общие трезвые дни', grams: 'Чистый этанол', calories: 'Калории'
+  days: 'Трезвые дни текущей серии', grams: 'Чистый этанол', calories: 'Калории'
 };
 export const reportMetrics = ['grams', 'calories'];
 const portion = ['порция', 'порции', 'порций'];
@@ -136,7 +136,7 @@ function metricLines(profile, stats, mode) {
       lines.push('У старых записей может быть указан объём без названия.');
     }
   }
-  if (enabled.days !== false) lines.push('📅 Всего трезвых дней: **' + number.format(stats.days) + '**');
+  if (enabled.days !== false) lines.push('📅 Трезвых дней в серии: **' + number.format(stats.days) + '**');
   if (enabled.weekends !== false) lines.push('☀️ Трезвых выходных: **' + number.format(stats.weekends) + '**');
   const show = key => mode === 'details' ? enabled[key] !== false : mode === 'morning' && enabled[key] === true;
   if (show('grams') && stats.grams !== null) lines.push('⚖️ Чистый спирт (этанол), оценка: **≈' +
@@ -191,7 +191,7 @@ function recoveryView(state, now) {
   const showHelp = paused || hasMedicalRisk(state);
   const links = [[nav('📅 Все этапы восстановления', 'stages')], [nav(evidenceLabel, 'sources.recovery')], menuButton];
   if (paused) {
-    return screen([heading, '**Серия на паузе**\nПрежние трезвые дни и достижения сохранены.',
+    return screen([heading, '**Серия на паузе**\nПредыдущие результаты сохранены в истории прогресса.',
       '**Общие материалы**\nКарточки по темам доступны в разделе «Подробнее и источники».',
       symptomNote].join('\n\n'),
     ...helpButtons.map(button => [button]), [nav('🏆 Достижения', 'awards')], ...links);
@@ -341,7 +341,7 @@ export function view(route, state, now, id) {
     case 'progress': {
       if (!p) return screen('☀️ **Мой прогресс**\n\nНачни отслеживание, чтобы видеть свой прогресс.', [nav('☀️ Начать', 'begin')], helpButtons);
       return { ...screen('☀️ **Мой прогресс**\n\n' + progressText(state, stats, arg === 'new' ? 'onboarding' : 'progress'),
-        [nav('📊 Подробная статистика', 'details')], [nav('📅 История', 'history'), nav('ℹ️ Как считаем', 'method.progress')],
+        [nav('📊 Подробная статистика', 'details')], [nav('ℹ️ Как считаем', 'method.progress')],
         openEpisode(state) ? [nav('Завершить эпизод', 'episode.time')] : [noteEpisode]), accrueAwards: true };
     }
     case 'details': {
@@ -355,7 +355,7 @@ export function view(route, state, now, id) {
         (state.habits[0] && state.intervals[0] && state.habits[0].effective > state.intervals[0].start);
       return screen(['📊 **Подробная статистика**',
         'Текущая серия: ' + (openEpisode(state) ? '**на паузе**' : series(stats)) +
-          '\nСамая длинная серия: **' + duration(stats.longest) + '**',
+          '',
         chunk.rows.join('\n').trim(),
         hasVersionDiff ? 'ℹ️ Экономия и объём считаются по версиям привычки с даты их сохранения; дни до первой записи не начисляются.' : '',
         '🏆 Достижения: **' + stats.awards.length + ' из ' + MILESTONES.length + '**' +
@@ -406,7 +406,8 @@ export function view(route, state, now, id) {
         ].join('\n'),
         ['🔔 ' + status.subscription, status.clockLine, status.deliveryLine].filter(Boolean).join('\n')
       ].join('\n\n'),
-      [nav('📅 Дата и история', 'history')],
+      [nav('📅 Изменить дату отказа', latest ? 'correct.' + latest.id : 'correct.base')],
+      ...(state.intervals.some(row => row.end !== null) ? [[nav('📅 История прогресса', 'periods')]] : []),
       [nav('💰 Привычка и экономия', 'habitSettings')],
       [nav('🎯 Цель и показатели', 'goalSettings')],
       [nav('🔔 Уведомления', 'notifications'), nav('🌍 Часовой пояс', 'edit.zone')],
@@ -437,7 +438,7 @@ export function view(route, state, now, id) {
         (e.last === null ? 'продолжается' : observation({ ms: e.last, precision: e.precision }, p.historyZone)) })).reverse();
       rows.push({ id: 'base', text: 'Начало отслеживания: **' + observation(p.base, p.historyZone) + '**' });
       const chunk = paginate(rows, arg, 'history');
-      return screen('📅 **История прогресса**\n\n' + zoneLabel(p.historyZone, now) + '\nПолных трезвых дней: **' + statsFor(state, now).days + '**\n\n' +
+      return screen('📅 **История прогресса**\n\n' + zoneLabel(p.historyZone, now) + '\nПолных трезвых дней: **' + calculate(state.intervals.filter(row => row.end !== null), state.habits, p.historyZone, now, p.zone).days + '**\n\n' +
         (state.episodes.length ? '' : 'Эпизодов употребления не зарегистрировано.\n\n') +
         chunk.rows.map(row => row.text).join('\n') +
         (chunk.rows.some(row => row.number) ? '\n\nНажми дату эпизода, чтобы исправить запись.' : ''), ...chunk.rows.map(row => row.id === 'base'
@@ -448,21 +449,29 @@ export function view(route, state, now, id) {
     }
     case 'periods': {
       if (!p) return welcome;
-      const chunk = paginate([...state.intervals].reverse(), arg, 'periods');
+      const completed = state.intervals.filter(row => row.end !== null);
+      if (!completed.length) return view('settings', state, now, id);
+      const chunk = paginate([...completed].reverse(), arg, 'periods');
+      const totals = calculate(completed, state.habits, p.historyZone, now, p.zone);
+      const header = ['📅 **История прогресса**',
+        'Завершённых серий: **' + completed.length + '**',
+        'Суммарная длительность: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, row.end - row.start), 0)) + '**',
+        'Лучшая серия: **' + duration(totals.longest) + '**',
+        ...moneyLines(totals).slice(0, 3)].join('\n');
       const items = chunk.rows.map(row => {
-        const active = row.end === null;
-        const len = duration(Math.max(0, (active ? now : row.end) - row.start));
-        const head = active ? '🟢 **Текущая серия**' : '⚪ **Завершённая серия**';
-        return head + '\n**' + len + '**\n' + displayTime(row.start, p.historyZone) + ' → ' +
-          (active ? 'сейчас' : displayTime(row.end, p.historyZone));
+        const stats = calculate([row], state.habits, p.historyZone, now, p.zone);
+        return '⚪ **Завершённая серия · ' + duration(row.end - row.start) + '**\n' +
+          displayTime(row.start, p.historyZone) + ' → ' + displayTime(row.end, p.historyZone) + '\n' +
+          metricLines(p, stats, 'morning').slice(0, 5).join('\n');
       });
-      return screen('📅 **Серии без алкоголя**\n\n' + (items.join('\n\n') || 'Пока нет известных периодов.'), chunk.buttons, back('history'));
+      return screen(header + '\n\n' + items.join('\n\n'), chunk.buttons,
+        [nav('Исправить прошлые записи', 'history')], back('settings'));
     }
     case 'awards': {
       const awards = stats?.awards ?? [], future = MILESTONES.filter(d => !awards.includes(d));
       const lines = ['🏆 **Твои достижения**', '**' + awards.length + ' из ' + MILESTONES.length + ' наград**',
         bar(Math.round(100 * awards.length / MILESTONES.length)),
-        'Достигнутые рубежи сохраняются после нового эпизода.',
+        'Достижения относятся к текущей серии.',
         awards.length ? '✅ **Полученные награды**\n\n' + awards.map(d => awardLine(d)).join('\n') : '',
         future.length ? '🎯 **Впереди**\n\n' + future.map((d, i) => i === 0 ? '**' + awardLine(d, true) + '**' : awardLine(d, true)).join('\n') : '🎉 Коллекция собрана!'];
       const nextAward = future[0];
@@ -555,7 +564,7 @@ export function view(route, state, now, id) {
         return screen('ℹ️ **Методика и источники**\n\n' + recoveryNote,
           [nav('🔬 Научные источники', 'sources.' + arg)], back(arg === 'recovery' ? 'recovery' : 'morning'));
       }
-      return screen('ℹ️ **Как считаем**\n\n💰 Экономия и 🥤 невыпитые напитки — оценки по прежней привычке.\n⚖️ Чистый этанол — по объёму и крепости напитков.\n🔥 Калории — по энергетической ценности этанола.\n📅 Трезвые дни и выходные — по указанной истории употребления.\n📝 Прежняя привычка учитывается с даты её сохранения; при изменении условий каждый период считается по своей версии.',
+      return screen('ℹ️ **Как считаем**\n\n💰 Экономия и 🥤 невыпитые напитки — оценки по прежней привычке.\n⚖️ Чистый этанол — по объёму и крепости напитков.\n🔥 Калории — по энергетической ценности этанола.\n📅 На основных экранах учитывается только текущая серия. Завершённые серии доступны в истории прогресса.\n📝 Прежняя привычка учитывается с даты её сохранения; при изменении условий каждый период считается по своей версии.',
         [nav('📖 Методика расчётов', 'formulas'), nav('🔬 Научные источники', 'sources.method')], back(['progress', 'details', 'settings', 'morning'].includes(arg) ? arg : 'menu'));
     case 'formulas': return screen('📖 **Методика расчётов**\n\nСутки серии — 24 часа. Трезвый день — целая местная дата внутри известного периода воздержания. Выходные — полностью завершённые суббота и воскресенье внутри одного такого периода. Если известно только число, отсчёт начинается со следующей полуночи.\n\n**Чистый этанол** = порции × мл × крепость / 100 × 0,789 г по каждому напитку. Энергия этанола = граммы × 7. В эту цифру входит только этанол.\n\n**Пример**\n1 400 ₽ и 7 порций за неделю дают ≈200 ₽ и ≈1 порцию за каждые 24 часа. В календарном расчёте день засчитывается, если целиком попадает и в период воздержания, и в одну версию привычки. День смены привычки посреди дня пропускается в этой оценке.\n\nЭкономия берётся из общего бюджета или отдельных цен. Расходы самого эпизода не вычитаются. При неполных сведениях оценка может быть частичной. Рубежи в годах считаются по 365 суток.',
       [nav('🔬 Научные источники', 'sources.method')], back('method'));
