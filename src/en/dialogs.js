@@ -92,7 +92,7 @@ function prompt(state, now, correction = '') {
     case 'push': return form("🔐 **Preview format**\n\nA neutral message contains only the phrase “Your report is ready”.",
       [b("Regular report", 'normal')], [b("Neutral message", 'private')]);
     case 'episode': if (f.simple) return form("When was your last drink?\n\nA new streak will start from that time.\nEnter the date and time, for example: " + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + ".\nTime zone: " + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.',
-      [b("Now", 'now'), b("Today", 'today')], [b("Yesterday", 'yesterday')],
+      [b("Now", 'now')],
       [b("Enter date and time", 'minute')]);
       return form("☀️ **Your journey continues**\n\nWhen was your last drink? Enter the date and time, for example " + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + ", or choose Now.\n\nTime zone: " + zoneLabel(f.zone ?? state.profile.historyZone, now) + ".\nIf drinking is still ongoing, choose that option instead.",
       [b("Now", 'now')], [b("Drinking has ended", 'complete')], [b("Episode is ongoing", 'active')], ...helpButtons.map(b => [b]));
