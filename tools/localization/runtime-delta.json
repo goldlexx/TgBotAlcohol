@@ -141,12 +141,31 @@
     ],
     "src/en/dialogs.js": [
       {
+        "at": 31,
+        "before": [
+          "  const origin = f.flow === 'new' ? 'menu' : episodeModes.includes(f.flow) ? 'history' : 'settings';"
+        ],
+        "after": [
+          "  const origin = f.simple ? 'progress' : f.flow === 'new' ? 'menu' : episodeModes.includes(f.flow) ? 'history' : 'settings';"
+        ]
+      },
+      {
         "at": 62,
         "before": [
           "    case 'dateInput': return form(\"📅 **Enter the date**\\n\\nFor example: 2026-11-14.\" +"
         ],
         "after": [
-          "    case 'dateInput': return form(\"📅 **Enter the date**\\n\\nFor example: \" + displayDay(today(now, f.zone)) + \".\" +"
+          "    case 'dateInput': if (f.simple) return form(\"📅 **Enter the date and time**\\n\\nFor example: \" + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + '.', prev);",
+          "      return form(\"📅 **Enter the date**\\n\\nFor example: \" + displayDay(today(now, f.zone)) + \".\" +"
+        ]
+      },
+      {
+        "at": 65,
+        "before": [
+          "      [b(\"I don't remember the exact time\", 'day')], prev);"
+        ],
+        "after": [
+          "      f.simple ? [] : [b(\"I don't remember the exact time\", 'day')], prev);"
         ]
       },
       {
@@ -156,7 +175,10 @@
           "      [b(\"Drinking has ended\", 'complete')], [b(\"Episode is ongoing\", 'active')], ...helpButtons.map(b => [b]));"
         ],
         "after": [
-          "    case 'episode': return form(\"☀️ **Your journey continues**\\n\\nWhen was your last drink? Enter the date and time, for example \" + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + \", or choose Now.\\n\\nTime zone: \" + zoneLabel(f.zone ?? state.profile.historyZone, now) + \".\\nIf drinking is still ongoing, choose that option instead.\",",
+          "    case 'episode': if (f.simple) return form(\"When was your last drink?\\n\\nA new streak will start from that time.\\nEnter the date and time, for example: \" + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + \".\\nTime zone: \" + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.',",
+          "      [b(\"Now\", 'now'), b(\"Today\", 'today')], [b(\"Yesterday\", 'yesterday')],",
+          "      [b(\"Enter date and time\", 'minute')]);",
+          "      return form(\"☀️ **Your journey continues**\\n\\nWhen was your last drink? Enter the date and time, for example \" + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + \", or choose Now.\\n\\nTime zone: \" + zoneLabel(f.zone ?? state.profile.historyZone, now) + \".\\nIf drinking is still ongoing, choose that option instead.\",",
           "      [b(\"Now\", 'now')], [b(\"Drinking has ended\", 'complete')], [b(\"Episode is ongoing\", 'active')], ...helpButtons.map(b => [b]));"
         ]
       },
@@ -168,15 +190,34 @@
         ]
       },
       {
+        "at": 146,
+        "before": [
+          "function finishDate(state, id, now, date) {"
+        ],
+        "after": [
+          "function finishDate(state, id, now, date, updateId) {"
+        ]
+      },
+      {
         "at": 166,
         "before": [],
         "after": [
           "    if (f.quick && f.flow === 'complete') {",
           "      const start = f.start ?? (date.precision === 'day' ? midnight(localDay(date.ms - 1, f.zone), f.zone) : date.ms);",
           "      timeline(state.profile.base, [...state.episodes.filter(e => e.id !== f.episodeId), { start, last: date.ms, precision: date.precision }]);",
+          "      if (f.simple) return saveEpisode(state, id, now, { ...data, start, newId: updateId });",
           "      enter(state, 'check', { ...data, start });",
           "      return prompt(state, now);",
           "    }"
+        ]
+      },
+      {
+        "at": 244,
+        "before": [
+          "  const finishKnownDay = () => finishDate(state, id, now, parseDate(f.dateDay, f.zone, now, 'day'));"
+        ],
+        "after": [
+          "  const finishKnownDay = () => finishDate(state, id, now, parseDate(f.dateDay, f.zone, now, 'day'), updateId);"
         ]
       },
       {
@@ -198,13 +239,37 @@
         ]
       },
       {
-        "at": 338,
-        "before": [],
+        "at": 276,
+        "before": [
+          "      if (action === 'now') return finishDate(state, id, now, { ms: now, precision: 'instant' });"
+        ],
         "after": [
+          "      if (action === 'now') return finishDate(state, id, now, { ms: now, precision: 'instant' }, updateId);"
+        ]
+      },
+      {
+        "at": 293,
+        "before": [
+          "      if (['1', '2'].includes(action)) return finishDate(state, id, now, parseDate(f.dateDay + ' ' + f.clockValue + ' ' + action, f.zone, now, 'minute'));"
+        ],
+        "after": [
+          "      if (['1', '2'].includes(action)) return finishDate(state, id, now, parseDate(f.dateDay + ' ' + f.clockValue + ' ' + action, f.zone, now, 'minute'), updateId);"
+        ]
+      },
+      {
+        "at": 338,
+        "before": [
+          "      if (['active', 'complete'].includes(action)) {"
+        ],
+        "after": [
+          "      if (f.simple && ['today', 'yesterday'].includes(action)) return go('dateTime', { ...f, previous: 'episode',",
+          "        dateDay: localDay(now, f.zone).subtract({ days: action === 'today' ? 0 : 1 }).toString() });",
+          "      if (f.simple && action === 'minute') return go('dateInput', { ...f, precision: 'minute', previous: 'episode' });",
           "      if (action === 'now') {",
           "        if (!f.quick) enter(state, 'episode', { ...episodeInput(state, 'complete'), quick: true });",
-          "        return finishDate(state, id, now, { ms: now, precision: 'instant' });",
-          "      }"
+          "        return finishDate(state, id, now, { ms: now, precision: 'instant' }, updateId);",
+          "      }",
+          "      if (!f.simple && ['active', 'complete'].includes(action)) {"
         ]
       },
       {
@@ -229,20 +294,58 @@
         ]
       },
       {
+        "at": 375,
+        "before": [
+          "function formText(state, id, now, value) {"
+        ],
+        "after": [
+          "function formText(state, id, now, value, updateId) {"
+        ]
+      },
+      {
+        "at": 382,
+        "before": [
+          "    try { return finishDate(state, id, now, parseDate(dateDay + ' ' + clockValue, f.zone, now, 'minute')); }"
+        ],
+        "after": [
+          "    try { return finishDate(state, id, now, parseDate(dateDay + ' ' + clockValue, f.zone, now, 'minute'), updateId); }"
+        ]
+      },
+      {
         "at": 390,
         "before": [],
         "after": [
           "    case 'episode': {",
-          "      const normalized = dateInput(value.trim());",
+          "      const normalized = dateInput(value.trim().replace(/,\\s*/g, ' ').replace(/\\s+/g, ' '));",
           "      const [dateDay, ...clock] = normalized.split(' ');",
           "      if (!clock.length) return prompt(state, now, 'Enter the date and exact time or choose Now.');",
           "      if (!f.quick) {",
           "        const quick = { ...episodeInput(state, 'complete'), quick: true };",
-          "        try { const date = parseDate(normalized, quick.zone, now, 'minute'); enter(state, 'episode', quick); return finishDate(state, id, now, date); }",
+          "        try { const date = parseDate(normalized, quick.zone, now, 'minute'); enter(state, 'episode', quick); return finishDate(state, id, now, date, updateId); }",
           "        catch (error) { if (error.message !== 'ambiguous') throw error; enter(state, 'dateAmbiguous', { ...quick, dateDay, clockValue: clock.join(' '), stepBeforeAmbiguous: 'episode' }); return prompt(state, now); }",
           "      }",
           "      return readTime(dateDay, clock.join(' '));",
           "    }"
+        ]
+      },
+      {
+        "at": 391,
+        "before": [
+          "      const normalized = dateInput(value);",
+          "      if (f.precision === 'day') return finishDate(state, id, now, parseDate(normalized, f.zone, now, 'day'));"
+        ],
+        "after": [
+          "      const normalized = dateInput(value.trim().replace(/,\\s*/g, ' ').replace(/\\s+/g, ' '));",
+          "      if (f.precision === 'day') return finishDate(state, id, now, parseDate(normalized, f.zone, now, 'day'), updateId);"
+        ]
+      },
+      {
+        "at": 429,
+        "before": [
+          "        ? routeTo(state, id, now, arg) : view(['history', 'settings'].includes(arg) ? arg : 'menu', state, now, id);"
+        ],
+        "after": [
+          "        ? routeTo(state, id, now, arg) : view(['history', 'settings', 'progress'].includes(arg) ? arg : 'menu', state, now, id);"
         ]
       },
       {
@@ -253,12 +356,22 @@
         ]
       },
       {
-        "at": 450,
+        "at": 449,
         "before": [
+          "      return arg === 'time' || state.episodes.at(-1)?.last === null",
           "        ? start('date', episodeInput(state, 'complete')) : start('episode', { flow: 'complete' });"
         ],
         "after": [
-          "        ? start('date', episodeInput(state, 'complete')) : start('episode', { ...episodeInput(state, 'complete'), quick: true });"
+          "      return start('episode', { ...episodeInput(state, 'complete'), quick: true, simple: true });"
+        ]
+      },
+      {
+        "at": 526,
+        "before": [
+          "    return callback ? formAction(state, id, now, action, updateId) : formText(state, id, now, text ?? '');"
+        ],
+        "after": [
+          "    return callback ? formAction(state, id, now, action, updateId) : formText(state, id, now, text ?? '', updateId);"
         ]
       }
     ]
