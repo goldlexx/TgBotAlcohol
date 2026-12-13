@@ -91,7 +91,7 @@ function prompt(state, now, correction = '') {
     case 'push': return form('🔐 **Формат превью**\n\nНейтральное сообщение содержит только фразу «Твой отчёт готов».',
       [b('Обычный отчёт', 'normal')], [b('Нейтральное сообщение', 'private')]);
     case 'episode': if (f.simple) return form("Когда было последнее употребление алкоголя?\n\nС этого момента начнётся новая серия.\nВведи дату и время, например: " + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + ".\nЧасовой пояс: " + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.',
-      [b("Сейчас", 'now'), b("Сегодня", 'today')], [b("Вчера", 'yesterday')],
+      [b("Сейчас", 'now')],
       [b("Указать дату и время", 'minute')]);
       return form('☀️ **Твой путь продолжается**\n\nКогда было последнее употребление алкоголя? Введи дату и время, например ' + observation({ ms: now, precision: 'instant' }, f.zone ?? state.profile.historyZone).replace(', ', ' ') + ', или выбери «Сейчас».\n\nЧасовой пояс: ' + zoneLabel(f.zone ?? state.profile.historyZone, now) + '.\nЕсли употребление ещё продолжается, выбери соответствующую кнопку.',
       [b('Сейчас', 'now')], [b('Употребление завершилось', 'complete')], [b('Эпизод продолжается', 'active')], ...helpButtons.map(b => [b]));
