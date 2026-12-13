@@ -264,7 +264,11 @@ test('Медицинские экраны сохраняют профиль и �
 test('Эпизод: пауза, повторная проверка безопасности, новая серия, коррекция и удаление', async () => {
   const s = session(105);
   await onboard(s, { habit: true });
+  // Simulate an already-issued legacy keyboard and verify it remains usable after upgrade.
   await s.nav('episode');
+  const draft = (await load(db,105)).fsm;
+  await statement('UPDATE users SET fsm=? WHERE id=?', JSON.stringify({...draft,simple:false}),105).run();
+  await s.nav('resume');
   await s.press('Эпизод продолжается');
   await s.press('Помню только дату');
   await s.receive('2026-03-08');
@@ -274,10 +278,7 @@ test('Эпизод: пауза, повторная проверка безопа
   assert.equal((await get('SELECT count(*) AS n FROM episodes WHERE user_id=105')).n, 1);
   await s.nav('episode');
   await s.press('Указать дату и время');
-  await s.receive('2026-03-09 07:00');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Нет');
-  assert.match(await s.press('Подтвердить'), /1 день 1 час без алкоголя/);
+  assert.match(await s.receive('2026-03-09 07:00'), /1 день 1 час без алкоголя/);
   const e = await get('SELECT id FROM episodes WHERE user_id=105');
   await s.nav('correct.' + e.id);
   await s.press('Указать дату и время');
@@ -639,13 +640,8 @@ test('Повторное исправление завершённого эпи�
   const id = 119, s = session(id);
   await onboard(s);
   await s.nav('episode');
-  await s.press('Употребление завершилось');
   await s.press('Указать дату и время');
   await s.receive('9.3.2026 7:00');
-  await s.press('Одиночный эпизод');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Нет');
-  await s.press('Подтвердить');
   const initial = await load(db, id);
   const [episode] = initial.episodes;
   assert.deepEqual(statsFor(initial, now).awards, [1]);
@@ -850,18 +846,13 @@ test('Исправление завершения нового эпизода и
   await s.press('Второе');
   assert.equal((await load(db, 143)).profile.base.ms, Date.parse('2025-11-02T06:30Z'));
   await s.nav('episode');
-  await s.press('Употребление завершилось');
   await s.press('Указать дату и время');
   await s.receive('09.03.2026 07:00');
-  await s.press('Одиночный эпизод');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Нет');
-  await s.press('Изменить');
+  const saved = (await load(db,143)).episodes[0];
+  await s.nav('correct.' + saved.id);
   await s.press('Указать дату и время');
   await s.receive('08.03.2026 07:00');
   await s.press('Одиночный эпизод');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Нет');
   await s.press('Подтвердить');
   assert.equal((await load(db, 143)).episodes[0].last, Date.parse('2026-03-08T11:00Z'));
 });
@@ -1232,9 +1223,9 @@ test('Навигация v2.4.1: отмена эпизода, устаревши
 
   await s.nav('craving');
   await s.press('📝 Отметить эпизод');
-  const staleBtn = s.findButton('Употребление завершилось');
+  const staleBtn = s.findButton('Сейчас');
   assert.match(s.messages()[0].text, /Когда было последнее употребление алкоголя/);
-  assert.match(await s.press('Отмена'), /История прогресса/);
+  assert.match(await s.press('Отмена'), /Мой прогресс/);
   assert.equal((await load(db, id)).episodes.length, 0);
 
   await s.nav('physical');
@@ -1612,6 +1603,10 @@ test('v2.4.4 навигация n:emergency и n:care.help с возвратом
   const sEp = session(idEpisode);
   await onboard(sEp);
   await sEp.nav('episode');
+  // Resume a pending form created by the previous deployed version.
+  const legacy = (await load(db,idEpisode)).fsm;
+  await statement('UPDATE users SET fsm=? WHERE id=?', JSON.stringify({...legacy,simple:false}),idEpisode).run();
+  await sEp.nav('resume');
   await sEp.press('Употребление завершилось');
   await sEp.press('Указать дату и время');
   await sEp.receive('02.03.2026');
@@ -1710,20 +1705,18 @@ test('/cancel отменяет активные формы без сохране
 });
 
 
-test('Быстрая запись эпизода: одна дата, проверка самочувствия, история и защита от дубля', async () => {
+test('Быстрая запись срыва: пять кнопок, одна дата, без опроса, история и защита от дубля', async () => {
   const id = 192, s = session(id);
   await onboard(s);
   await s.nav('episode');
+  assert.deepEqual(s.messages()[0].reply_markup.inline_keyboard.flat().map(b=>b.text), ['Сейчас','Сегодня','Вчера','Указать дату и время','Отмена']);
+  assert.doesNotMatch(s.messages()[0].text, /симптом|медицин|употребление ещё продолжается/i);
+  assert.match(s.messages()[0].text,/10\.03\.2026 08:00/);
+  const stale = s.findButton('Сейчас');
   assert.match(await s.receive('01.01.2027 20:00'), /Укажи дату и время, которые уже наступили/);
   assert.equal((await load(db, id)).episodes.length, 0);
-  await s.receive('09.03.2026 20:00');
+  assert.match(await s.receive('09.03.2026, 20:00'), /Мой прогресс/);
   let state = await load(db, id);
-  assert.equal(state.fsm.step, 'check');
-  assert.equal(state.episodes.length, 0);
-  await s.press('Симптомов сейчас нет');
-  const stale = s.findButton('Нет');
-  await s.press('Нет');
-  state = await load(db, id);
   const moment = Date.parse('2026-03-09T20:00Z');
   assert.equal(state.episodes.length, 1);
   assert.equal(state.episodes[0].start, moment);
@@ -1735,14 +1728,15 @@ test('Быстрая запись эпизода: одна дата, прове�
   await s.nav('episode');
   assert.match(await s.receive('09.03.2026 20:00'), /Даты пересекаются/);
   assert.equal((await load(db, id)).episodes.length, 1);
-  await s.press('Сейчас');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Да');
-  assert.equal((await load(db, id)).fsm.step, 'paused');
-  await s.press('Продолжить запись эпизода');
+  await s.press('Сегодня');
+  assert.match(await s.receive('07:30'), /Мой прогресс/);
   state = await load(db, id);
   assert.equal(state.episodes.length, 2);
-  assert.equal(state.profile.medicalHold, true);
+  assert.equal(state.episodes[1].last,Date.parse('2026-03-10T07:30Z'));
+  assert.equal(Boolean(state.profile.medicalHold), false);
+  await s.nav('episode');
+  await s.press('Сейчас');
+  assert.equal((await load(db,id)).episodes.at(-1).last, now);
 });
 
 
@@ -1752,13 +1746,8 @@ test('Очистка истории после срыва оставляет т�
   await s.nav('settings');
   assert.throws(() => s.findButton('📅 История прогресса'));
   await s.nav('episode');
-  await s.press('Употребление завершилось');
   await s.press('Указать дату и время');
   await s.receive('8.3.2026 07:00');
-  await s.press('Одиночный эпизод');
-  await s.press('Симптомов сейчас нет');
-  await s.press('Нет');
-  await s.press('Подтвердить');
   const before = await load(db,id);
   const stats = statsFor(before,now);
   assert.equal(stats.awards.length,1);
