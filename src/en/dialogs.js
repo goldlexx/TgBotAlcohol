@@ -171,6 +171,7 @@ function finishDate(state, id, now, date, updateId) {
     const data = { ...f, last: date };
     if (f.quick && f.flow === 'complete') {
       const start = f.start ?? (date.precision === 'day' ? midnight(localDay(date.ms - 1, f.zone), f.zone) : date.ms);
+      if (f.simple && f.episodeId == null && state.episodes.at(-1)?.last != null && date.ms <= state.episodes.at(-1).last) throw new Error('overlap');
       timeline(state.profile.base, [...state.episodes.filter(e => e.id !== f.episodeId), { start, last: date.ms, precision: date.precision }]);
       if (f.simple) return saveEpisode(state, id, now, { ...data, start, newId: updateId });
       enter(state, 'check', { ...data, start });
