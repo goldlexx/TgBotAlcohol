@@ -1728,6 +1728,11 @@ test('Быстрая запись срыва: три кнопки, одна да
   await s.nav('episode');
   assert.match(await s.receive('09.03.2026 20:00'), /Даты пересекаются/);
   assert.equal((await load(db, id)).episodes.length, 1);
+  const beforeBackdated = await load(db, id);
+  assert.match(await s.receive('08.03.2026 20:00'), /Даты пересекаются/);
+  const afterBackdated = await load(db, id);
+  assert.deepEqual(afterBackdated.episodes, beforeBackdated.episodes);
+  assert.deepEqual(afterBackdated.intervals, beforeBackdated.intervals);
   await s.press('Указать дату и время');
   assert.match(await s.receive('10.03.2026 07:30'), /Мой прогресс/);
   state = await load(db, id);
