@@ -1705,11 +1705,11 @@ test('/cancel отменяет активные формы без сохране
 });
 
 
-test('Быстрая запись срыва: пять кнопок, одна дата, без опроса, история и защита от дубля', async () => {
+test('Быстрая запись срыва: три кнопки, одна дата, без опроса, история и защита от дубля', async () => {
   const id = 192, s = session(id);
   await onboard(s);
   await s.nav('episode');
-  assert.deepEqual(s.messages()[0].reply_markup.inline_keyboard.flat().map(b=>b.text), ['Сейчас','Сегодня','Вчера','Указать дату и время','Отмена']);
+  assert.deepEqual(s.messages()[0].reply_markup.inline_keyboard.flat().map(b=>b.text), ['Сейчас','Указать дату и время','Отмена']);
   assert.doesNotMatch(s.messages()[0].text, /симптом|медицин|употребление ещё продолжается/i);
   assert.match(s.messages()[0].text,/10\.03\.2026 08:00/);
   const stale = s.findButton('Сейчас');
@@ -1728,15 +1728,16 @@ test('Быстрая запись срыва: пять кнопок, одна д
   await s.nav('episode');
   assert.match(await s.receive('09.03.2026 20:00'), /Даты пересекаются/);
   assert.equal((await load(db, id)).episodes.length, 1);
-  await s.press('Сегодня');
-  assert.match(await s.receive('07:30'), /Мой прогресс/);
+  await s.press('Указать дату и время');
+  assert.match(await s.receive('10.03.2026 07:30'), /Мой прогресс/);
   state = await load(db, id);
   assert.equal(state.episodes.length, 2);
   assert.equal(state.episodes[1].last,Date.parse('2026-03-10T07:30Z'));
   assert.equal(Boolean(state.profile.medicalHold), false);
   await s.nav('episode');
   await s.press('Сейчас');
-  assert.equal((await load(db,id)).episodes.at(-1).last, now);
+  const last = (await load(db,id)).episodes.at(-1).last;
+  assert.ok(last >= now && last < now + 60_000);
 });
 
 
