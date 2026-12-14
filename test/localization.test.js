@@ -218,9 +218,9 @@ test('Medical source IDs, review statuses, periods, rotations and safety predica
   assert.match(enSafety.emergency,/\*\*Call an ambulance immediately\*\*/);
   assert.doesNotMatch(ruSafety.privacy,/Закрытая тестовая версия/);
   assert.match(ruSafety.privacy,/Cloudflare D1/);
-  assert.match(ruSafety.privacy,/medicalHold\\/neutral/);
+  assert.match(ruSafety.privacy,/medicalHold\/neutral/);
   assert.doesNotMatch(enSafety.privacy,/Closed test version/);
   assert.doesNotMatch(enSafety.privacy,/Закрытая тестовая версия/);
   assert.match(enSafety.privacy,/Cloudflare D1/);
-  assert.match(enSafety.privacy,/medicalHold\\/neutral/);
+  assert.match(enSafety.privacy,/medicalHold\/neutral/);
 });
