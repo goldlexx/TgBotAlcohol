@@ -128,6 +128,22 @@ test('Worker health, secret, allowlist, private chat and stale callback', async 
   assert.match(await session(100).receive({ callback: 'old-token:save' }), /устарела/);
 });
 
+test('Публичный режим открыт без ALLOWED_CHAT_IDS; заданный список по-прежнему ограничивает доступ', async () => {
+  const publicEnv = { ...env() };
+  delete publicEnv.ALLOWED_CHAT_IDS;
+  const sent = [];
+  const response = await webhook(request(999999, '/start'), publicEnv, now, async (_, method, body) => {
+    if (method === 'sendMessage') sent.push(body);
+  });
+  assert.equal(response.status, 204);
+  assert.equal(sent.length, 1);
+  assert.equal((await get('SELECT id FROM users WHERE id=999999')).id, 999999);
+
+  const restricted = { ...publicEnv, ALLOWED_CHAT_IDS: '100' };
+  await webhook(request(999998, '/start'), restricted, now, async () => {});
+  assert.equal(await get('SELECT id FROM users WHERE id=999998'), null);
+});
+
 test('Закрытый Worker скрывает health и допускает ровно один тестовый чат', async () => {
   const hidden = { ...env(), CLOSED_TEST: '1', ALLOWED_CHAT_IDS: '107' };
   const check = secret => worker.fetch(new Request('https://local/health', {
