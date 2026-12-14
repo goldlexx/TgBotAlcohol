@@ -35,9 +35,6 @@ export function message(chat, screen) {
   };
 }
 
-export const allowed = (env, id) => {
-  const configured = typeof env.ALLOWED_CHAT_IDS === 'string' ? env.ALLOWED_CHAT_IDS.trim() : '';
-  if (env.CLOSED_TEST === '1') return configured === String(id);
-  if (!configured) return true;
-  return configured.split(',').some(value => value.trim() === String(id));
-};
+export const allowed = (env, id) => typeof env.ALLOWED_CHAT_IDS === 'string' &&
+  (env.CLOSED_TEST === '1' ? env.ALLOWED_CHAT_IDS.trim() === String(id)
+    : env.ALLOWED_CHAT_IDS.split(',').some(value => value.trim() === String(id)));
