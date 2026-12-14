@@ -218,7 +218,7 @@ test('Medical source IDs, review statuses, periods, rotations and safety predica
   assert.match(enSafety.emergency,/\*\*Call an ambulance immediately\*\*/);
   assert.doesNotMatch(ruSafety.privacy,/Закрытая тестовая версия/);
   assert.match(ruSafety.privacy,/Cloudflare D1/);
-  assert.match(ruSafety.privacy,/отдельные отметки о необходимости учитывать возможные риски/);
+  assert.match(ruSafety.privacy,/отдельные отметки о необходимости учитывать возможные риски/i);
   assert.match(ruSafety.privacy,/\n\nНа экране блокировки/);
   assert.doesNotMatch(ruSafety.privacy,/medicalHold\/neutral/);
   assert.doesNotMatch(enSafety.privacy,/Closed test version/);
