@@ -63,6 +63,7 @@ export function localizedDialog(state,input,now,env){
   const choice=selectLanguage(state,input),lang=state.language,v=localeViews(lang),handler=lang==='en'?enDialog:ruDialog;
   const previousToken=state.fsm?.token;
   let response;
+  if(state.profileInvalid)state.profile=null; // Never replace the saved raw profile in storage.
   const command=input.text?.match(/^\/(start|help|privacy|delete|morning|cancel)(?:@[A-Za-z0-9_]+)?(?:\s|$)/)?.[1];
   const route=command??input.callback?.match(/^n:(.+)$/)?.[1]??aliases.get(input.text);
   const deleting=state.fsm.step==='delete'&&state.fsm.token&&input.callback?.startsWith(state.fsm.token+':');
