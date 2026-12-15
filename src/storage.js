@@ -35,7 +35,7 @@ export async function load(db, id, updateId = -1, subject = '', now = null) {
   const items = Map.groupBy(rows[4], row => row.effective);
   const parsedProfile = user.profile == null ? null : parseObject(user.profile);
   const profileInvalid = user.profile != null && !validProfile(parsedProfile);
-  const profile = profileInvalid ? null : parsedProfile;
+  const profile = parsedProfile;
   const parsedFsm = user.fsm == null ? {} : parseObject(user.fsm);
   const fsmInvalid = !parsedFsm || (parsedFsm.step != null &&
     (typeof parsedFsm.step !== 'string' || typeof parsedFsm.token !== 'string'));
