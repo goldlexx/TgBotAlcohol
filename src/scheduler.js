@@ -46,7 +46,7 @@ export async function deliverOutbox(env, row, now, api = telegram) {
   if (!claimed) return null;
 
   // Bind a blocked response to the user revision observed before sending.
-  const owner = await first(db, 'SELECT generation,rev,delivery_epoch FROM users WHERE id=?', claimed.user_id);
+  const owner = await first(db, 'SELECT u.generation,u.rev,u.delivery_epoch FROM users u JOIN delivery_outbox o ON o.user_id=u.id WHERE u.id=? AND o.id=? AND o.lease_owner=?', claimed.user_id, claimed.id, lease);
   if (!owner) return null;
   let outcome;
   if (row.status === 'sending') {
@@ -78,7 +78,7 @@ export async function deliverOutbox(env, row, now, api = telegram) {
         guard(db, 'EXISTS(SELECT 1 FROM users WHERE id=? AND generation=? AND rev=? AND delivery_epoch=?) AND EXISTS(SELECT 1 FROM delivery_outbox WHERE id=? AND lease_owner=?) AND NOT EXISTS(SELECT 1 FROM delivery_outbox WHERE user_id=? AND id>? AND update_id<>?)', claimed.user_id, owner.generation, owner.rev, owner.delivery_epoch, claimed.id, lease, claimed.user_id, claimed.id, claimed.update_id),
         stmt(db, 'DELETE FROM delivery_outbox WHERE user_id=?', claimed.user_id),
         stmt(db, 'DELETE FROM delivery_jobs WHERE user_id=?', claimed.user_id),
-        stmt(db, "UPDATE users SET rev=rev+1,delivery_epoch=delivery_epoch+1,profile=CASE WHEN profile IS NULL THEN NULL ELSE json_set(profile,'$.frequency','off') END WHERE id=?", claimed.user_id)
+        stmt(db, "UPDATE users SET rev=rev+1,delivery_epoch=delivery_epoch+1,profile=CASE WHEN json_valid(profile) THEN json_set(profile,'$.frequency','off') ELSE profile END WHERE id=?", claimed.user_id)
       ]);
     } catch (error) {
       if (!String(error).includes('CHECK constraint failed')) throw error;
@@ -98,8 +98,8 @@ async function restoreJobs(env, now, limit) {
   const db = env.DB;
   const chats = accessList(env);
   const { results } = await stmt(db, `WITH candidates AS (
-      SELECT u.id, u.generation, u.delivery_epoch, u.profile,
-        json_extract(u.profile,'$.frequency') AS frequency, a.start
+      SELECT u.id, u.generation, u.delivery_epoch, CASE WHEN json_valid(u.profile) THEN u.profile END AS profile,
+        CASE WHEN json_valid(u.profile) THEN json_extract(u.profile,'$.frequency') END AS frequency, a.start
       FROM users u JOIN abstinence_intervals a ON a.user_id=u.id AND a.end IS NULL
       WHERE (? IS NULL OR u.id IN (SELECT CAST(value AS INTEGER) FROM json_each(?) WHERE value=CAST(CAST(value AS INTEGER) AS TEXT)))
         AND a.start=(SELECT max(start) FROM abstinence_intervals WHERE user_id=u.id)
@@ -216,9 +216,10 @@ async function deliver(env, job, now, api) {
 
 export async function tick(env, now = Date.now(), api = telegram) {
   const db = env.DB;
+  if (!db) return skipped('missing_database');
+  await stmt(db, 'DELETE FROM deletion_markers WHERE subject IN (SELECT subject FROM deletion_markers WHERE expires_at<=? ORDER BY expires_at LIMIT 200)', now).run();
   if (Math.floor(now / 60_000) % 60 === 0) await db.batch([
     stmt(db, 'DELETE FROM update_dedup WHERE rowid IN (SELECT rowid FROM update_dedup WHERE created_at<? ORDER BY created_at LIMIT 1000)', now - 7 * DAY),
-    stmt(db, 'DELETE FROM deletion_markers WHERE subject IN (SELECT subject FROM deletion_markers WHERE expires_at<=? ORDER BY expires_at LIMIT 200)', now),
     stmt(db, 'DELETE FROM delivery_outbox WHERE id IN (SELECT id FROM delivery_outbox WHERE created_at<? ORDER BY created_at LIMIT 200)', now - 7 * DAY)
   ]);
   if (!env.TELEGRAM_TOKEN || accessList(env)?.length === 0) return skipped('missing_configuration');
