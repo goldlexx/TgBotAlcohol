@@ -1774,3 +1774,114 @@ test('Очистка истории после срыва оставляет т�
   assert.equal(statsFor(after,now).money.get('RUB').toString(),stats.money.get('RUB').toString());
   await s.nav('settings');assert.throws(() => s.findButton('📅 История прогресса'));
 });
+
+
+test('Audit: public mode, closed mode and explicit allow-list remain distinct', async () => {
+  const { allowed } = await import('../src/telegram.js');
+  const id = 900201;
+  for (const [configuration, expected] of [
+    [{}, true], [{ CLOSED_TEST: '0' }, true], [{ ALLOWED_CHAT_IDS: '' }, false],
+    [{ ALLOWED_CHAT_IDS: String(id) }, true], [{ ALLOWED_CHAT_IDS: '1,2' }, false],
+    [{ CLOSED_TEST: '1' }, false], [{ CLOSED_TEST: '1', ALLOWED_CHAT_IDS: String(id) }, true],
+    [{ CLOSED_TEST: '1', ALLOWED_CHAT_IDS: id + ',1' }, false], [{ CLOSED_TEST: 'unexpected' }, false]
+  ]) assert.equal(allowed(configuration, id), expected);
+  const publicEnv = { DB: db, WEBHOOK_SECRET: secret, TELEGRAM_TOKEN: 'local-stub' };
+  const sent = [];
+  await webhook(request(id, '/start'), publicEnv, now, async (_, method, body) => {
+    if (method === 'sendMessage') sent.push(body);
+  });
+  assert.equal(sent.length, 1);
+  assert.ok(await get('SELECT id FROM users WHERE id=?', id));
+  await statement('DELETE FROM users WHERE id=?', id).run();
+});
+
+test('Audit: an expired report does not skip today’s future slot', async () => {
+  const id = 900202;
+  await seed([id], { privatePush: true });
+  const configuration = { ...env(), ALLOWED_CHAT_IDS: String(id), CLOSED_TEST: '1' };
+  await statement('UPDATE delivery_jobs SET slot=?,next_due_at=? WHERE user_id=?', now - DAY, now - DAY, id).run();
+  const sent = [];
+  const api = async (_, method, body) => { if (method === 'sendMessage') sent.push(body); };
+  await tick(configuration, now - 4 * 3_600_000, api);
+  assert.equal(sent.length, 0);
+  assert.equal((await load(db, id)).job.slot, now);
+  await tick(configuration, now, api);
+  await tick(configuration, now, api);
+  assert.equal(sent.length, 1);
+  await statement('DELETE FROM users WHERE id=?', id).run();
+});
+
+test('Audit: expired deletion markers are cleaned even without delivery configuration', async () => {
+  const prefix = 'audit-retention-';
+  for (let i=0; i<201; i++) await statement('INSERT INTO deletion_markers VALUES (?,?,?)', prefix+i, 1, now-1).run();
+  const active = prefix+'active';
+  await statement('INSERT INTO deletion_markers VALUES (?,?,?)', active, 2, now+DAY).run();
+  await tick({ DB: db }, now+60_000, async () => assert.fail('Unexpected Telegram call'));
+  await tick({ DB: db }, now+120_000, async () => assert.fail('Unexpected Telegram call'));
+  assert.equal((await get('SELECT count(*) AS n FROM deletion_markers WHERE subject LIKE ? AND expires_at<=?', prefix+'%', now)).n, 0);
+  assert.ok(await get('SELECT subject FROM deletion_markers WHERE subject=?', active));
+  await statement('DELETE FROM deletion_markers WHERE subject LIKE ?', prefix+'%').run();
+});
+
+test('Audit: malformed saved profile and FSM do not erase history and /delete remains available', async () => {
+  const id = 900203;
+  await seed([id]);
+  const raw = '{"frequency":"off"}';
+  await statement('UPDATE users SET profile=?,fsm=? WHERE id=?', raw, '{broken', id).run();
+  const configuration = { ...env(), ALLOWED_CHAT_IDS: String(id), CLOSED_TEST: '1' };
+  const send = async value => {
+    const out = [];
+    assert.equal((await webhook(request(id, value), configuration, now, async (_, method, body) => {
+      if(method==='sendMessage') out.push(body);
+    })).status, 204);
+    return out.at(-1);
+  };
+  assert.match((await send('/start')).text, /История не сброшена/);
+  assert.equal((await get('SELECT profile FROM users WHERE id=?', id)).profile, raw);
+  assert.ok(await get('SELECT start FROM abstinence_intervals WHERE user_id=?', id));
+  const confirmation = await send('/delete');
+  const button = confirmation.reply_markup.inline_keyboard.flat().find(b=>b.text==='Удалить данные');
+  assert.ok(button);
+  assert.ok(await get('SELECT id FROM users WHERE id=?', id));
+  await send({ callback: button.callback_data });
+  assert.equal(await get('SELECT id FROM users WHERE id=?', id), null);
+  assert.equal(await get('SELECT start FROM abstinence_intervals WHERE user_id=?', id), null);
+});
+
+test('Audit: registration stages, unsupported input and late text do not corrupt the current step', async () => {
+  const id=900204, configuration={...env(),ALLOWED_CHAT_IDS:String(id),CLOSED_TEST:'1'};
+  let last, updateId=100000;
+  const receive=async (value, options={})=>{
+    const out=[];
+    const requestId=options.updateId??updateId++;
+    let incoming=request(id,value,{updateId:requestId});
+    if(options.photo) incoming=new Request('https://local/telegram/webhook',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':secret},body:JSON.stringify({update_id:requestId,message:{chat:{id,type:'private'},from:{id},photo:[{file_id:'synthetic'}]}})});
+    assert.equal((await webhook(incoming,configuration,now,async (_,method,body)=>{if(method==='sendMessage')out.push(body);})).status,204);
+    last=out.at(-1);
+    return last;
+  };
+  const press=label=>receive({callback:last.reply_markup.inline_keyboard.flat().find(b=>b.text===label).callback_data});
+  await receive('/start');
+  assert.match((await press('☀️ Начать')).text,/Шаг 1 из 4/);
+  await press('Симптомов сейчас нет');
+  assert.match((await press('Нет')).text,/Шаг 2 из 4/);
+  await press('Другой город');
+  await receive('UTC');
+  assert.match((await press('Подтвердить')).text,/Шаг 3 из 4/);
+  await press('Указать дату и время');
+  const delayedId=updateId++;
+  await receive('01.03.2026');
+  assert.match((await receive('',{photo:true})).text,/введи ответ текстом/);
+  assert.equal((await load(db,id)).fsm.step,'dateTime');
+  assert.match((await receive('06:00',{updateId:delayedId})).text,/предыдущему шагу/);
+  assert.equal((await load(db,id)).fsm.step,'dateTime');
+  assert.match((await receive('08:00')).text,/Шаг 4 из 4/);
+  assert.equal((await load(db,id)).profile.base.ms,Date.parse('2026-03-01T08:00Z'));
+  await statement('DELETE FROM users WHERE id=?',id).run();
+});
+
+test('Audit: health identifies the release only when a valid SHA is supplied', async () => {
+  const sha='96a3a9faf89f4ff6af62557e8ba3f49fdce5940a';
+  const response=await worker.fetch(new Request('https://local/health'),{...env(),RELEASE_SHA:sha});
+  assert.deepEqual(await response.json(),{ok:true,release:sha});
+});

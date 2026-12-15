@@ -1,8 +1,22 @@
 import { medicalHold } from './safety.js';
-import { today } from './time.js';
+import { today, zoneName } from './time.js';
 
 export const stmt = (db, sql, ...args) => db.prepare(sql).bind(...args);
 export const first = (db, sql, ...args) => stmt(db, sql, ...args).first();
+
+export function parseObject(raw) {
+  try {
+    const value = JSON.parse(raw);
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch { return null; }
+}
+
+export function validProfile(profile) {
+  if (!profile || !Number.isSafeInteger(profile.base?.ms) || Math.abs(profile.base.ms) > 8640000000000000 ||
+      !['day','minute','instant'].includes(profile.base.precision) ||
+      typeof profile.zone !== 'string' || typeof profile.historyZone !== 'string') return false;
+  try { zoneName(profile.zone); zoneName(profile.historyZone); return true; } catch { return false; }
+}
 
 export async function load(db, id, updateId = -1, subject = '', now = null) {
   const rows = (await db.batch([
@@ -19,14 +33,19 @@ export async function load(db, id, updateId = -1, subject = '', now = null) {
   ])).map(row => row.results);
   const { next_due_at, slot, reported_days, ...user } = rows[0][0] ?? {};
   const items = Map.groupBy(rows[4], row => row.effective);
-  const profile = user?.profile ? JSON.parse(user.profile) : null;
+  const parsedProfile = user.profile == null ? null : parseObject(user.profile);
+  const profileInvalid = user.profile != null && !validProfile(parsedProfile);
+  const profile = parsedProfile;
+  const parsedFsm = user.fsm == null ? {} : parseObject(user.fsm);
+  const fsmInvalid = !parsedFsm || (parsedFsm.step != null &&
+    (typeof parsedFsm.step !== 'string' || typeof parsedFsm.token !== 'string'));
   if (profile && Object.hasOwn(profile, 'trackingPaused')) {
     profile.medicalHold = medicalHold(profile);
     delete profile.trackingPaused;
   }
   return {
-    user: rows[0].length ? user : undefined, profile,
-    fsm: user.fsm ? JSON.parse(user.fsm) : {}, neutral: Boolean(user.neutral),
+    user: rows[0].length ? user : undefined, profile, profileInvalid, fsmInvalid,
+    fsm: fsmInvalid ? {} : parsedFsm, neutral: Boolean(user.neutral),
     job: slot == null ? null : { next_due_at, slot },
     reportedDays: JSON.parse(reported_days ?? '[]'),
     episodes: rows[1], intervals: rows[2], awards: new Set(rows[7].map(row => row.days)),
@@ -55,7 +74,7 @@ export async function save(db, id, state, updateId, subject, now, outbox = []) {
   } else {
     add('INSERT INTO update_dedup VALUES (?,?,?)', id, updateId, now);
     if (state.changed) {
-      add('UPDATE users SET rev=rev+1,fsm=?,profile=?,neutral=? WHERE id=?', JSON.stringify(state.fsm), state.profile && JSON.stringify(state.profile), Number(state.neutral), id);
+      add('UPDATE users SET rev=rev+1,fsm=?,profile=?,neutral=? WHERE id=?', JSON.stringify(state.fsm), state.profileInvalid ? old.profile : state.profile && JSON.stringify(state.profile), Number(state.neutral), id);
     }
     if (state.languageChanged) {
       // Do not touch profile, history, delivery epoch, jobs or queued payloads.

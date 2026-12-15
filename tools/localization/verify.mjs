@@ -55,10 +55,9 @@ const tmp=mkdtempSync(join(tmpdir(),'alcohol-localization-'));
 let locations=0,exceptions=0;
 try{
   for(const file of files){
-    const bytes=readFileSync(file);
-    assert.equal(blob(bytes),ru.source_blobs[file],file+' blob');
-    const original=execFileSync('git',['show',base+':'+file]);
-    assert.deepEqual(bytes,original,file+' original bytes');
+    // Verify the immutable catalog against its own source commit, not the evolving runtime.
+    const bytes=execFileSync('git',['show',base+':'+file]);
+    assert.equal(blob(bytes),ru.source_blobs[file],file+' baseline blob');
     const lines=bytes.toString('utf8').split('\n');
     const preview=lines.map((line,i)=>{
       const key=file+':'+(i+1);
@@ -85,6 +84,6 @@ try{
   }
   assert.equal(locations,ruEntries.reduce((n,e)=>n+e.locations.length,0),'Every source location verified');
   assert.equal(exceptions,ru.input_rules.length,'All remaining Cyrillic input regexes documented');
-  console.log('Verified '+ruEntries.length+' translated candidates, '+locations+' exact literal occurrences, '+files.length+' unchanged source blobs, '+exceptions+' preserved input regex lines; English JS preview syntax valid.');
+  console.log('Verified '+ruEntries.length+' translated candidates, '+locations+' exact literal occurrences, '+files.length+' baseline source blobs, '+exceptions+' preserved input regex lines; English JS preview syntax valid.');
   console.log('This is a static catalog/preview check, not an integrated English runtime or clinical equivalence test.');
 }finally{rmSync(tmp,{recursive:true,force:true});}

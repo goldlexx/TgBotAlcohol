@@ -454,12 +454,12 @@ export function view(route, state, now, id) {
       const totals = calculate(completed, state.habits, p.historyZone, now, p.zone);
       const header = ['📅 **История прогресса**',
         'Завершённых серий: **' + completed.length + '**',
-        'Суммарная длительность: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, row.end - row.start), 0)) + '**',
+        'Суммарная длительность: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, Math.min(row.end, now) - row.start), 0)) + '**',
         'Лучшая серия: **' + duration(totals.longest) + '**',
         ...moneyLines(totals).slice(0, 3)].join('\n');
       const items = chunk.rows.map(row => {
         const stats = calculate([row], state.habits, p.historyZone, now, p.zone);
-        return '⚪ **Завершённая серия · ' + duration(row.end - row.start) + '**\n' +
+        return '⚪ **Завершённая серия · ' + duration(Math.max(0, Math.min(row.end, now) - row.start)) + '**\n' +
           displayTime(row.start, p.historyZone) + ' → ' + displayTime(row.end, p.historyZone) + '\n' +
           metricLines(p, stats, 'morning').slice(0, 5).join('\n');
       });

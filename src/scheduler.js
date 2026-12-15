@@ -1,10 +1,10 @@
-import { first, guard, load, saveAwards, stmt } from './storage.js';
+import { first, guard, load, saveAwards, stmt, parseObject, validProfile } from './storage.js';
 import { achievements, MILESTONES, reached } from './calculations.js';
 import { FRESH, slotFor } from './schedule.js';
 import { report } from './views.js';
 import { report as reportEn } from './en/views.js';
 import { DAY, today, hasReportDays } from './time.js';
-import { allowed, message, telegram, TelegramError } from './telegram.js';
+import { accessList, allowed, message, telegram, TelegramError } from './telegram.js';
 
 export const BATCH = 8;
 const LEASE = 120_000;
@@ -45,6 +45,9 @@ export async function deliverOutbox(env, row, now, api = telegram) {
     RETURNING *`, now + LEASE, lease, row.id, now);
   if (!claimed) return null;
 
+  // Bind a blocked response to the user revision observed before sending.
+  const owner = await first(db, 'SELECT u.generation,u.rev,u.delivery_epoch FROM users u JOIN delivery_outbox o ON o.user_id=u.id WHERE u.id=? AND o.id=? AND o.lease_owner=?', claimed.user_id, claimed.id, lease);
+  if (!owner) return null;
   let outcome;
   if (row.status === 'sending') {
     // A previous invocation claimed this item and died before recording the result.
@@ -70,11 +73,18 @@ export async function deliverOutbox(env, row, now, api = telegram) {
     return outcome.status;
   }
   if (outcome.status === 'blocked') {
-    await db.batch([
-      stmt(db, 'DELETE FROM delivery_outbox WHERE user_id=?', claimed.user_id),
-      stmt(db, 'DELETE FROM delivery_jobs WHERE user_id=?', claimed.user_id),
-      stmt(db, "UPDATE users SET rev=rev+1,delivery_epoch=delivery_epoch+1,profile=CASE WHEN profile IS NULL THEN NULL ELSE json_set(profile,'$.frequency','off') END WHERE id=?", claimed.user_id)
-    ]);
+    try {
+      await db.batch([
+        guard(db, 'EXISTS(SELECT 1 FROM users WHERE id=? AND generation=? AND rev=? AND delivery_epoch=?) AND EXISTS(SELECT 1 FROM delivery_outbox WHERE id=? AND lease_owner=?) AND NOT EXISTS(SELECT 1 FROM delivery_outbox WHERE user_id=? AND id>? AND update_id<>?)', claimed.user_id, owner.generation, owner.rev, owner.delivery_epoch, claimed.id, lease, claimed.user_id, claimed.id, claimed.update_id),
+        stmt(db, 'DELETE FROM delivery_outbox WHERE user_id=?', claimed.user_id),
+        stmt(db, 'DELETE FROM delivery_jobs WHERE user_id=?', claimed.user_id),
+        stmt(db, "UPDATE users SET rev=rev+1,delivery_epoch=delivery_epoch+1,profile=CASE WHEN json_valid(profile) THEN json_set(profile,'$.frequency','off') ELSE profile END WHERE id=?", claimed.user_id)
+      ]);
+    } catch (error) {
+      if (!String(error).includes('CHECK constraint failed')) throw error;
+      await stmt(db, 'DELETE FROM delivery_outbox WHERE id=? AND lease_owner=?', claimed.id, lease).run();
+      return skipped('outbox_stale_blocked');
+    }
     skipped('outbox_blocked');
     return 'blocked';
   }
@@ -86,12 +96,12 @@ export async function deliverOutbox(env, row, now, api = telegram) {
 
 async function restoreJobs(env, now, limit) {
   const db = env.DB;
-  const chats = (env.CLOSED_TEST === '1' ? [env.ALLOWED_CHAT_IDS] : env.ALLOWED_CHAT_IDS.split(',')).map(id => id.trim());
+  const chats = accessList(env);
   const { results } = await stmt(db, `WITH candidates AS (
-      SELECT u.id, u.generation, u.delivery_epoch, u.profile,
-        json_extract(u.profile,'$.frequency') AS frequency, a.start
+      SELECT u.id, u.generation, u.delivery_epoch, CASE WHEN json_valid(u.profile) THEN u.profile END AS profile,
+        CASE WHEN json_valid(u.profile) THEN json_extract(u.profile,'$.frequency') END AS frequency, a.start
       FROM users u JOIN abstinence_intervals a ON a.user_id=u.id AND a.end IS NULL
-      WHERE u.id IN (SELECT CAST(value AS INTEGER) FROM json_each(?) WHERE value=CAST(CAST(value AS INTEGER) AS TEXT))
+      WHERE (? IS NULL OR u.id IN (SELECT CAST(value AS INTEGER) FROM json_each(?) WHERE value=CAST(CAST(value AS INTEGER) AS TEXT)))
         AND a.start=(SELECT max(start) FROM abstinence_intervals WHERE user_id=u.id)
         AND NOT EXISTS(SELECT 1 FROM delivery_jobs WHERE user_id=u.id)
     )
@@ -102,11 +112,12 @@ async function restoreJobs(env, now, limit) {
       OR (frequency IN ('weekly','selected') AND json_type(profile,'$.weekdays')='array'
           AND json_array_length(profile,'$.weekdays')>0
           AND NOT EXISTS(SELECT 1 FROM json_each(profile,'$.weekdays') WHERE type!='integer' OR value NOT BETWEEN 1 AND 7)))
-    ORDER BY id LIMIT ?`, JSON.stringify(chats), now, now - MILESTONES.at(-1) * DAY, limit).all();
+    ORDER BY id LIMIT ?`, chats === null ? null : JSON.stringify(chats), JSON.stringify(chats), now, now - MILESTONES.at(-1) * DAY, limit).all();
   const writes = [];
   for (const row of results) {
     if (!allowed(env, row.id)) continue;
-    const profile = JSON.parse(row.profile);
+    const profile = parseObject(row.profile);
+    if (!validProfile(profile)) continue;
     const state = { profile, intervals: [{ start: row.start, end: null }] };
     const receipts = new Set(JSON.parse(row.receipt_days));
     let slot = slotFor(state, now);
@@ -129,7 +140,7 @@ async function deliver(env, job, now, api) {
     return skipped('not_allowed');
   }
   const state = await load(db, id);
-  const p = state.profile;
+  const p = state.profileInvalid ? null : state.profile;
   const series = state.intervals.at(-1);
   const matchesUser = 'EXISTS(SELECT 1 FROM users WHERE id=? AND delivery_epoch=? AND generation=?)';
   if (!state.user) return; // Jobs have an ON DELETE CASCADE foreign key.
@@ -144,7 +155,7 @@ async function deliver(env, job, now, api) {
   const seriesId = state.episodes.at(-1)?.id ?? 0;
   const localDate = today(job.slot, p.zone);
   const period = today(now, p.zone);
-  const next = slotFor(state, p.frequency === 'milestones' ? Math.max(now, job.slot) : now, period);
+  const next = slotFor(state, p.frequency === 'milestones' ? Math.max(now, job.slot) : now, localDate);
   const previous = await first(db, `SELECT *, (SELECT max(milestone) FROM delivery_receipts
     WHERE user_id=? AND series=? AND status IN ('sent','reserved','unknown')) AS highest,
     EXISTS(SELECT 1 FROM delivery_receipts WHERE user_id=? AND series=? AND status IN ('sent','reserved','unknown')) AS previous_report
@@ -204,8 +215,14 @@ async function deliver(env, job, now, api) {
 }
 
 export async function tick(env, now = Date.now(), api = telegram) {
-  if (!env.TELEGRAM_TOKEN || !env.ALLOWED_CHAT_IDS) return skipped('missing_configuration');
   const db = env.DB;
+  if (!db) return skipped('missing_database');
+  await stmt(db, 'DELETE FROM deletion_markers WHERE subject IN (SELECT subject FROM deletion_markers WHERE expires_at<=? ORDER BY expires_at LIMIT 200)', now).run();
+  if (Math.floor(now / 60_000) % 60 === 0) await db.batch([
+    stmt(db, 'DELETE FROM update_dedup WHERE rowid IN (SELECT rowid FROM update_dedup WHERE created_at<? ORDER BY created_at LIMIT 1000)', now - 7 * DAY),
+    stmt(db, 'DELETE FROM delivery_outbox WHERE id IN (SELECT id FROM delivery_outbox WHERE created_at<? ORDER BY created_at LIMIT 200)', now - 7 * DAY)
+  ]);
+  if (!env.TELEGRAM_TOKEN || accessList(env)?.length === 0) return skipped('missing_configuration');
   const due = await stmt(db, 'SELECT * FROM delivery_jobs WHERE next_due_at<=? ORDER BY next_due_at,user_id LIMIT ?', now, BATCH).all();
   const remaining = BATCH - due.results.length;
   const out = remaining > 0 ? await stmt(db, `SELECT o.* FROM delivery_outbox o
@@ -219,11 +236,7 @@ export async function tick(env, now = Date.now(), api = telegram) {
     ...due.results.map(job => deliver(env, job, now, api)),
     ...out.results.map(row => deliverOutbox(env, row, now, api))
   ]);
-  if (Math.floor(now / 60_000) % 60 === 0) await db.batch([
-    stmt(db, 'DELETE FROM update_dedup WHERE rowid IN (SELECT rowid FROM update_dedup WHERE created_at<? ORDER BY created_at LIMIT 1000)', now - 7 * DAY),
-    stmt(db, 'DELETE FROM deletion_markers WHERE subject IN (SELECT subject FROM deletion_markers WHERE expires_at<=? ORDER BY expires_at LIMIT 200)', now),
-    stmt(db, 'DELETE FROM delivery_outbox WHERE id IN (SELECT id FROM delivery_outbox WHERE created_at<? ORDER BY created_at LIMIT 200)', now - 7 * DAY)
-  ]);
+
   if (outcomes.some(result => result.status === 'rejected')) throw new Error('Scheduled delivery failed');
   const total = due.results.length + out.results.length;
   if (total < BATCH) await restoreJobs(env, now, BATCH - total);
