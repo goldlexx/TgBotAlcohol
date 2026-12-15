@@ -89,7 +89,7 @@
           "      const totals = calculate(completed, state.habits, p.historyZone, now, p.zone);",
           "      const header = ['📅 **Progress history**',",
           "        'Completed streaks: **' + completed.length + '**',",
-          "        'Total duration: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, row.end - row.start), 0)) + '**',",
+          "        'Total duration: **' + duration(completed.reduce((sum, row) => sum + Math.max(0, Math.min(row.end, now) - row.start), 0)) + '**',",
           "        'Longest streak: **' + duration(totals.longest) + '**',",
           "        ...moneyLines(totals).slice(0, 3)].join('\\n');"
         ]
@@ -105,7 +105,7 @@
         ],
         "after": [
           "        const stats = calculate([row], state.habits, p.historyZone, now, p.zone);",
-          "        return '⚪ **Completed streak · ' + duration(row.end - row.start) + '**\\n' +",
+          "        return '⚪ **Completed streak · ' + duration(Math.max(0, Math.min(row.end, now) - row.start)) + '**\\n' +",
           "          displayTime(row.start, p.historyZone) + ' → ' + displayTime(row.end, p.historyZone) + '\\n' +",
           "          metricLines(p, stats, 'morning').slice(0, 5).join('\\n');"
         ]
@@ -373,6 +373,17 @@
         ],
         "after": [
           "    return callback ? formAction(state, id, now, action, updateId) : formText(state, id, now, text ?? '', updateId);"
+        ]
+      }
+    ],
+    "src/en/safety.js": [
+      {
+        "at": 9,
+        "before": [
+          "export const privacy = \"Closed test version. Private chat IDs, entered settings, periods, episodes, awards and service records are stored for statistics and delivery. Answers about symptoms are not stored.\\n\\nTelegram processes messages, and Cloudflare is used to run the bot and database. \" + preview + \"\\n\\nTest data is stored until deleted by the user or until the test database is cleared when testing ends. /delete removes profile records from the database. Telegram history is deleted separately using Telegram's own tools. The test database may have recovery points for up to 7 days.\\n\\nMessages can be disabled in settings with one tap.\";"
+        ],
+        "after": [
+          "export const privacy = \"To provide progress tracking and optional reports, the bot stores private chat ID, language, settings, periods, episodes, habit and spending data, awards, unfinished forms and technical records. It does not store the full chat history or ask for your phone number. Answers about symptoms are not stored; risk-related flags may be retained.\\n\\nTelegram processes messages and Cloudflare hosts the bot and database. \" + preview + \"\\n\\nAfter confirmation, /delete removes the profile and related records from the active database. A temporary technical marker prevents replay of old events; Cloudflare recovery copies may remain separately. Telegram chat history is deleted separately in Telegram. Reports can be disabled in settings. Privacy policy: https://небуду.рф/en/privacy/\";"
         ]
       }
     ]
