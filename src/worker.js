@@ -4,7 +4,7 @@ import { readTimezoneRequest, validTimezoneSession, appOrigin } from './features
 import { screen, sections } from './views.js';
 import { first, load, save, saveAwards } from './storage.js';
 import { achievements } from './calculations.js';
-import { allowed, message, telegram } from './telegram.js';
+import { accessList, allowed, message, telegram } from './telegram.js';
 import { tick, deliverOutbox } from './scheduler.js';
 import { FRESH } from './schedule.js';
 
@@ -54,8 +54,9 @@ function extract(update) {
       !Number.isSafeInteger(updateId) || updateId < 0 || from.is_bot) return null;
   const text = !cb && typeof msg.text === 'string' && msg.text.length <= 4096 ? msg.text.trim() : undefined;
   const callback = cb && typeof cb.data === 'string' && encoder.encode(cb.data).length <= 64 ? cb.data : undefined;
-  if (!text && !callback) return null;
-  return { id, updateId, text, callback, callbackId: cb?.id, languageCode: from.language_code };
+  const unsupported = !cb && !text && ['photo','sticker','video','voice','audio','document','animation','video_note','contact','location'].some(key => msg[key] != null);
+  if (!text && !callback && !unsupported) return null;
+  return { id, updateId, text, callback, unsupported, callbackId: cb?.id, languageCode: from.language_code };
 }
 
 function limited(id, now) {
@@ -90,14 +91,14 @@ export async function webhook(request, env, now = Date.now(), api = telegram) {
     ) SELECT count(*) AS total, count(profile) AS registered,
       count(*) FILTER (WHERE frequency IN ('daily','selected','weekly','milestones')) AS subscribed,
       count(*) FILTER (WHERE frequency IN ('daily','selected','weekly','milestones')
-        AND instr(',' || ? || ',', ',' || id || ',')>0
+        AND (? IS NULL OR instr(',' || ? || ',', ',' || id || ',')>0)
         AND EXISTS(SELECT 1 FROM abstinence_intervals WHERE user_id=profiles.id AND end IS NULL)
         AND EXISTS(SELECT 1 FROM delivery_jobs WHERE user_id=profiles.id AND slot>=?)
         AND (frequency NOT IN ('weekly','selected') OR (
           json_type(profile,'$.weekdays')='array' AND json_array_length(profile,'$.weekdays')>0
           AND NOT EXISTS(SELECT 1 FROM json_each(profile,'$.weekdays') WHERE type!='integer' OR value NOT BETWEEN 1 AND 7)
         ))) AS eligible FROM profiles`,
-    env.CLOSED_TEST === '1' ? env.ALLOWED_CHAT_IDS.trim() : env.ALLOWED_CHAT_IDS.split(',').map(value => value.trim()).join(','),
+    accessList(env)?.join(',') ?? null, accessList(env)?.join(',') ?? null,
     now - FRESH);
     const { total, registered, subscribed, eligible } = counts;
     const text = ['📊 **Статистика бота**', '👥 Пользователей в базе: ' + total,
