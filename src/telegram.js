@@ -35,6 +35,16 @@ export function message(chat, screen) {
   };
 }
 
-export const allowed = (env, id) => typeof env.ALLOWED_CHAT_IDS === 'string' &&
-  (env.CLOSED_TEST === '1' ? env.ALLOWED_CHAT_IDS.trim() === String(id)
-    : env.ALLOWED_CHAT_IDS.split(',').some(value => value.trim() === String(id)));
+// Missing allow-list is open only in the explicitly non-test/default public mode.
+export const publicAccess = env => (env.CLOSED_TEST == null || env.CLOSED_TEST === '0') && env.ALLOWED_CHAT_IDS == null;
+export const accessList = env => {
+  if (publicAccess(env)) return null;
+  if (typeof env.ALLOWED_CHAT_IDS !== 'string') return [];
+  const ids = env.ALLOWED_CHAT_IDS.split(',').map(value => value.trim()).filter(value => /^[1-9]\d*$/.test(value));
+  if (env.CLOSED_TEST === '1') return ids.length === 1 && env.ALLOWED_CHAT_IDS.trim() === ids[0] ? ids : [];
+  return env.CLOSED_TEST == null || env.CLOSED_TEST === '0' ? ids : [];
+};
+export const allowed = (env, id) => {
+  const ids = accessList(env);
+  return /^[1-9]\d*$/.test(String(id)) && (ids === null || ids.includes(String(id)));
+};
