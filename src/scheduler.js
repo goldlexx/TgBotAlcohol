@@ -1,4 +1,4 @@
-import { first, guard, load, saveAwards, stmt } from './storage.js';
+import { first, guard, load, saveAwards, stmt, parseObject, validProfile } from './storage.js';
 import { achievements, MILESTONES, reached } from './calculations.js';
 import { FRESH, slotFor } from './schedule.js';
 import { report } from './views.js';
@@ -75,7 +75,7 @@ export async function deliverOutbox(env, row, now, api = telegram) {
   if (outcome.status === 'blocked') {
     try {
       await db.batch([
-        guard(db, 'EXISTS(SELECT 1 FROM users WHERE id=? AND generation=? AND rev=? AND delivery_epoch=?) AND EXISTS(SELECT 1 FROM delivery_outbox WHERE id=? AND lease_owner=?) AND NOT EXISTS(SELECT 1 FROM delivery_outbox WHERE user_id=? AND id>?)', claimed.user_id, owner.generation, owner.rev, owner.delivery_epoch, claimed.id, lease, claimed.user_id, claimed.id),
+        guard(db, 'EXISTS(SELECT 1 FROM users WHERE id=? AND generation=? AND rev=? AND delivery_epoch=?) AND EXISTS(SELECT 1 FROM delivery_outbox WHERE id=? AND lease_owner=?) AND NOT EXISTS(SELECT 1 FROM delivery_outbox WHERE user_id=? AND id>? AND update_id<>?)', claimed.user_id, owner.generation, owner.rev, owner.delivery_epoch, claimed.id, lease, claimed.user_id, claimed.id, claimed.update_id),
         stmt(db, 'DELETE FROM delivery_outbox WHERE user_id=?', claimed.user_id),
         stmt(db, 'DELETE FROM delivery_jobs WHERE user_id=?', claimed.user_id),
         stmt(db, "UPDATE users SET rev=rev+1,delivery_epoch=delivery_epoch+1,profile=CASE WHEN profile IS NULL THEN NULL ELSE json_set(profile,'$.frequency','off') END WHERE id=?", claimed.user_id)
@@ -116,7 +116,8 @@ async function restoreJobs(env, now, limit) {
   const writes = [];
   for (const row of results) {
     if (!allowed(env, row.id)) continue;
-    const profile = JSON.parse(row.profile);
+    const profile = parseObject(row.profile);
+    if (!validProfile(profile)) continue;
     const state = { profile, intervals: [{ start: row.start, end: null }] };
     const receipts = new Set(JSON.parse(row.receipt_days));
     let slot = slotFor(state, now);
@@ -139,7 +140,7 @@ async function deliver(env, job, now, api) {
     return skipped('not_allowed');
   }
   const state = await load(db, id);
-  const p = state.profile;
+  const p = state.profileInvalid ? null : state.profile;
   const series = state.intervals.at(-1);
   const matchesUser = 'EXISTS(SELECT 1 FROM users WHERE id=? AND delivery_epoch=? AND generation=?)';
   if (!state.user) return; // Jobs have an ON DELETE CASCADE foreign key.
