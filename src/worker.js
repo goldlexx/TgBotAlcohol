@@ -115,7 +115,7 @@ export async function webhook(request, env, now = Date.now(), api = telegram) {
   let response, queued = [], deleted = false, language = 'ru';
   for (let attempt = 0; attempt < 5; attempt++) {
     const state = await load(env.DB, input.id, input.updateId, subject, now);
-    if (state.duplicate) return empty();
+    if (state.duplicate || (input.unsupported && !state.fsm.step)) return empty();
     response = localizedDialog(state, input, now, env);
     language = state.language;
     if (response.accrueAwards && state.profile && !state.timelineChanged) {
@@ -162,7 +162,7 @@ export async function timezoneConfirmation(request,env,now=Date.now(),api=telegr
   for(let attempt=0;attempt<5;attempt++){
     const state=await load(env.DB,mini.id,updateId,subject,now);
     if(state.duplicate)return new Response(null,{status:409});
-    if(!state.user||!validTimezoneSession(state.fsm,state.profile,mini,now))return new Response(null,{status:409});
+    if(!state.user||state.profileInvalid||state.fsmInvalid||!validTimezoneSession(state.fsm,state.profile,mini,now))return new Response(null,{status:409});
     const response=localizedTimezone(state,mini,mini.id,now,env);
     try{
       queued=await save(env.DB,mini.id,state,updateId,subject,now,payloads(mini.id,response,state.language));
